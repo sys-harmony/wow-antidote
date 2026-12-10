@@ -12,6 +12,7 @@
 ## Notes-zhCN: WoW: Forever 驱散插件，从地下城到团队 - 带自动对准的快速驱散按钮的优先级网格、智能 Antidote 按键（脱战时全自动）。
 ## Notes-zhTW: WoW: Forever 驅散插件，從地城到團隊 - 帶自動對準的快速驅散按鈕的優先順序網格、智慧 Antidote 按鍵（脫戰時全自動）。
 ## Author: sys-harmony
+## X-Wago-ID: E6gzqAN1
 ## X-Curse-Project-ID: 1839587
 ## X-License: MIT
 ## Version: @project-version@

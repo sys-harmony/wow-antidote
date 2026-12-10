@@ -1,0 +1,6 @@
+# LF line endings everywhere, binary files untouched
+* text=auto eol=lf
+*.ogg binary
+*.tga binary
+*.blp binary
+*.png binary

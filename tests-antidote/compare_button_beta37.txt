@@ -1,0 +1,9 @@
+magic, mage | edge=0.200,0.600,1.000,1.000 bg=0.050,0.050,0.050,0.900 glow=on:1.000,0.820,0.100,1.000 icon1=on:icon:Dissipation de la magie:1.000,1.000,1.000,1.000:false:1.000 range=off badge=off
+disease, tank first | edge=0.600,0.400,0.000,1.000 bg=0.050,0.050,0.050,0.900 glow=on:1.000,0.820,0.100,1.000 icon1=on:icon:Abolir maladie:1.000,1.000,1.000,1.000:false:1.000 range=off badge=off
+mind control | edge=0.000,0.000,0.000,0.500 bg=0.000,0.000,0.000,0.300 glow=off:1.000,0.820,0.100,1.000 icon1=on:icon:Dissipation de la magie:1.000,1.000,1.000,1.000:true:0.550 range=off badge=off
+in combat, magic | edge=0.000,0.000,0.000,0.500 bg=0.000,0.000,0.000,0.300 glow=off:1.000,0.820,0.100,1.000 icon1=on:icon:Dissipation de la magie:1.000,1.000,1.000,1.000:true:0.550 range=off badge=off
+in combat, the only one out of range (skipped: nobody reachable) | edge=0.000,0.000,0.000,0.500 bg=0.000,0.000,0.000,0.300 glow=off:1.000,0.820,0.100,1.000 icon1=on:icon:Dissipation de la magie:1.000,1.000,1.000,1.000:true:0.550 range=off badge=off
+in combat, nothing to cure | edge=0.000,0.000,0.000,0.500 bg=0.000,0.000,0.000,0.300 glow=off:1.000,0.820,0.100,1.000 icon1=on:icon:Dissipation de la magie:1.000,1.000,1.000,1.000:true:0.550 range=off badge=off
+in combat, debuffs hidden by the game | edge=0.000,0.000,0.000,0.500 bg=0.000,0.000,0.000,0.300 glow=off:1.000,0.820,0.100,1.000 icon1=on:icon:Dissipation de la magie:1.000,1.000,1.000,1.000:true:0.550 range=off badge=off
+out of combat, nothing to cure | edge=0.000,0.000,0.000,0.500 bg=0.000,0.000,0.000,0.300 glow=off:1.000,0.820,0.100,1.000 icon1=on:icon:Dissipation de la magie:1.000,1.000,1.000,1.000:true:0.550 range=off badge=off
+errors=0

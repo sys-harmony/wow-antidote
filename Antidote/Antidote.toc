@@ -1,0 +1,48 @@
+## Interface: 16001
+## Title: Antidote
+## Notes: Decursing for WoW: Forever, from dungeons to raids - priority grid with a self-aiming Quick dispel button, smart Antidote key (full auto out of combat).
+## Notes-frFR: Décurse pour WoW: Forever, du donjon au raid - grille de priorité avec bouton Dissipation rapide qui vise seul, touche Antidote intelligente (auto hors combat).
+## Notes-deDE: Entfluchen für WoW: Forever, vom Dungeon bis zum Schlachtzug - Prioritätsraster mit selbst zielendem „Schnelles Bannen“-Knopf, intelligente Antidote-Taste (außerhalb des Kampfes vollautomatisch).
+## Notes-esES: Disipar en WoW: Forever, de la mazmorra a la banda - cuadrícula de prioridad con botón «Disipación rápida» que se apunta solo, tecla Antidote inteligente (automática fuera de combate).
+## Notes-esMX: Disipar en WoW: Forever, del calabozo a la banda - cuadrícula de prioridad con botón «Disipación rápida» que se apunta solo, tecla Antidote inteligente (automática fuera de combate).
+## Notes-itIT: Dissoluzione per WoW: Forever, dalle spedizioni alle incursioni - griglia di priorità con pulsante «Dissoluzione rapida» che punta da solo, tasto Antidote intelligente (automatico fuori combattimento).
+## Notes-ptBR: Dissipação para WoW: Forever, da masmorra à raide - grade de prioridade com botão “Dissipação rápida” que mira sozinho, tecla Antidote inteligente (automática fora de combate).
+## Notes-ruRU: Рассеивание для WoW: Forever, от подземелий до рейдов - сетка приоритетов с самонаводящейся кнопкой «Быстрое рассеивание», умная клавиша Antidote (вне боя всё сама).
+## Notes-koKR: WoW: Forever용 해제 애드온, 던전부터 공격대까지 - 스스로 겨냥하는 빠른 해제 버튼이 있는 우선순위 격자, 똑똑한 Antidote 단축키(전투 밖에서는 자동).
+## Notes-zhCN: WoW: Forever 驱散插件，从地下城到团队 - 带自动对准的快速驱散按钮的优先级网格、智能 Antidote 按键（脱战时全自动）。
+## Notes-zhTW: WoW: Forever 驅散插件，從地城到團隊 - 帶自動對準的快速驅散按鈕的優先順序網格、智慧 Antidote 按鍵（脫戰時全自動）。
+## Author: sys-harmony
+## X-License: MIT
+## Version: @project-version@
+## SavedVariables: AntidoteDB
+## SavedVariablesPerCharacter: AntidoteCharDB
+## Category: Buffs & Debuffs
+## IconTexture: Interface\Icons\Spell_Holy_DispelMagic
+
+Locales.lua
+Locales_deDE.lua
+Locales_es.lua
+Locales_itIT.lua
+Locales_ptBR.lua
+Locales_ruRU.lua
+Locales_koKR.lua
+Locales_zhCN.lua
+Locales_zhTW.lua
+Locales_Done.lua
+Core.lua
+Spells.lua
+Ignore.lua
+Roster.lua
+Cover.lua
+Scanner.lua
+Engine.lua
+Sound.lua
+Sync.lua
+KnownData.lua
+Known.lua
+Secure.lua
+Grid.lua
+Spot.lua
+Move.lua
+Minimap.lua
+Config.lua

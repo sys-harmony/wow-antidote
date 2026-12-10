@@ -1,0 +1,26 @@
+# Antidote tests and simulations
+
+Everything here runs outside the game with plain Lua 5.1, next to the `Antidote` addon folder:
+
+```
+Antidote/          the addon
+tests-antidote/    this folder
+```
+
+Run each command from `tests-antidote`:
+
+| Command | What it does |
+|---|---|
+| `lua5.1 run_tests.lua` | The full test suite: priorities, sharing, secure clicks in and out of combat, secret values, the Quick dispel button (layout, clicks out of combat, grey in combat, keys on the button), full names, Abolish, ignored debuffs, mind control, the game-coloured squares (with the debuff icon option) and the game's tooltip in combat, the single golden halo, covered groups (who covers whom, dimming, sharing unchanged, deaths, resurrections, moves, what the game hides, sounds, raid rules), learned debuffs (every type learned out of combat and never in combat, the built-in list, received ones checked, the export, game sounds for every known one, a few hundred per frame, ignored ones left out), received debuffs that wait for a second player (questions and answers, who counts as a second player, wrong claims dropped when the game shows the debuff, 30-day limit, the digest), settings per character, the options window, languages. |
+| `lua5.1 test_multiclient.lua` | Several Antidote clients side by side, each in its own simulated game, over a fake addon channel that delays, doubles and loses messages (in order per sender, as in WoW), with loading screens, reloads, rank changes, two masters and the covered-groups rule; and learned debuffs exchanged between Antidotes (a new one at once, newcomers with nothing or with extras, a big list, loading screens, combat, sharing off, messages counted; two players before a received debuff is used, two Antidotes alone then a third, nothing passed on from one player alone) (also run by `run_tests.lua`). |
+| `lua5.1 test_login.lua [addon dir] [old\|v9\|newer\|broken]` | Logins, one saved state each: settings older than beta32 dropped once (defaults, welcome message, saved under "First Surname - Realm") then kept; beta32-beta39 settings kept and converted; a later version's settings kept with a notice; values of the wrong type or out of range set back (all four run by `run_tests.lua`). |
+| `lua5.1 check_locales.lua` | Checks the 11 languages against English: no missing text, same `%s`/`%d` placeholders in the same order. |
+| `lua5.1 sim_strategies.lua` | Strategy lab behind the README's "No double dispels" figures: a 40-man raid, priests busy healing half of the time, fear waves, 20 fights per case, several ways of choosing who to cure. |
+| `lua5.1 sim_share.lua` | Tuning of the sharing delays: 2 to 6 priests, 0.6 to 3 debuffs per second, with and without sharing. |
+| `lua5.1 compare_spot.lua [addon dir]` | What the Quick dispel button shows, value by value (frame, glow, icon, range tint, "!") for magic, disease, mind control, in combat, hidden debuffs and idle. `compare_button_beta37.txt` is the beta35 output (one button, lit out of combat with the right spell, grey otherwise): `run_tests.lua` checks that it has not changed. |
+| `lua5.1 scenario_121.lua [addon dir]` | Antidote under the 12.1 aura rules (secret aura list in combat, calls by instance ID refused): what still works in combat, what the game colours and what the button shows. |
+| `lua5.1 bench_scan.lua` | Cost of a scan in a 40-man raid in combat (calls to the game, Lua time, memory to collect), and of one second of a busy fight. |
+
+`wowmock.lua` is a model of the WoW Forever API, secret values included: aura names, spell IDs and dispel types are hidden in combat the way the client hides them, and secure buttons resolve clicks the way the game does. It is a model, not the game. What only the game can tell is checked in game with `/anti status` and `/anti debug on`.
+
+The simulations use fixed random seeds: the same addon gives the same numbers on every run.

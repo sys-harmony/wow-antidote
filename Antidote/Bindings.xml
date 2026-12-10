@@ -1,0 +1,8 @@
+<Bindings>
+	<Binding name="CLICK AntidoteButton:LeftButton" header="ANTIDOTE" category="ADDONS"/>
+	<Binding name="CLICK AntidoteButton2:LeftButton" category="ADDONS"/>
+	<Binding name="CLICK AntidoteButton3:LeftButton" category="ADDONS"/>
+	<Binding name="ANTIDOTE_TOGGLE" category="ADDONS">
+		Antidote_ToggleGrid()
+	</Binding>
+</Bindings>

@@ -9,3 +9,7 @@ ignore:
   - tests-antidote
   - README.md
   - LICENSE
+
+manual-changelog:
+  filename: Antidote/CHANGELOG.md
+  markup-type: markdown

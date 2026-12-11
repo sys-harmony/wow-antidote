@@ -25,6 +25,7 @@ Open an [issue](../../issues) with your Antidote version (shown at the top of th
 |---|---|
 | `Antidote/` | The addon, exactly as players get it |
 | `tests/` | Tests and simulations, run outside the game with Lua 5.1 (see its README) |
+| `docs/description.md` | The text of the CurseForge and Wago page, in English and French |
 | `.pkgmeta` | Packaging rules for the BigWigs packager |
 
 ## Technical notes

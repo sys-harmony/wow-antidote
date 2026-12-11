@@ -702,7 +702,7 @@ local wasCurable = {} -- unit -> GetTime() when it became curable
 --      healers and dispellers);
 --   4. the rest back up: a player still afflicted after delay (ccDelay for crowd
 --      control) is anyone's.
--- Strategy chosen with tests-antidote/sim_strategies.lua, values with sim_share.lua.
+-- Strategy chosen with tests/sim_strategies.lua, values with sim_share.lua.
 local SHARE = { delay = 1.0, ccDelay = 0.5, preemptCC = true }
 ns.SHARE_TUNING = SHARE
 local share = { rank = nil, count = 0, waitUntil = nil }
@@ -915,7 +915,7 @@ local function ChooseNext()
 	return t
 end
 
-ns.ChooseNext = ChooseNext -- for tests-antidote/sim_strategies.lua
+ns.ChooseNext = ChooseNext -- for tests/sim_strategies.lua
 ns.curableSince = wasCurable
 
 local backupTimer = false

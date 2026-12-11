@@ -24,12 +24,12 @@ Open an [issue](../../issues) with your Antidote version (shown at the top of th
 | Path | Content |
 |---|---|
 | `Antidote/` | The addon, exactly as players get it |
-| `tests-antidote/` | Tests and simulations, run outside the game with Lua 5.1 (see its README) |
+| `tests/` | Tests and simulations, run outside the game with Lua 5.1 (see its README) |
 | `.pkgmeta` | Packaging rules for the BigWigs packager |
 
 ## Technical notes
 
-Antidote runs under the WoW Forever addon rules (the Midnight-era API with secret values in combat). Out of combat it reads auras itself; in combat it relies on what the game still colours and on secure buttons set up between fights, like Decursive and Detox did. The `tests-antidote` folder holds a model of the Forever API, secret values included, used by the test suite.
+Antidote runs under the WoW Forever addon rules (the Midnight-era API with secret values in combat). Out of combat it reads auras itself; in combat it relies on what the game still colours and on secure buttons set up between fights, like Decursive and Detox did. The `tests` folder holds a model of the Forever API, secret values included, used by the test suite.
 
 Releases are built and published by the [BigWigs packager](https://github.com/BigWigsMods/packager).
 

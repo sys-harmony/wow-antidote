@@ -6,7 +6,7 @@ move-folders:
   Antidote/Antidote: Antidote
 
 ignore:
-  - tests-antidote
+  - tests
   - README.md
   - LICENSE
 

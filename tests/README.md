@@ -4,10 +4,10 @@ Everything here runs outside the game with plain Lua 5.1, next to the `Antidote`
 
 ```
 Antidote/          the addon
-tests-antidote/    this folder
+tests/             this folder
 ```
 
-Run each command from `tests-antidote`:
+Run each command from `tests`:
 
 | Command | What it does |
 |---|---|

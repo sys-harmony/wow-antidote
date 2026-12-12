@@ -4,7 +4,8 @@ Everything here runs outside the game with plain Lua 5.1, next to the `Antidote`
 
 ```
 Antidote/          the addon
-tests/             this folder: the test suite and the API model
+tests/             this folder: the runners and the API model (wowmock.lua)
+tests/suite/       the parts of run_tests.lua, one theme each, and their shared helpers
 tests/lab/         simulations, benchmark, preview
 ```
 
@@ -13,6 +14,8 @@ Run each command from `tests`.
 ## The test suite
 
 Pass or fail: `run_tests.lua` runs everything below and exits with an error code when a check fails. The CI runs it on every push.
+
+`run_tests.lua` loads the addon once, in a simulated 10-player raid, then runs the files of `suite/` in order (`01_core.lua` to `12_separate_runs.lua`): each part starts from the game the previous one left. A part takes what it uses from the table `T` it receives: the mock `M`, the addon namespace `ns`, `check`, `section`, and the helpers of `suite/helpers.lua`. A new test goes at the end of the part of its theme, or in a new part added to the list in `run_tests.lua`.
 
 | Command | What it does |
 |---|---|

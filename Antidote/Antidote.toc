@@ -54,3 +54,6 @@ Spot.lua
 Move.lua
 Minimap.lua
 Config.lua
+Commands.lua
+Options.lua
+OptionsTabs.lua

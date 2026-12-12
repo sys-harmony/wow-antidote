@@ -11,15 +11,15 @@ local EN = {}
 for k, v in pairs(L) do EN[k] = v end
 ns.L_EN = EN
 
-ns.LANGUAGES = { "enUS", "deDE", "esES", "esMX", "frFR", "itIT", "ptBR", "ruRU", "koKR", "zhCN", "zhTW" }
+ns.LANGUAGES = { "enUS", "deDE", "esES", "esMX", "frFR", "itIT", "ptBR", "ruRU", "koKR", "zhTW" }
 -- Each language under its own name (never translated: a lost player must find his).
 ns.LANGUAGE_NAMES = {
     enUS = "English", deDE = "Deutsch", esES = "Español (España)", esMX = "Español (México)",
     frFR = "Français", itIT = "Italiano", ptBR = "Português (Brasil)", ruRU = "Русский",
-    koKR = "한국어", zhCN = "简体中文", zhTW = "繁體中文",
+    koKR = "한국어", zhTW = "繁體中文",
 }
 -- Korean and Chinese need the fonts of a Korean or Chinese client.
-local CJK = { koKR = true, zhCN = true, zhTW = true }
+local CJK = { koKR = true, zhTW = true }
 
 -- The client's language (enGB counts as enUS).
 local function GameLocale()
@@ -82,7 +82,7 @@ end
 local ALIASES = {
     en = "enUS", english = "enUS", engb = "enUS", de = "deDE", deutsch = "deDE", german = "deDE",
     es = "esES", mx = "esMX", fr = "frFR", francais = "frFR", french = "frFR", it = "itIT",
-    pt = "ptBR", br = "ptBR", ru = "ruRU", ko = "koKR", kr = "koKR", cn = "zhCN", zh = "zhCN", tw = "zhTW",
+    pt = "ptBR", br = "ptBR", ru = "ruRU", ko = "koKR", kr = "koKR", zh = "zhTW", tw = "zhTW",
 }
 
 -- /anti lang [code|auto]

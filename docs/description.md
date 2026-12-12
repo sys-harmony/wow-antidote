@@ -38,7 +38,7 @@ It works everywhere: solo, in 5-player dungeons, in raids of up to 40, and in th
 *   **Tooltip on the squares** — hover a square (or the button, for the next player): name, debuffs, how long the player has waited, who takes him. It shows at once just above the grid, on its left edge, like in Decursive: it covers nothing and never gets in the way of a click. In combat, when the game hides a player's debuffs, the game's own tooltip for his first debuff you can remove appears beside it.
 *   **Alert sound** — Antidote rings when there is someone for you to cure (only your share when other players of your class run it), once per wave. The game's alarm clock by default; other game sounds, or your own file, can be chosen.
 *   **Settings per character**, a standard options window with four tabs, sliders for the size, columns, spacing and transparency, and a **minimap button**.
-*   **11 languages** — English, Deutsch, Español (España and México), Français, Italiano, Português (Brasil), Русский, 한국어, 简体中文, 繁體中文. Antidote follows your game's language, and `/anti lang` (or the options) switches it, to English for example.
+*   **9 languages** — English, Deutsch, Español (España and México), Français, Italiano, Português (Brasil), Русский, 한국어, 繁體中文. Antidote follows your game's language, and `/anti lang` (or the options) switches it, to English for example.
 *   **Lightweight** — no dependencies. Antidote only reads again the players whose auras changed, and `/anti status` shows its own CPU time.
 
 ## ✦ Why not a true one-button decurse in combat?
@@ -156,7 +156,7 @@ Il fonctionne partout : en solo, en donjon à 5, en raid jusqu'à 40 et en monde
 *   **Info-bulle sur les cases** : survolez une case (ou le bouton, pour le prochain joueur) : nom, debuffs, depuis combien de temps le joueur attend, qui s'en charge. Elle s'affiche tout de suite juste au-dessus de la grille, alignée sur son bord gauche, comme dans Decursive : elle ne cache rien et ne gêne jamais un clic. En combat, quand le jeu cache les debuffs d'un joueur, l'info-bulle du jeu pour son premier debuff que vous pouvez retirer s'affiche à côté.
 *   **Son d'alerte** : Antidote sonne quand il y a quelqu'un à dissiper pour vous (seulement votre part quand d'autres joueurs de votre classe l'utilisent), une fois par vague. Le réveil du jeu par défaut ; d'autres sons du jeu, ou votre propre fichier, au choix.
 *   **Réglages par personnage**, une fenêtre d'options standard à quatre onglets, des curseurs pour la taille, les colonnes, l'espacement et la transparence, et un **bouton sur la minicarte**.
-*   **11 langues** : English, Deutsch, Español (España et México), Français, Italiano, Português (Brasil), Русский, 한국어, 简体中文, 繁體中文. Antidote suit la langue de votre jeu, et `/anti lang` (ou les options) permet d'en changer, pour passer en anglais par exemple.
+*   **9 langues** : English, Deutsch, Español (España et México), Français, Italiano, Português (Brasil), Русский, 한국어, 繁體中文. Antidote suit la langue de votre jeu, et `/anti lang` (ou les options) permet d'en changer, pour passer en anglais par exemple.
 *   **Léger** : sans dépendance. Antidote ne relit que les joueurs dont les auras ont changé, et `/anti status` affiche son propre temps de calcul.
 
 ## ✦ Pourquoi pas un vrai décurse à un bouton en combat ?

@@ -4,7 +4,7 @@ Decursing for **World of Warcraft: Forever** (client 1.60.x, Interface 16001), f
 
 It works everywhere: solo, in 5-player dungeons, in raids of up to 40, and in the open world, in and out of combat.
 
-Languages: English, Deutsch, Español (España and México), Français, Italiano, Português (Brasil), Русский, 한국어, 简体中文 and 繁體中文. Antidote follows your game's language; `/anti lang` or the Display tab switches it (to English, for example) for all your characters, after a reload.
+Languages: English, Deutsch, Español (España and México), Français, Italiano, Português (Brasil), Русский, 한국어 and 繁體中文. Antidote follows your game's language; `/anti lang` or the Display tab switches it (to English, for example) for all your characters, after a reload.
 
 ## Installation
 
@@ -239,7 +239,7 @@ In combat the game only plays a sound for a debuff it was given by its exact spe
 /anti icons on|off                 the debuff's icon in lit squares (off by default)
 /anti minimap on|off               minimap button
 /anti chars, /anti copy <Name - Realm>   settings per character
-/anti lang auto|enUS|deDE|esES|esMX|frFR|itIT|ptBR|ruRU|koKR|zhCN|zhTW   Antidote's language (after a reload)
+/anti lang auto|enUS|deDE|esES|esMX|frFR|itIT|ptBR|ruRU|koKR|zhTW   Antidote's language (after a reload)
 /anti button on|off                the Quick dispel button (on by default)
 /anti engine on|off                while the game hides debuffs: squares coloured by the game, its tooltip
                                    beside Antidote's, its sounds (on by default)

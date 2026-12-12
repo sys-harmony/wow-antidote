@@ -12,7 +12,7 @@ do
     check(out:find("0 problem(s)", 1, true) ~= nil, "every language has every text, same %s/%d and same || as English: " .. out:gsub("\n", " | "))
     check(ns.activeLanguage == "frFR" and ns.L.CFG_TAB_PRIORITIES == "Priorités", "a French client gets French")
     local langs = table.concat(ns:AvailableLanguages(), " ")
-    check(langs:find("enUS") and langs:find("deDE") and not langs:find("koKR") and not langs:find("zhCN"),
+    check(langs:find("enUS") and langs:find("deDE") and not langs:find("koKR") and not langs:find("zhTW"),
         "on a French client, every language but Korean and Chinese (no fonts for them): " .. langs)
     M.printed = {}
     SlashCmdList.ANTIDOTE("lang en")

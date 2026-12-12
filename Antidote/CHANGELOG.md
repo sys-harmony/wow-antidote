@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.0-beta41 (2026-12-12)
 
 - The minimap button and the add-on list now show the addon's own logo, redrawn to stay recognisable at that small size.
 

@@ -38,6 +38,10 @@ Ignore.lua
 Roster.lua
 Cover.lua
 Scanner.lua
+Colors.lua
+Watch.lua
+Share.lua
+Debug.lua
 Engine.lua
 Sound.lua
 Sync.lua

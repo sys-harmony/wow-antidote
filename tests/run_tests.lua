@@ -2761,7 +2761,7 @@ do
 	-- beta35: one button, out of combat only. Lit = the spell for the next debuff
 	-- (Abolish for a disease) in a golden halo (beta37), in combat and under mind
 	-- control = the idle grey.
-	local f = io.open("compare_button_beta37.txt")
+	local f = io.open("button_baseline.txt")
 	local before = f and f:read("*a")
 	if f then f:close() end
 	check(before and now == before, "the button's looks (lit out of combat with the right spell; grey in combat, under mind control and idle) are unchanged")

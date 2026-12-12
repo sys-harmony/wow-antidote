@@ -2,7 +2,7 @@
 -- Each priest sees the same raid, reacts 0.3 s after his "next" appears, casts
 -- an instant dispel (1.5 s global cooldown) that lands 0.15 s later. A cast that
 -- lands on someone already cured is a wasted double dispel.
--- Usage: lua5.1 sim_share.lua [addon dir]
+-- Usage, from tests/: lua5.1 lab/sim_share.lua [addon dir]
 package.path = "./?.lua;" .. package.path
 local M = dofile("wowmock.lua")
 local dir = arg[1] or "../Antidote"

@@ -1,7 +1,7 @@
 -- Cost of one full scan in a 40-man raid, in combat (Lua 5.1 + wowmock).
 -- Counts calls to the game (aura, unit, spell APIs, secret checks, widget
 -- methods), Lua time in this sandbox and garbage created per scan.
--- Usage: lua5.1 bench_scan.lua [addon dir] [scans]
+-- Usage, from tests/: lua5.1 lab/bench_scan.lua [addon dir] [scans]
 package.path = "./?.lua;" .. package.path
 local M = dofile("wowmock.lua")
 local function print(s) io.write(s, "\n") end -- the mock captures print()

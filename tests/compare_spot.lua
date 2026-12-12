@@ -1,6 +1,6 @@
 -- What the decurse button shows, value by value: lua5.1 compare_spot.lua <addon dir>
 -- Run it on two versions and compare the output (diff) to prove that a change
--- leaves the button's looks exactly as they were (baseline: compare_button_beta37.txt).
+-- leaves the button's looks exactly as they were (baseline: button_baseline.txt).
 package.path = "./?.lua;" .. package.path
 local M = dofile("wowmock.lua")
 local dir = arg[1] or "../Antidote"

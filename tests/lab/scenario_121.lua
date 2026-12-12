@@ -1,7 +1,7 @@
 -- Antidote under the 12.1 aura rules (Midnight 12.1, and Forever if it follows them):
 -- while auras are secret (combat), GetUnitAuraInstanceIDs returns a secret
 -- vector and the calls by index / instance ID raise a Lua error.
--- lua5.1 scenario_121.lua [addon dir]
+-- From tests/: lua5.1 lab/scenario_121.lua [addon dir]
 package.path = "./?.lua;" .. package.path
 local M = dofile("wowmock.lua")
 local dir = arg[1] or "../Antidote"

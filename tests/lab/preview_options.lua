@@ -1,4 +1,4 @@
--- Dumps the options window layout (frFR) for preview rendering: lua5.1 preview_options.lua <out.json> [locale]
+-- Dumps the options window layout (frFR) for preview rendering. From tests/: lua5.1 lab/preview_options.lua <out.json> [locale]
 package.path = "./?.lua;" .. package.path
 local out, locale = arg[1] or "/tmp/options.json", arg[2] or "frFR"
 local M = dofile("wowmock.lua")

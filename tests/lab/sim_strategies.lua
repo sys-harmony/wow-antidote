@@ -11,7 +11,7 @@
 -- on a healer 3, on a dispeller 2, crowd control on anyone else 2, anything else 1.
 -- Lower is better.
 --
--- Usage: lua5.1 sim_strategies.lua [addon dir]
+-- Usage, from tests/: lua5.1 lab/sim_strategies.lua [addon dir]
 package.path = "./?.lua;" .. package.path
 local M = dofile("wowmock.lua")
 local dir = arg[1] or "../Antidote"

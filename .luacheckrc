@@ -5,7 +5,7 @@ max_line_length = false
 -- Event handlers and callbacks receive arguments they do not always need.
 unused_args = false
 
-include_files = { "Antidote/**/*.lua" }
+include_files = { "Antidote/**/*.lua", "tools/**/*.lua" }
 
 ignore = {
 	"211/ADDON", -- local ADDON, ns = ...: not every file needs the addon name

@@ -21,6 +21,7 @@ Pass or fail: `run_tests.lua` runs everything below and exits with an error code
 | `lua5.1 test_login.lua [addon dir] [old\|v9\|newer\|broken]` | Logins, one saved state each: settings older than beta32 dropped once (defaults, welcome message, saved under "First Surname - Realm") then kept; beta32-beta39 settings kept and converted; a later version's settings kept with a notice; values of the wrong type or out of range set back (all four run by `run_tests.lua`). |
 | `lua5.1 check_locales.lua` | Checks the 11 languages against English: no missing text, same `%s`/`%d` placeholders in the same order. |
 | `lua5.1 compare_spot.lua [addon dir]` | What the Quick dispel button shows, value by value (frame, glow, icon, range tint, "!") for magic, disease, mind control, in combat, hidden debuffs and idle. `button_baseline.txt` is the reference output (beta35) (one button, lit out of combat with the right spell, grey otherwise): `run_tests.lua` checks that it has not changed. |
+| `lua5.1 test_merge_learned.lua [addon dir]` | `tools/merge_learned.lua` on made-up exports: debuffs seen or received by two players are built in, a single received one or a type that differs is left out and reported, merging twice changes nothing, a built-in type is never overwritten. |
 
 ## The lab
 

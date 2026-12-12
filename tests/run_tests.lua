@@ -4485,6 +4485,16 @@ do
 	if f and tonumber(f) > 0 then io.write(out) end
 end
 
+section("Merging learned debuffs into KnownData.lua (tools/merge_learned.lua)")
+do
+	local h = io.popen("lua5.1 test_merge_learned.lua " .. dir .. " 2>&1")
+	local out = h:read("*a")
+	h:close()
+	local p, f = out:match("(%d+) passed, (%d+) failed")
+	check(p and tonumber(f) == 0 and tonumber(p) >= 14, "exports seen, received, conflicting, merged twice: " .. (p or "?") .. " passed, " .. (f or "?") .. " failed")
+	if f and tonumber(f) > 0 then io.write(out) end
+end
+
 io.write(string.format("\n%d passed, %d failed\n", pass, fail))
 if #M.errors > 0 then io.write("Lua errors:\n  ", table.concat(M.errors, "\n  "), "\n") end
 os.exit(fail == 0 and 0 or 1)

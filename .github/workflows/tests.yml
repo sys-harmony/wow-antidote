@@ -1,0 +1,32 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Lint (luacheck)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install luacheck
+        run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends lua-check
+      - name: Run luacheck
+        run: luacheck .
+
+  test:
+    name: Test suite (Lua 5.1)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install Lua 5.1
+        run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends lua5.1
+      - name: Run the tests
+        working-directory: tests
+        run: lua5.1 run_tests.lua

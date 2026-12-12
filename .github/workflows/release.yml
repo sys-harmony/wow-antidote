@@ -1,5 +1,7 @@
-name: Package and release
+name: Release
 
+# A pushed tag publishes that version to CurseForge, Wago and GitHub Releases,
+# once lint and tests pass on the tagged commit.
 on:
   push:
     tags:
@@ -9,7 +11,12 @@ permissions:
   contents: write
 
 jobs:
+  tests:
+    uses: ./.github/workflows/tests.yml
+
   release:
+    name: Package and publish
+    needs: tests
     runs-on: ubuntu-latest
     env:
       CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}

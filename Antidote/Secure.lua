@@ -1,4 +1,4 @@
--- Antidote - Secure.lua
+-- Antidote - Secure: the Antidote keys: hidden secure buttons for key bindings and macros
 -- The Antidote keys: hidden SecureActionButtons for key bindings and macros.
 -- A restricted snippet picks the unit before each cast:
 --   0. cursor on the Quick dispel button: the key is a click on it: out of

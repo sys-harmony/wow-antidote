@@ -1,4 +1,4 @@
--- Antidote - Known.lua
+-- Antidote - Known: known dispellable debuffs: learned here, received, built in
 -- Known dispellable debuffs (ns.known: spell ID -> entry), from three sources:
 --   * built in (KnownData.lua);
 --   * seen here: any debuff of the four types the game shows on a group member,

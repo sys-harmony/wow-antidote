@@ -1,4 +1,4 @@
--- Antidote - Cover.lua
+-- Antidote - Cover: covered groups: players another dispeller covers are dimmed
 -- Covered groups (raid rule, off by default; /anti cover, shared by /anti master).
 -- A raid group is covered for a debuff type when it holds another dispeller who
 -- cures that type (your class or another): its players are not yours for that

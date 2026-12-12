@@ -1,5 +1,4 @@
--- Antidote - Core.lua
--- Namespace, saved variables, events, out-of-combat queue, secret-safe helpers.
+-- Antidote - Core: namespace, saved variables, events, the out-of-combat queue, secret-safe helpers
 -- Rules (Forever runs the Midnight client API):
 --   * a value that may be secret is never compared, computed with or used as a key;
 --   * secure frames change out of combat only: through ns:RunOOC().

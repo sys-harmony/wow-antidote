@@ -1,4 +1,4 @@
--- Antidote - Ignore.lua
+-- Antidote - Ignore: debuffs left alone: harmless ones, ones to keep, per class
 -- Debuffs left alone (like Detox and Decursive): harmless ones, ones to keep
 -- (Delusions of Jin'do), and ones irrelevant to some classes (Silence on a rogue).
 -- Names and spell IDs are readable out of combat only: in combat Antidote can

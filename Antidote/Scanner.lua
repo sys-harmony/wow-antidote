@@ -1,4 +1,4 @@
--- Antidote - Scanner.lua
+-- Antidote - Scanner: who has a debuff you can cure, and the next player to cure
 -- Who has a debuff we can cure, its colour, crowd control, range, and the next
 -- unit to cure in priority order (with sharing between same-class players).
 -- Secret-safe rules:

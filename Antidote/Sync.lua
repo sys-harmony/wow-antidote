@@ -1,4 +1,4 @@
--- Antidote - Sync.lua
+-- Antidote - Sync: raid rules shared by the raid leader (/anti master)
 -- Raid rules: with /anti master, the raid leader (or an assistant) shares his
 -- rules over the addon channel, out of combat, so every Antidote sorts and splits
 -- the work identically (sharing depends on it).

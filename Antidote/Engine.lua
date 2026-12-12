@@ -1,4 +1,4 @@
--- Antidote - Engine.lua
+-- Antidote - Engine: squares coloured by the game when it hides debuffs from addons
 -- Squares coloured by the game when it hides debuffs from addons (combat, as in
 -- Midnight 12.1). Each square holds a Blizzard AuraContainer that lights a texture
 -- with Antidote's colours and writes "1"/"2" from the debuff type; Antidote never

@@ -1,4 +1,4 @@
--- Antidote - Minimap.lua
+-- Antidote - Minimap: the minimap button
 -- Minimap button with LibDBIcon's usual look: left click opens the options,
 -- right click shows or hides the grid, drag moves it around the minimap.
 -- "/anti minimap off" hides it.

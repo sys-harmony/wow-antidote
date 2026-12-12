@@ -1,4 +1,4 @@
--- Antidote - Spot.lua
+-- Antidote - Spot: the Quick dispel button
 -- The Quick dispel button: the square at the top of the block (Grid.lua) that
 -- cures the next player. One secure button. Out of combat Antidote points it at
 -- the next player and the spell for his debuff (attributes, allowed out of

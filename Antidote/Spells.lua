@@ -1,4 +1,4 @@
--- Antidote - Spells.lua
+-- Antidote - Spells: dispel spells, the debuff types each cures, the spell on each key
 -- Known dispel spells, the debuff types each cures, and which spell goes on
 -- slot 1 (left click, key 1) and slot 2 (right click, key 2).
 -- Detection: spell IDs (all ranks), then their localized names, then literal

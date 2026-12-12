@@ -1,5 +1,4 @@
--- Antidote - Roster.lua
--- Group list, role tiers and priority order.
+-- Antidote - Roster: group list, role tiers and priority order
 -- Tiers: TANK, HEALER, DECURSER, OTHER, PET; "_CC" = under curable crowd control;
 -- SELF = you ("myself first"). A profile is an ordered list of tier keys (first
 -- match wins). Within a tier your raid group comes first, except for tanks.

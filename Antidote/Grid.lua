@@ -1,4 +1,4 @@
--- Antidote - Grid.lua
+-- Antidote - Grid: the block: the Quick dispel button and one secure square per player
 -- The block: the Quick dispel button at the top centre (Spot.lua), then one secure
 -- square per group member in priority order (top-left first). Debuff colour,
 -- golden halo on the next unit, dimmed out of range.

@@ -1,4 +1,4 @@
--- Antidote - Sound.lua
+-- Antidote - Sound: the alert sound when someone needs you
 -- Alert sound: rings once when there is someone for YOU to cure (the next player
 -- picked for you, in range; with sharing, only your share). One ring per wave,
 -- at most every 3 seconds. Default: the game's alarm clock;

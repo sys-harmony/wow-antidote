@@ -846,10 +846,20 @@ function Settings.RegisterAddOnCategory() end
 ------------------------------------------------------------------------
 -- Loader
 ------------------------------------------------------------------------
+-- The addon's Lua files, in the order of the TOC (the game's own load order).
+function M.tocFiles(dir)
+    local files = {}
+    for line in io.lines(dir .. "/Antidote.toc") do
+        local file = line:match("^%s*([^#].-%.lua)%s*$")
+        if file then files[#files + 1] = (file:gsub("\\", "/")) end
+    end
+    return files
+end
+
 function M.loadAddon(dir, files)
     local ns = {}
     local env = getfenv(1) -- several clients side by side (test_multiclient.lua): each in its own world
-    for _, file in ipairs(files) do
+    for _, file in ipairs(files or M.tocFiles(dir)) do
         local chunk = assert(loadfile(dir .. "/" .. file))
         setfenv(chunk, env)
         chunk("Antidote", ns)

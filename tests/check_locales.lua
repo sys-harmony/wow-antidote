@@ -6,8 +6,8 @@ CreateFrame = function() return { RegisterEvent = function() end, SetScript = fu
 local ns = {}
 local files = {}
 for line in io.lines(dir .. "/Antidote.toc") do
-    local f = line:match("^%s*(Locales.-%.lua)%s*$")
-    if f then files[#files + 1] = f end
+    local f = line:match("^%s*(Locales[\\/].-%.lua)%s*$")
+    if f then files[#files + 1] = (f:gsub("\\", "/")) end
 end
 for _, f in ipairs(files) do local c = loadfile(dir .. "/" .. f) if c then c("Antidote", ns) else print("(not written yet: " .. f .. ")") end end
 local EN = ns.L_EN

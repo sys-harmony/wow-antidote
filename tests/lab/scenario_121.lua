@@ -5,10 +5,6 @@
 package.path = "./?.lua;" .. package.path
 local M = dofile("wowmock.lua")
 local dir = arg[1] or "../Antidote"
-local files = {}
-for line in io.lines(dir .. "/Antidote.toc") do
-    if line:match("%.lua%s*$") then files[#files + 1] = line:match("^%s*(.-)%s*$") end
-end
 local function U(name, class, role, extra)
     local u = { name = name, class = class, role = role, friendly = true, auras = {}, inRange = true }
     for k, v in pairs(extra or {}) do u[k] = v end
@@ -24,7 +20,7 @@ M.units = {
 M.units.player = M.units.raid1
 M.known[527] = true; M.known[988] = true; M.known[552] = true; M.known[528] = true
 M.playerTypes = { Magic = true, Disease = true }
-local ns = M.loadAddon(dir, files)
+local ns = M.loadAddon(dir)
 M.fire("ADDON_LOADED", "Antidote")
 M.fire("PLAYER_LOGIN")
 M.fire("PLAYER_ENTERING_WORLD")

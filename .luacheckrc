@@ -12,10 +12,6 @@ ignore = {
     "542",       -- empty if branches, kept on purpose to document a case
 }
 
-files["Antidote/Locales.lua"] = {
-    ignore = { "431/L" }, -- each language fills the L table it is given
-}
-
 -- Globals the addon defines: saved variables, slash commands, key bindings,
 -- XML mixins and functions named in the TOC.
 globals = {

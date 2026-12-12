@@ -8,11 +8,6 @@ local function print(s) io.write(s, "\n") end -- the mock captures print()
 local dir = arg[1] or "../Antidote"
 local N = tonumber(arg[2]) or 500
 
-local files = {}
-for line in io.lines(dir .. "/Antidote.toc") do
-    if line:match("%.lua%s*$") then files[#files + 1] = line:match("^%s*(.-)%s*$") end
-end
-
 ------------------------------------------------------------------------
 -- Call counters, installed before the addon caches any API in locals
 ------------------------------------------------------------------------
@@ -78,7 +73,7 @@ addAura(19, "Curse")        -- not for priests
 M.known[527] = true; M.known[988] = true; M.known[552] = true; M.known[528] = true
 M.playerTypes = { Magic = true, Disease = true }
 
-local ns = M.loadAddon(dir, files)
+local ns = M.loadAddon(dir)
 M.fire("ADDON_LOADED", "Antidote")
 M.fire("PLAYER_LOGIN")
 M.fire("PLAYER_ENTERING_WORLD")

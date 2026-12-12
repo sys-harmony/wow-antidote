@@ -1,4 +1,4 @@
--- Antidote - Locales_ruRU.lua (Русский)
+-- Antidote - Locales: Русский
 local ADDON, ns = ...
 ns.LOCALES = ns.LOCALES or {}
 

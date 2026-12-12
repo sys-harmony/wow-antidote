@@ -4,10 +4,6 @@ local out, locale = arg[1] or "/tmp/options.json", arg[2] or "frFR"
 local M = dofile("wowmock.lua")
 M.locale = locale
 local dir = "../Antidote"
-local files = {}
-for line in io.lines(dir .. "/Antidote.toc") do
-    if line:match("%.lua%s*$") then files[#files + 1] = line:match("^%s*(.-)%s*$") end
-end
 -- remember every region and its font template
 local regions = {}
 local FrameMT = getmetatable(UIParent)
@@ -35,7 +31,7 @@ M.known = { [527] = true, [988] = true, [552] = true, [528] = true }
 M.playerTypes = { Magic = true, Disease = true }
 M.spellNames[2096] = locale == "frFR" and "Vision télépathique" or "Mind Vision"
 M.spellNames[15487] = "Silence"
-local ns = M.loadAddon(dir, files)
+local ns = M.loadAddon(dir)
 M.fire("ADDON_LOADED", "Antidote")
 M.fire("PLAYER_LOGIN")
 M.fire("PLAYER_ENTERING_WORLD")

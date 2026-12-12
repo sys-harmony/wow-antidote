@@ -1,4 +1,4 @@
--- Antidote - Locales_deDE.lua (Deutsch)
+-- Antidote - Locales: Deutsch
 local ADDON, ns = ...
 ns.LOCALES = ns.LOCALES or {}
 

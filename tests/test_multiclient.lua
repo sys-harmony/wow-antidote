@@ -5,11 +5,6 @@
 -- Usage: lua5.1 test_multiclient.lua [addon dir]
 package.path = "./?.lua;" .. package.path
 local dir = arg[1] or "../Antidote"
-local files = {}
-for line in io.lines(dir .. "/Antidote.toc") do
-    if line:match("%.lua%s*$") then files[#files + 1] = line:match("^%s*(.-)%s*$") end
-end
-
 local pass, fail = 0, 0
 local function check(cond, msg)
     if cond then pass = pass + 1 else fail = fail + 1; io.write("  FAIL: ", msg, "\n") end
@@ -61,7 +56,7 @@ local function NewClient(me, saved)
     M.playerTypes = { Magic = true, Disease = true }
     env.AntidoteDB = saved and saved.db or nil
     env.AntidoteCharDB = saved and saved.cdb or nil
-    local ns = M.loadAddon(dir, files)
+    local ns = M.loadAddon(dir)
     M.fire("ADDON_LOADED", "Antidote")
     M.fire("PLAYER_LOGIN")
     M.fire("PLAYER_ENTERING_WORLD")

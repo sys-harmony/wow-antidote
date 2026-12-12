@@ -1,4 +1,4 @@
--- Antidote - Locales_ptBR.lua (Português do Brasil)
+-- Antidote - Locales: Português do Brasil
 local ADDON, ns = ...
 ns.LOCALES = ns.LOCALES or {}
 

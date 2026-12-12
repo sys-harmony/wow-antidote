@@ -1,5 +1,5 @@
--- Antidote - Locales_Done.lua
--- Applies a language: the game's, or the one chosen with /anti lang (saved for
+-- Antidote - Locales: picks and applies the language
+-- The game's language, or the one chosen with /anti lang (saved for
 -- all characters, applied after a reload). English first, then the language's
 -- own texts on top: anything a language lacks stays in English.
 

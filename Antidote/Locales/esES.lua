@@ -1,4 +1,4 @@
--- Antidote - Locales_es.lua (Español: España y México)
+-- Antidote - Locales: Español (España y México)
 local ADDON, ns = ...
 ns.LOCALES = ns.LOCALES or {}
 

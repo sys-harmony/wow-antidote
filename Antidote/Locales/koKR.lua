@@ -1,4 +1,4 @@
--- Antidote - Locales_koKR.lua (한국어)
+-- Antidote - Locales: 한국어
 local ADDON, ns = ...
 ns.LOCALES = ns.LOCALES or {}
 

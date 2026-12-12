@@ -9,12 +9,6 @@ local function check(cond, msg)
 end
 local function section(name) io.write("\n== ", name, "\n") end
 
--- read TOC order
-local files = {}
-for line in io.lines(dir .. "/Antidote.toc") do
-    if line:match("%.lua%s*$") then files[#files + 1] = line:match("^%s*(.-)%s*$") end
-end
-
 ------------------------------------------------------------------------
 -- World setup: a priest in a 10-man raid
 ------------------------------------------------------------------------
@@ -40,7 +34,7 @@ M.units.player = M.units.raid1
 M.known[527] = true; M.known[988] = true; M.known[552] = true; M.known[528] = true
 M.playerTypes = { Magic = true, Disease = true }
 
-local ns = M.loadAddon(dir, files)
+local ns = M.loadAddon(dir)
 -- The Quick dispel button looks grey (beta35: the only "not usable" look).
 local function SpotGrey()
     local o = ns.spotOverlay

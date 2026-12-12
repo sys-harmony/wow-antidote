@@ -15,8 +15,7 @@ Everything below lives in `Antidote/`, in the order of `Antidote.toc`.
 
 | File | Role |
 |---|---|
-| `Locales.lua`, `Locales_*.lua` | English base and French; one file per other language. Each language is a function that overwrites the English texts it translates |
-| `Locales_Done.lua` | Applies the game's language, or the one chosen with `/anti lang` |
+| `Locales/` | `enUS.lua` is the base; one file per other language, each a function that overwrites the English texts it translates. `Apply.lua` applies the game's language, or the one chosen with `/anti lang` |
 | `Core.lua` | Namespace, saved variables and their migrations, events, the out-of-combat queue, secret-safe helpers |
 | `Spells.lua` | Dispel spells per class, the debuff types each cures, which spell goes on slot 1 and 2, the answer to mind control |
 | `Ignore.lua` | Debuffs left alone: harmless ones, ones to keep, ones irrelevant to some classes |
@@ -52,7 +51,7 @@ Nothing is sent in combat. `tests/test_multiclient.lua` runs several clients ove
 
 ## Adding a language
 
-Add `Locales_xxXX.lua` with `ns.LOCALES.xxXX = function(L) ... end`, list it in `Antidote.toc` before `Locales_Done.lua`, and run `lua5.1 check_locales.lua` from `tests/`: it reports missing texts and placeholders (`%s`, `%d`) that do not match English.
+Add `Locales/xxXX.lua` with `ns.LOCALES.xxXX = function(L) ... end`, list it in `Antidote.toc` before `Locales\Apply.lua`, and run `lua5.1 check_locales.lua` from `tests/`: it reports missing texts and placeholders (`%s`, `%d`) that do not match English.
 
 ## Building in learned debuffs
 

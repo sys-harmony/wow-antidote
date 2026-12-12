@@ -1,4 +1,4 @@
--- Antidote - Locales_zhCN.lua (简体中文)
+-- Antidote - Locales: 简体中文
 local ADDON, ns = ...
 ns.LOCALES = ns.LOCALES or {}
 

@@ -85,7 +85,7 @@ In combat, the test client hands over the tables that come with an event as the 
 
 ## Checking in game
 
-The tests run on a simulated client; the real one can still differ (two warnings, from the world map and the achievement banners, were only ever seen in game). Before tagging a version, copy the addon folder of the repository into `Interface/AddOns`, restart the game (a new or changed file needs a restart, `/reload` is not enough), show Lua errors with `/console scriptErrors 1`, then:
+The tests run on a simulated client, and the real one can still differ. Before tagging a version, copy the addon folder of the repository into `Interface/AddOns`, restart the game (a new or changed file needs a restart, `/reload` is not enough), show Lua errors with `/console scriptErrors 1`, then:
 
 - `/anti` opens the options: go through every tab.
 - `/anti status` lists the dispels found and the rules in force.

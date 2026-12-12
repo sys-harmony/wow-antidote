@@ -14,7 +14,7 @@
 ## Author: sys-harmony
 ## Version: @project-version@
 ## Category: Buffs & Debuffs
-## IconTexture: Interface\Icons\Spell_Holy_DispelMagic
+## IconTexture: Interface\AddOns\Antidote\Media\icon
 ## SavedVariables: AntidoteDB
 ## SavedVariablesPerCharacter: AntidoteCharDB
 ## X-License: MIT

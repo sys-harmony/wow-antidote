@@ -6,7 +6,7 @@
 local ADDON, ns = ...
 local L = ns.L
 
-local ICON = "Interface\\Icons\\Spell_Holy_DispelMagic"
+local ICON = "Interface\\AddOns\\Antidote\\Media\\icon"   -- the logo, drawn round for this button
 local RADIUS_EXTRA = 5
 local button, tip
 
@@ -79,9 +79,8 @@ local function Create()
     background:SetPoint("CENTER", button, "CENTER")
 
     local icon = button:CreateTexture(nil, "ARTWORK")
-    icon:SetSize(18, 18)
+    icon:SetSize(20, 20)
     icon:SetTexture(ICON)
-    icon:SetTexCoord(0.05, 0.95, 0.05, 0.95)
     icon:SetPoint("CENTER", button, "CENTER")
     button.icon = icon
 

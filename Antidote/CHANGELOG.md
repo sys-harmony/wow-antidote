@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The minimap button and the add-on list now show the addon's own logo, redrawn to stay recognisable at that small size.
+
 ## 1.0.0-beta40 (2026-12-09)
 
 - **Two players before a received debuff is used.** A debuff received from one player only is kept but waits: no sound, not followed in combat, not exported, never passed on. It is used once a second player sends it with the same type. One player alone (a broken or modified client) can no longer make the group ring for a spell that is not a dispellable debuff, nor spread it to other groups.

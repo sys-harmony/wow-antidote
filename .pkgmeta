@@ -1,5 +1,5 @@
 # BigWigs packager: builds the zip players download.
-# The addon lives in Antidote/; tests and repository files stay out of the zip.
+# The addon lives in Antidote/; tests, tools, docs and repository files stay out of the zip.
 package-as: Antidote
 
 move-folders:
@@ -7,6 +7,7 @@ move-folders:
 
 ignore:
   - tests
+  - tools
   - docs
   - README.md
   - LICENSE

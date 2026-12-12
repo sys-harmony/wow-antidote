@@ -15,7 +15,7 @@ local GetIDs = C_UnitAuras and C_UnitAuras.GetUnitAuraInstanceIDs
 local GetByIndex = C_UnitAuras and C_UnitAuras.GetAuraDataByIndex
 local GetByID = C_UnitAuras and C_UnitAuras.GetAuraDataByAuraInstanceID
 local GetTypeColor = C_UnitAuras and C_UnitAuras.GetAuraDispelTypeColor
-local InRange = C_Spell and C_Spell.IsSpellInRange
+local SpellInRange = C_Spell and C_Spell.IsSpellInRange
 local ShouldAurasBeSecret = C_Secrets and C_Secrets.ShouldAurasBeSecret
 
 local SCAN_INTERVAL = 0.10 -- seconds between scans when something changed
@@ -413,8 +413,8 @@ end
 
 -- In range of spell (unknown stays nil).
 local function CheckRange(s, spell, unit)
-	if spell and InRange then
-		local ok, r = pcall(InRange, spell, unit)
+	if spell and SpellInRange then
+		local ok, r = pcall(SpellInRange, spell, unit)
 		if not ok then ns.Fail("C_Spell.IsSpellInRange", r) end
 		if ok and not ns.issecret(r) then s.inRange = r end
 	end

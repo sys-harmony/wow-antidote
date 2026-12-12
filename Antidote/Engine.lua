@@ -153,8 +153,9 @@ local function InitButton(b, w, h, spec, inset)
 		fs:SetPoint(spec.hint == "1" and "BOTTOMLEFT" or "BOTTOMRIGHT", b, spec.hint == "1" and "BOTTOMLEFT" or "BOTTOMRIGHT", 0, -1)
 		local map = {}
 		for t in pairs(spec.types) do map[t] = spec.hint end
-		local ok, err = false, nil
+		local ok = false
 		if b.SetDispelTypeText then
+			local err
 			ok, err = pcall(b.SetDispelTypeText, b, fs, { showWhenHarmful = true, customDispelTextMap = map })
 			if not ok then ns.Fail("AuraButton:SetDispelTypeText", err) end
 		end

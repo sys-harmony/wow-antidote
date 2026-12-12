@@ -496,13 +496,13 @@ local function Slider(parent, text, minV, maxV, step, get, set, fmt)
 	label:SetPoint("LEFT", f, "LEFT", 0, 0)
 	local s = CreateFrame("Slider", nil, f)
 	-- Value on the slider's steps, within range.
-	local function Clamp(v)
+	local function Snap(v)
 		v = math.floor((v - minV) / step + 0.5) * step + minV
 		return math.min(maxV, math.max(minV, v))
 	end
 	-- Sets the value (and the setting) if it changed.
 	local function Apply(v)
-		v = Clamp(v)
+		v = Snap(v)
 		if v ~= f.value then
 			f.value = v
 			set(v)
@@ -542,7 +542,7 @@ local function Slider(parent, text, minV, maxV, step, get, set, fmt)
 	end)
 	f.slider, f.minus, f.plus, f.Apply = s, minus, plus, Apply
 	refreshers[#refreshers + 1] = function()
-		f.value = Clamp(get())
+		f.value = Snap(get())
 		f.updating = true
 		s:SetValue(f.value)
 		f.updating = false

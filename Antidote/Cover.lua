@@ -152,7 +152,7 @@ end
 function ns:UpdateCover()
 	local was = active
 	active = ns:CoverOn() and IsInRaid() and (ns.spells and ns.spells.best and next(ns.spells.best)) and true or false
-	local changed = false
+	local changed
 	if active then
 		local now = GetTime()
 		local cand, unknown = Compute(now)

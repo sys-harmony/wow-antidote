@@ -1,0 +1,90 @@
+# Developing Antidote
+
+`tests/`, `tools/` and `docs/` are for development: they never go into the players' zip (see `.pkgmeta`).
+
+## Ground rules
+
+WoW: Forever runs the modern client API (Midnight era) on Lua 5.1. Two rules shape the whole addon, and are restated at the top of `Core.lua`:
+
+- **Secret values.** In combat the game hides aura data from addons: names, spell IDs and dispel types become secret values. A value that may be secret is never compared, computed with or used as a table key; test it with `ns.issecret` first.
+- **Secure frames.** In combat no addon may change which unit a spell targets. Secure frames (the squares, the Quick dispel button, the Antidote keys) are only changed out of combat, through `ns:RunOOC()`, which queues the change until the fight ends.
+
+## The files
+
+Everything below lives in `Antidote/`, in the order of `Antidote.toc`.
+
+| File | Role |
+|---|---|
+| `Locales.lua`, `Locales_*.lua` | English base and French; one file per other language. Each language is a function that overwrites the English texts it translates |
+| `Locales_Done.lua` | Applies the game's language, or the one chosen with `/anti lang` |
+| `Core.lua` | Namespace, saved variables and their migrations, events, the out-of-combat queue, secret-safe helpers |
+| `Spells.lua` | Dispel spells per class, the debuff types each cures, which spell goes on slot 1 and 2, the answer to mind control |
+| `Ignore.lua` | Debuffs left alone: harmless ones, ones to keep, ones irrelevant to some classes |
+| `Roster.lua` | Group list, role tiers and priority profiles |
+| `Cover.lua` | Covered groups: raid groups another dispeller already takes care of |
+| `Scanner.lua` | Who has a debuff we can cure, and the next player to cure, shared between players of the same class |
+| `Engine.lua` | Squares coloured by the game itself while it hides debuffs from addons |
+| `Sound.lua` | The alert sound, once per wave |
+| `Sync.lua` | Raid rules shared by the raid leader (`/anti master`) |
+| `KnownData.lua`, `Known.lua` | Dispellable debuffs: built in, seen here, and exchanged with the group's other Antidotes |
+| `Secure.lua` | The hidden secure buttons behind the Antidote keys and the macro |
+| `Grid.lua`, `Spot.lua` | The grid of squares and the Quick dispel button |
+| `Move.lua` | Alt + drag moves the block |
+| `Minimap.lua` | The minimap button |
+| `Config.lua` | Slash commands and the options window |
+| `README.md` | The full player guide, shipped in the zip |
+| `CHANGELOG.md` | What changes, version by version, for players |
+
+The text of the CurseForge and Wago page is in `docs/description.md`, English first, then French.
+
+## Saved data
+
+`AntidoteDB` is shared by all characters: the settings of each character (under `"First Surname - Realm"`), the language and the learned debuffs. `AntidoteCharDB` only holds what belongs to one character's session: spell overrides and the raid-master switch. `AntidoteDB` carries a version number: `MIGRATIONS` in `Core.lua` converts older data one version at a time, and data saved by a newer version is kept and used as far as this version understands it. Never edit a published migration: add a new one. `tests/test_login.lua` covers old, current, newer and broken saves.
+
+## Network messages
+
+Antidote talks to the group's other Antidotes over hidden addon messages:
+
+- `Sync.lua`: raid rules, from the raid leader or an assistant only. The message carries a protocol number (`PROTO`); rules of another protocol are ignored.
+- `Known.lua`: learned debuffs, and questions about debuffs received from a single player. A received debuff is used once two players have sent it.
+
+Nothing is sent in combat. `tests/test_multiclient.lua` runs several clients over a channel that delays, doubles and loses messages.
+
+## Adding a language
+
+Add `Locales_xxXX.lua` with `ns.LOCALES.xxXX = function(L) ... end`, list it in `Antidote.toc` before `Locales_Done.lua`, and run `lua5.1 check_locales.lua` from `tests/`: it reports missing texts and placeholders (`%s`, `%d`) that do not match English.
+
+## Building in learned debuffs
+
+Players send what Antidote learned with `/anti learned export`. Save each message in a text file, then:
+
+```sh
+lua5.1 tools/merge_learned.lua --dry-run export1.txt export2.txt   # what would change
+lua5.1 tools/merge_learned.lua export1.txt export2.txt             # writes Antidote/KnownData.lua
+```
+
+A debuff is built in when a player saw it himself, or when two players received it. A type that differs between sources is left out and reported.
+
+## Checking
+
+```sh
+luacheck .                         # lint, configured in .luacheckrc
+cd tests && lua5.1 run_tests.lua   # the test suite, see tests/README.md
+```
+
+The CI runs both on every push. `.luacheckrc` lists the WoW API the addon uses: luacheck reports any other global, which is either new API to add to the list or a typo.
+
+## Releasing a version
+
+The version number comes from the git tag: the TOC holds `@project-version@`, which the BigWigs packager fills in. While Antidote is in beta, versions are `1.0.0-betaNN`.
+
+1. Add the version at the top of `Antidote/CHANGELOG.md`.
+2. If the page changes, update `docs/description.md`.
+3. Commit and push, then tag the version and push the tag:
+
+   ```sh
+   git tag -a 1.0.0-beta41 -m "Antidote 1.0.0-beta41"
+   git push origin 1.0.0-beta41
+   ```
+
+The release workflow runs the lint and the tests on the tagged commit, then the packager publishes to CurseForge, Wago and GitHub Releases.

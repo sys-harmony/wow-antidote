@@ -1,0 +1,11 @@
+name: Idea
+description: Suggest a feature or an improvement.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: What you would like Antidote to do, and in which situation it would help.
+    validations:
+      required: true

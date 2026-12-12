@@ -1,0 +1,54 @@
+name: Bug report
+description: Something in Antidote does not work as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for taking the time. The more precise the report, the faster the fix.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected instead
+      placeholder: 'For example: "a square stayed dark", "the grid disappeared after a reload".'
+    validations:
+      required: true
+  - type: input
+    id: class
+    attributes:
+      label: Your class and level
+      placeholder: Priest 60
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      multiple: true
+      options:
+        - Solo
+        - 5-player dungeon
+        - Raid
+        - Open world
+        - In combat
+        - Out of combat
+    validations:
+      required: true
+  - type: textarea
+    id: status
+    attributes:
+      label: Output of /anti status
+      description: Typed right after the problem. Its first line gives your Antidote version.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: debug
+    attributes:
+      label: Lua error or /anti debug output
+      description: 'Lua errors show with /console scriptErrors 1 (or BugSack). If a debuff was not shown: /anti debug on, play until it happens again, then paste what Antidote writes in the chat.'
+      render: text
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot
+      description: Drag an image here if you can (the grid, the button, the tooltip).

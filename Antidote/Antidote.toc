@@ -47,6 +47,7 @@ Sound.lua
 Sync.lua
 KnownData.lua
 Known.lua
+KnownNet.lua
 Secure.lua
 Grid.lua
 Spot.lua

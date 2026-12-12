@@ -248,7 +248,7 @@ STRATEGIES.off = function(W, me, now)
     end
 end
 
--- "guild": the usual guild habit, done by each priest on his own: myself, then my
+-- "guild": the usual guild habit, done by each priest on their own: myself, then my
 -- group (healers, dispellers, others), then the other groups (same order)
 STRATEGIES.guild = function(W, me, now)
     if W.curable[me.unit] then return me end
@@ -265,7 +265,7 @@ STRATEGIES.rr = function(W, me, now)
     return PickWithOwners(W, me, W.targets, W.ownersRR, now)
 end
 
--- "rr+group": same, but each player preferably goes to a priest of his group
+-- "rr+group": same, but each player preferably goes to a priest of their group
 STRATEGIES.rrgroup = function(W, me, now)
     return PickWithOwners(W, me, W.targets, W.ownersRRG, now)
 end

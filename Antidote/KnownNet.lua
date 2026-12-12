@@ -106,7 +106,7 @@ local function Chunks(ids, room)
 end
 
 local recent = {} -- spell ID -> when it went over the channel (sent or received)
-local reports = {} -- spell ID -> { [player key] = when he sent it }
+local reports = {} -- spell ID -> { [player key] = when they sent it }
 
 ------------------------------------------------------------------------
 -- Group members
@@ -275,7 +275,7 @@ local function FirstWitness(e)
 end
 
 -- Asks the group about pending debuffs: those not asked for ASK_AGAIN, or
--- since an Antidote joined the group or came back (his hello: he may know them,
+-- since an Antidote joined the group or came back (their hello: they may know them,
 -- or have missed the question during a loading screen). Only when somebody else
 -- than their witnesses can answer.
 local function AskDue()
@@ -349,7 +349,7 @@ local function FlushAnswers()
     SendEntries(ids)
 end
 
--- Q1: someone asks about debuffs he heard from witness only. Those I know are
+-- Q1: someone asks about debuffs they heard from witness only. Those I know are
 -- sent after a short random delay, unless somebody else answers first. Those I
 -- have pending from the same witness count as asked (the answers serve me too).
 local function OnAsk(key, text)
@@ -384,7 +384,7 @@ local round, retries = 0, 0
 local roundStart = nil -- first hello of the round being compared
 
 -- Count of the known entries and hash of each bucket (order-free). The pending
--- entries whose witness is in the group count in the hashes: he holds them, so
+-- entries whose witness is in the group count in the hashes: they hold them, so
 -- they need not be sent to me again. They are never in the count, which picks
 -- the one who sends (only known entries are sent).
 local function Digest()
@@ -491,7 +491,7 @@ local function CheckWaiting()
     if not next(waiting) then return end
     wipe(waiting)
     ExtrasSoon() -- what did come
-    -- the buckets never came (he left, a loading screen): hello again, twice at most
+    -- the buckets never came (they left, a loading screen): hello again, twice at most
     if retries < 2 then
         retries = retries + 1
         HelloSoon(1 + math.random() * 2)
@@ -651,7 +651,7 @@ local function OnMessage(_, prefix, text, channel, sender)
     if not heard[key] or kind == "D1:" then
         -- a new Antidote, or one who joined or came back: ask again what waits
         newPeerAt = Now()
-        if next(pending) then AskSoon(12) end -- after the round his hello starts
+        if next(pending) then AskSoon(12) end -- after the round their hello starts
     end
     heard[key] = GetTime()
     if kind == "E1:" then

@@ -107,7 +107,7 @@ function ns:DebugScan()
 end
 
 -- Probe: when a member's debuffs change, what each of the game's filters returns
--- for him (a count, "hidden" when the list is secret, "-" when the game refuses
+-- for them (a count, "hidden" when the list is secret, "-" when the game refuses
 -- the filter), and whether auras are secret right now. A line only when it
 -- changes, and something is (or was) there or auras are secret.
 local PROBE_FILTERS = { "HARMFUL", "HARMFUL|RAID", "HARMFUL|RAID_PLAYER_DISPELLABLE", "HARMFUL|DISPELLABLE" }

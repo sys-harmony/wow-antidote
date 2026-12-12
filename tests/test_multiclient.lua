@@ -246,7 +246,7 @@ do
     Run(10)
     local ok = true
     for _, c in ipairs({ aube, brume, cendre }) do ok = ok and c.ns.cfg.priorityNames[1] == "roc val" end
-    check(ok, "his next change reaches everyone")
+    check(ok, "their next change reaches everyone")
 end
 
 section("Demoted, promoted again")
@@ -257,13 +257,13 @@ do
     SetRank("Chef", false, false)
     SetRank("Roc", true, false)
     Run(4)
-    check(brume.ns:RaidRulesSource() == nil and cendre.ns:RaidRulesSource() == nil, "Chef no longer leads nor assists: his rules are dropped")
+    check(brume.ns:RaidRulesSource() == nil and cendre.ns:RaidRulesSource() == nil, "Chef no longer leads nor assists: their rules are dropped")
     SetRank("Chef", false, true)
     Run(8)
-    check(Follows(brume, "Chef") and Follows(cendre, "Chef"), "promoted to assistant: everyone follows him again")
+    check(Follows(brume, "Chef") and Follows(cendre, "Chef"), "promoted to assistant: everyone follows them again")
 end
 
-section("Two masters: the raid leader wins, his assistant takes over")
+section("Two masters: the raid leader wins, their assistant takes over")
 do
     local chef, aube, brume, cendre = Standard(8)
     aube.ns.db.profile = "detox"
@@ -276,10 +276,10 @@ do
     Cmd(chef, "master off")
     Run(10)
     check(brume.ns:RaidRulesSource() == "Aube Val" and cendre.ns:RaidRulesSource() == "Aube Val" and brume.ns.cfg.profile == "detox",
-        "the raid leader stops sharing: his assistant's rules take over")
+        "the raid leader stops sharing: their assistant's rules take over")
 end
 
-section("The raid leader loses his rank: his assistant's rules take over")
+section("The raid leader loses their rank: their assistant's rules take over")
 do
     local chef, aube, brume, cendre = Standard(10)
     aube.ns.db.profile = "detox"
@@ -289,7 +289,7 @@ do
     Cmd(aube, "master on")
     Run(8)
     check(Follows(brume, "Chef") and Follows(cendre, "Chef"), "the raid leader's rules win")
-    SetRank("Chef", false, false) -- he hands the lead to Roc and is no longer assistant
+    SetRank("Chef", false, false) -- they hand the lead to Roc and are no longer assistant
     SetRank("Roc", true, false)
     Run(10)
     check(brume.ns:RaidRulesSource() == "Aube Val" and cendre.ns:RaidRulesSource() == "Aube Val" and cendre.ns.cfg.profile == "detox",
@@ -324,7 +324,7 @@ do
     local ok = true
     for _, c in ipairs({ aube, brume, cendre }) do ok = ok and Follows(c, "Chef") and c.ns.cfg.cover == true end
     check(ok, "the raid leader turns covered groups on: every member applies it")
-    check(aube.ns.db.cover == false, "a member's own setting is kept (back when he stops following)")
+    check(aube.ns.db.cover == false, "a member's own setting is kept (back when they stop following)")
     chef.ns.db.cover = false
     chef.ns:OnLocalRulesChanged()
     Run(8)
@@ -390,13 +390,13 @@ do
     Run(4)
     check(Pending(brume, 500001) and Pending(roc, 500001) and not brume.ns.known[500001] and not roc.ns.known[500001],
         "a priest sees a curse on the rogue: the others hold it, pending (one player said it)")
-    check(aube.ns.known[500001] and not aube.ns.known[500001].r, "for the one who saw it, it is his own")
+    check(aube.ns.known[500001] and not aube.ns.known[500001].r, "for the one who saw it, it is their own")
     check(Sent(aube, "E") == 1 and Sent(brume, "E") == 0, "one message, from the one who saw it")
     See(brume, 6, 500001, "Curse")
     Run(4)
     local e = roc.ns.known[500001]
     check(brume.ns.known[500001] and not brume.ns.known[500001].r and e and e.t == "Curse" and e.r,
-        "the other priest sees it too: his own, and the warrior's Antidote now has it from two players")
+        "the other priest sees it too: their own, and the warrior's Antidote now has it from two players")
     check(Errors() == 0, "no Lua errors")
 end
 
@@ -457,7 +457,7 @@ do
     Seed(cendre, 530000, 7, "P") -- 7 nobody else has
     Run(60)
     check(Knows(cendre, 520000, 40) and PendingAll(aube, 530000, 7) and PendingAll(brume, 530000, 7),
-        "everyone ends up with every debuff: the 7 only he knows wait for a second player")
+        "everyone ends up with every debuff: the 7 only they know wait for a second player")
     check(Count(aube) == 40 and Count(brume) == 40 and Count(cendre) == 47, "40, 40 and 47 usable, no duplicates")
     check(Errors() == 0, "no Lua errors")
 end
@@ -481,7 +481,7 @@ do
     brume.M.fire("PLAYER_ENTERING_WORLD")
     check(not Pending(brume, 540001) and Pending(cendre, 540003), "lost during the loading screen")
     Run(60)
-    check(Holds(brume, 540000, 3), "after the loading screen, he catches up")
+    check(Holds(brume, 540000, 3), "after the loading screen, they catch up")
     -- in combat nothing leaves; it goes after the fight
     cendre.M.inCombat = true
     cendre.M.fire("PLAYER_REGEN_DISABLED")
@@ -505,7 +505,7 @@ do
     See(aube, 6, 550001, "Curse")
     See(brume, 5, 550002, "Magic")
     Run(10)
-    check(not Pending(brume, 550001) and not Pending(aube, 550002) and brume.ns.known[550002], "off: he learns for himself, sends and takes nothing")
+    check(not Pending(brume, 550001) and not Pending(aube, 550002) and brume.ns.known[550002], "off: they learn for themselves, send and take nothing")
     Cmd(brume, "learned share on")
     Run(60)
     check(Pending(brume, 550001) and Pending(aube, 550002), "on again: both catch up")
@@ -528,11 +528,11 @@ do
         Run(30)
     end
     check(Sent(aube, "B", marks[aube]) == 0 and Sent(aube, "E", marks[aube]) == 0 and Sent(brume, "Q", marks[brume]) == 0,
-        "three loading screens: nothing sent again (his digest counts what he holds from Aube)")
+        "three loading screens: nothing sent again (their digest counts what they hold from Aube)")
     local cendre = NewClient("Cendre")
     Seed(cendre, 560000, 100, "C")
     Run(60)
-    check(Knows(brume, 560000, 100), "a third Antidote who knows them joins: Brume asks, he answers, usable")
+    check(Knows(brume, 560000, 100), "a third Antidote who knows them joins: Brume asks, they answer, usable")
     check(Errors() == 0, "no Lua errors")
 end
 
@@ -546,7 +546,7 @@ do
     lame.M.fire("PLAYER_ENTERING_WORLD")
     Run(60)
     check(PendingAll(aube, 570000, 20) and PendingAll(brume, 570000, 20), "held pending by the others")
-    See(aube, 6, 570100, "Magic") -- one Aube saw himself
+    See(aube, 6, 570100, "Magic") -- one Aube saw first-hand
     Run(5)
     local rang, own = false, false
     for _, r in pairs(aube.M.auraSounds) do

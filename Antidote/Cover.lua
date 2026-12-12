@@ -178,7 +178,7 @@ function ns:CoverOf(info, ty)
     return g and g[ty] or nil
 end
 
--- Covered for every type you cure: who covers him (the first type's), or nil.
+-- Covered for every type you cure: who covers them (the first type's), or nil.
 function ns:FullyCovered(info)
     if not active or not info or not info.groupKnown or info.isPlayer then return nil end
     local g = committed[info.group]

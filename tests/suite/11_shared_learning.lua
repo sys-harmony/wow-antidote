@@ -27,7 +27,7 @@ do
     SetAuras("raid5", { { id = 3903, type = nil, spellId = 391003, name = "Faiblesse" } })
     local c1, c2 = ns.known[391001], ns.known[391002]
     check(c1 and c1.t == "Curse" and not c1.r and c1.n == "Malédiction de Tranchebauge" and ns.learned[391001] == c1,
-        "a priest learns a curse he cannot cure (for the mages), saved for every character")
+        "a priest learns a curse they cannot cure (for the mages), saved for every character")
     check(c2 and c2.t == "Poison" and ns.known[391003] == nil, "a poison too; a debuff without a dispel type is not")
     check(c1.z == 0 and c1.s == 2, "with its instance and the secrecy the game gives it")
     -- 2) the game hides auras in combat: nothing learned then, but what remains is learned at the end

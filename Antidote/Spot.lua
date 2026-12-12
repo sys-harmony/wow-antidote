@@ -1,8 +1,8 @@
 -- Antidote - Spot: the Quick dispel button
 -- The Quick dispel button: the square at the top of the block (Grid.lua) that
 -- cures the next player. One secure button. Out of combat Antidote points it at
--- the next player and the spell for his debuff (attributes, allowed out of
--- combat, as the first Decursive did), so any click cures him; mind-controlled
+-- the next player and the spell for their debuff (attributes, allowed out of
+-- combat, as the first Decursive did), so any click cures them; mind-controlled
 -- (attackable) players are never its target. In combat the game freezes secure
 -- buttons and, on WoW Forever, hides debuffs from addons: the button is grey and
 -- casts nothing, the squares take over (they are in priority order and the game
@@ -22,7 +22,7 @@ local FALLBACK_ICON = "Interface\\Icons\\Spell_Holy_DispelMagic"
 local GOLD = { 1, 0.82, 0.1 } -- the next player's halo (Grid.lua)
 
 -- Restricted snippet run before each click: out of combat only, the next player
--- and the spell for his debuff (set by ns:SetSpotAuto).
+-- and the spell for their debuff (set by ns:SetSpotAuto).
 local CLICK = [=[
     self:SetAttribute("atd-cast", nil)
     if PlayerInCombat() then return false end
@@ -70,7 +70,7 @@ local function Incoming()
 end
 
 ------------------------------------------------------------------------
--- Tooltip: the next player's, as on his square, or why the button is grey.
+-- Tooltip: the next player's, as on their square, or why the button is grey.
 ------------------------------------------------------------------------
 local function FillTip(t)
     local unit = ns.nextUnit

@@ -118,7 +118,7 @@ do
     check(ns.nextUnit == "raid3", "still the rogue a moment later")
     M.advance(1.6)
     check(ns.nextUnit == "raid2", "after 3 seconds, the tank comes first again")
-    -- only one player to cure: he stays chosen
+    -- only one player to cure: they stay chosen
     SetAuras("raid3", {})
     AntidoteButton:Click("LeftButton", true)
     M.fire("UI_ERROR_MESSAGE", 50, SPELL_FAILED_LINE_OF_SIGHT)
@@ -228,12 +228,12 @@ do
     M.advance(0.6)
     local sq = Sq13("raid3")
     local shown = sq and sq.engineC and M.EngineVisible(sq.engineC)
-    check(sq and sq.engine._shown and shown and shown._type == "Magic", "the game lights his square with the Magic colour")
+    check(sq and sq.engine._shown and shown and shown._type == "Magic", "the game lights their square with the Magic colour")
     check(sq.engineC._slots[1].filter == "HARMFUL|RAID", "its slots use your filter, as out of combat (beta36)")
     -- a Magic debuff the game says you cannot remove: never lit (beta36)
     SetAuras("raid3", { { id = 2899, type = "Magic", spellId = 779001, notRaid = true } })
     M.advance(0.6)
-    check(St("raid3").hidden and not (sq.engineC and M.EngineVisible(sq.engineC)), "a debuff the game says you cannot remove does not light his square")
+    check(St("raid3").hidden and not (sq.engineC and M.EngineVisible(sq.engineC)), "a debuff the game says you cannot remove does not light their square")
     SetAuras("raid3", { stun })
     M.advance(0.6)
     check(M.EngineVisible(sq.engineC) ~= nil, "the stun lights it again")
@@ -242,7 +242,7 @@ do
     for _, l in ipairs(M.printed) do
         if tostring(l):find(ns.L.PROBE_YES, 1, true) and tostring(l):find("Voleur", 1, true) then probed = true end
     end
-    check(probed, "debug probe: a line for him, auras secret = yes, with each filter's count")
+    check(probed, "debug probe: a line for them, auras secret = yes, with each filter's count")
     ns.db.debug = false
     -- /anti status says the game made auras secret
     Fight(false)
@@ -353,7 +353,7 @@ do
     M.secureClicks = {}
     M.cursorOver = sq4
     AntidoteButton2:Click("LeftButton", true)
-    check(M.secureClicks[1] and M.secureClicks[1].unit == "raid4", "key 2 over a game-lit square casts on him")
+    check(M.secureClicks[1] and M.secureClicks[1].unit == "raid4", "key 2 over a game-lit square casts on them")
     M.cursorOver = nil
     -- 4) roster change in combat: nothing touched until the fight ends
     local built = E.built

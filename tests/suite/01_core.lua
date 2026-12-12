@@ -241,10 +241,10 @@ do
     check(b and b._protected and b._parent == ns.spotFrame, "one secure button inside the block")
     check(ns.spotSlots == nil and ns.spotShield == nil and ns.TestSpot == nil, "no stack of buttons, no shield, no button test any more")
     check(b:GetAttribute("type") == "spell", "it casts spells")
-    -- out of combat: any click, the next player and the spell for his debuff
+    -- out of combat: any click, the next player and the spell for their debuff
     OnlyDebuff("raid7", 9301, "Disease")
     check(ns.nextUnit == "raid7" and b:GetAttribute("atd-autounit") == "raid7" and b:GetAttribute("atd-autospell") == "Abolir maladie",
-        "out of combat it points at the next player, with the spell for his debuff")
+        "out of combat it points at the next player, with the spell for their debuff")
     M.secureClicks = {}
     b:Click("LeftButton", true)
     check(Last() and Last().frame == b and Last().unit == "raid7" and Last().spell == "Abolir maladie", "left click: cured with the right spell")
@@ -260,7 +260,7 @@ do
     local tl = _G.AntidoteTooltip._lines or {}
     local named = false
     for _, l in ipairs(tl) do if tostring(l):find(ns.unitInfo.raid7.name, 1, true) then named = true end end
-    check(named, "tooltip: the next player's, as on his square")
+    check(named, "tooltip: the next player's, as on their square")
     b._scripts.OnLeave(b)
     M.mouseOver = nil
     -- nothing to cure: grey, nothing cast

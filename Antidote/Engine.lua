@@ -363,7 +363,7 @@ function Engine:SoundSpellList()
     return soundList
 end
 
--- Not for this player: a type another class covers, or a debuff ignored for his
+-- Not for this player: a type another class covers, or a debuff ignored for their
 -- class (Ignore.lua).
 local function Unwanted(info, id, e, skip)
     if skip and skip[e.t] then return true end

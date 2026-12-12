@@ -26,7 +26,7 @@
 --   Q1:<witness>:<ids>                     who else knows these? (pending, heard
 --                                          from <witness> only; base-36 deltas)
 -- entry = <spellID><M|C|D|P>[<instanceID>], lower case letter: crowd control.
--- Someone joins: he says hello with his digest, those who differ answer with
+-- Someone joins: they say hello with their digest, those who differ answer with
 -- theirs; the one who knows most sends the buckets that differ (not what went
 -- over the channel since), the others then send only what it left out. New
 -- debuffs seen here are sent at once. What arrives from one player only is then

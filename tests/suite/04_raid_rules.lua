@@ -92,7 +92,7 @@ From("Chef", "R:12:1:1:v3;custom;FOO,BAR;110m;;;;")
 From("Chef", "R:13:1:99:v3;tank")
 check(ns.cfg.profile == "custom", "unknown version, unknown profile, bad order or bad parts are ignored")
 
--- the master loses his rank
+-- the master loses their rank
 Raid({ raid2 = { leader = false }, raid3 = { leader = true, assist = false } })
 check(ns.cfg.profile == "smart" and ns:RaidRulesSource() == nil, "the master is no longer leader or assistant: rules dropped")
 
@@ -306,7 +306,7 @@ M.advance(1)
 M.sent = {}
 Raid({ raid1 = { assist = true }, raid2 = { leader = true } })
 M.advance(3.5)
-check(#Sent("^R:") >= 1, "a master demoted, then promoted again, shares his rules again")
+check(#Sent("^R:") >= 1, "a master demoted, then promoted again, shares their rules again")
 -- who follows: only answers to the current rules count
 M.sent = {}
 ns:BroadcastRules()
@@ -316,12 +316,12 @@ check(ns:SyncStatusText() == ns.L.STATUS_RULES_MASTER:format(1, 1), "Brume follo
 ns.db.priorityNames = { "lame" }
 M.sent = {}
 ns:BroadcastRules()
-check(ns:SyncStatusText() == ns.L.STATUS_RULES_MASTER:format(1, 0), "new rules: Brume no longer counts until he answers them")
+check(ns:SyncStatusText() == ns.L.STATUS_RULES_MASTER:format(1, 0), "new rules: Brume no longer counts until they answer them")
 local s2 = tonumber(Sent("^R:")[1].msg:match("^R:(%d+):"))
 From("Brume", ("A:%d:1:1.0"):format(s2))
 M.sent = {}
 ns:BroadcastRules() -- the same rules again (a newcomer asked): answers stay valid
-check(ns:SyncStatusText() == ns.L.STATUS_RULES_MASTER:format(1, 1), "the same rules sent again: his answer still counts")
+check(ns:SyncStatusText() == ns.L.STATUS_RULES_MASTER:format(1, 1), "the same rules sent again: their answer still counts")
 ns.db.priorityNames = {}
 -- (beta19) messages from outside the group
 SlashCmdList.ANTIDOTE("master off")
@@ -334,7 +334,7 @@ Whisper("Inconnu Ailleurs", "A:1:1:1.0")
 check(ns:SyncStatusText() == statusBefore, "an answer whispered by someone outside the group is not counted")
 Whisper("Brume", "A:1:1:1.0")
 check(ns:SyncStatusText() ~= statusBefore, "a group member's whispered answer is")
--- (beta20) an answer to rules the master never sent (a number from before his /reload, or forged)
+-- (beta20) an answer to rules the master never sent (a number from before their /reload, or forged)
 M.sent = {}
 ns:BroadcastRules()
 local current = tonumber(Sent("^R:")[1].msg:match("^R:(%d+):"))
@@ -345,7 +345,7 @@ Whisper("Lame", ("A:%d:1:1.0"):format(current))
 check(ns:SyncStatusText() ~= beforeForged, "the same member answering the current rules is")
 M.sent = {}
 for _ = 1, 5 do Whisper("Inconnu Ailleurs", "Q") M.advance(1.2) end
-check(#Sent("^R:") == 0, "requests whispered from outside the group do not make the master send his rules again")
+check(#Sent("^R:") == 0, "requests whispered from outside the group do not make the master send their rules again")
 SlashCmdList.ANTIDOTE("master off")
 Raid()
 local fake = "v3;tank;;111m;;;;"

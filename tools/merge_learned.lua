@@ -5,11 +5,11 @@
 -- An export is the text of the in-game export window: one line per debuff,
 --   [spellID] = { "Magic", instanceID }, -- name, zone (received)
 -- with the instance ID optional and "(received)" when the player got it from
--- another Antidote rather than seeing it himself. Other lines are ignored, so a
+-- another Antidote rather than seeing it themselves. Other lines are ignored, so a
 -- whole message can be pasted as is.
 --
 -- The same rules as in game decide what gets built in:
---   * a debuff seen by a player himself is accepted;
+--   * a debuff seen by a player themselves is accepted;
 --   * a debuff only received must come from at least two exports;
 --   * a debuff whose type differs between two sources (exports or the current
 --     KnownData.lua) is left out and reported: the author decides.

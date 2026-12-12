@@ -63,12 +63,12 @@ do
     check(ns.nextUnit == "raid3" and SpotGrey(), "in combat again: next player found, the button stays grey (out of combat only, beta35)")
     check(ns.spotOverlay.corner == nil, "no small '?' in its corner any more (beta35): lit or grey only")
     local sq3, sq4 = Sq13("raid3"), Sq13("raid4")
-    check(sq3.fill._shown and not sq3.engine._shown and sq3.glow._shown, "his square: Antidote's own colour and halo")
+    check(sq3.fill._shown and not sq3.engine._shown and sq3.glow._shown, "their square: Antidote's own colour and halo")
     check(sq4.engine._shown and not St("raid4").curable and M.EngineVisible(sq4.engineC)._type == "Disease", "the hidden disease: lit by the game, not chosen by Antidote")
     -- crowd control on the healer comes first, in combat too
     SetAuras("raid5", { { id = 2813, type = "Magic", spellId = 778003, name = "Sommeil", cc = true } })
     M.advance(0.3)
-    check(St("raid5").cc and ns.nextUnit == "raid5", "crowd control on the healer (remembered): he comes first, in combat")
+    check(St("raid5").cc and ns.nextUnit == "raid5", "crowd control on the healer (remembered): they come first, in combat")
     -- cost: a few lookups, each player at most 5 times a second
     M.spellLookups = 0
     for _ = 1, 10 do M.fire("UNIT_AURA") M.advance(0.1) end
@@ -339,7 +339,7 @@ do
     M.inCombat = false
     M.fire("PLAYER_REGEN_ENABLED")
     M.advance(0.6)
-    check(#Centres() == cols + 2 and math.abs(ButtonX() - x0) < 1e-6, "after the fight: his square is gone, the button has not moved")
+    check(#Centres() == cols + 2 and math.abs(ButtonX() - x0) < 1e-6, "after the fight: their square is gone, the button has not moved")
     World13()
 
     -- Esc > Options > AddOns > Antidote: the short page as before; its button opens
@@ -419,14 +419,14 @@ do
         "two Voleur in the group: the full name is asked for")
     SlashCmdList.ANTIDOTE("skip add Voleur Gris")
     check(ns.db.skipNames["voleur gris"] and ns:IsSkipped(ns.unitInfo.raid7) and not ns:IsSkipped(ns.unitInfo.raid3),
-        "the full name means him only, not his namesake")
+        "the full name means them only, not their namesake")
     M.printed = {}
     SlashCmdList.ANTIDOTE("tank add Inconnu")
     check(Has(M.printed, ns.L.NAME_FULL:format("Inconnu")) and not next(ns.db.tankNames), "nobody of that first name: the full name is asked for")
     SlashCmdList.ANTIDOTE("tank add Inconnu Loin")
     check(ns.db.tankNames["inconnu loin"], "a full name is saved even out of the group")
     SlashCmdList.ANTIDOTE("tank del inconnu")
-    check(not next(ns.db.tankNames), "removed by his first name: found in the list")
+    check(not next(ns.db.tankNames), "removed by their first name: found in the list")
     M.targetUnit = "raid2"
     check(ns:TargetName() == "Tankou Fer", "/anti tank add on your target saves the full name")
     M.targetUnit = nil
@@ -469,10 +469,10 @@ do
     sq:Click("RightButton", true)
     M.fire("UNIT_SPELLCAST_SUCCEEDED", "player", "cast-1", 552)
     M.advance(0.6)
-    check(ns.abolishUntil.raid2 and ns.nextUnit == "raid4", "your Abolish landed on the tank: he waits, the next player comes")
-    check(St("raid2").curable, "his square keeps its colour")
+    check(ns.abolishUntil.raid2 and ns.nextUnit == "raid4", "your Abolish landed on the tank: they wait, the next player comes")
+    check(St("raid2").curable, "their square keeps its colour")
     sq._scripts.OnEnter(sq)
-    check(Said(ns.L.TIP_ABOLISH:format("Abolir maladie", 7)) or Said(ns.L.TIP_ABOLISH:format("Abolir maladie", 6)), "his tooltip says Abolish is working")
+    check(Said(ns.L.TIP_ABOLISH:format("Abolir maladie", 7)) or Said(ns.L.TIP_ABOLISH:format("Abolir maladie", 6)), "their tooltip says Abolish is working")
     sq._scripts.OnLeave(sq)
     -- out of combat the buff is readable: gone means lost
     SetAuras("raid2", { { id = 701, type = "Disease" } })
@@ -500,12 +500,12 @@ do
     M.fire("UNIT_SPELLCAST_SUCCEEDED", "player", "cast-4", 527)
     M.advance(0.6)
     check(not next(ns.abolishUntil), "Dispel Magic: no wait")
-    -- his remaining debuff is Magic (readable out of combat): not passed over
+    -- their remaining debuff is Magic (readable out of combat): not passed over
     SetAuras("raid2", { { id = 704, type = "Magic" }, { id = 702, spellId = 552 } })
     sq:Click("RightButton", true)
     M.fire("UNIT_SPELLCAST_SUCCEEDED", "player", "cast-5", 552)
     M.advance(0.6)
-    check(ns.nextUnit == "raid2", "Magic left on him: Abolish does not remove it, he stays first")
+    check(ns.nextUnit == "raid2", "Magic left on them: Abolish does not remove it, they stay first")
     -- the option
     wipe(ns.abolishUntil)
     ns.db.abolishWait = false

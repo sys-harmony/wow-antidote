@@ -1,5 +1,5 @@
 -- Raid simulation: several priests running Antidote, with and without sharing.
--- Each priest sees the same raid, reacts 0.3 s after his "next" appears, casts
+-- Each priest sees the same raid, reacts 0.3 s after their "next" appears, casts
 -- an instant dispel (1.5 s global cooldown) that lands 0.15 s later. A cast that
 -- lands on someone already cured is a wasted double dispel.
 -- Usage, from tests/: lua5.1 lab/sim_share.lua [addon dir]
@@ -114,7 +114,7 @@ local function Run(nPriests, share, events)
                 table.remove(flights, i)
             end
         end
-        -- each priest's own Antidote, then the priest himself
+        -- each priest's own Antidote, then the priest themselves
         for _, p in ipairs(priests) do
             local me = M.units[p.token]
             local feared = me.auras[1] and me.auras[1].cc

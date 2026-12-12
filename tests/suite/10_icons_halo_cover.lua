@@ -105,7 +105,7 @@ do
     local gt = _G.AntidoteGameTooltip
     check(AntidoteTooltip:IsShown() and Has(AntidoteTooltip._lines, ns.L.TIP_HIDDEN_LIST), "Antidote's tooltip: debuffs hidden by the game")
     check(gt and gt:IsShown() and gt._gameDebuff and gt._gameDebuff.unit == "raid4" and gt._gameDebuff.index == 1
-        and gt._gameDebuff.filter == "HARMFUL|RAID", "beside it, the game's tooltip for his first debuff you can remove (your filter)")
+        and gt._gameDebuff.filter == "HARMFUL|RAID", "beside it, the game's tooltip for their first debuff you can remove (your filter)")
     check(gt and Has(gt._lines, "game:Brûlure de mana"), "(mock) the game writes the debuff itself")
     local p = gt and gt._points[1]
     check(p and p[1] == "BOTTOMLEFT" and p[2] == AntidoteTooltip and p[3] == "BOTTOMRIGHT", "on the right of Antidote's tooltip, level with it")
@@ -296,9 +296,9 @@ do
     check(Shown() == 12 and Dim("raid3") and Dim("raid4"), "its squares stay, dimmed (no square ever moves)")
     check(ns:CoverOf(Info("raid6"), "Disease") and not ns:CoverOf(Info("raid6"), "Magic") and Normal("raid6"),
         "group 3: the shaman covers disease only; magic stays yours, so not dimmed")
-    check(not ns:FullyCovered(Info("raid8")) and Normal("raid8"), "group 4: a warlock covers nothing (his felhunter may not be out)")
+    check(not ns:FullyCovered(Info("raid8")) and Normal("raid8"), "group 4: a warlock covers nothing (their felhunter may not be out)")
     check(ns:FullyCovered(Info("raid10")) and ns:FullyCovered(Info("raid10")).name == "Brume" and Dim("raid10"),
-        "group 5: another priest covers his group, like any dispeller")
+        "group 5: another priest covers their group, like any dispeller")
     check(not ns:CoverOf(Info("raid12"), "Magic") and Normal("raid12"), "group 6: a druid cures nothing of yours")
     check(not ns:FullyCovered(Info("raid2")) and Normal("raid1") and Normal("raid2"), "your own group stays yours")
     -- 3) per type, out of combat, with the safety net
@@ -311,7 +311,7 @@ do
     check(ns.curableCount == 0, "not counted as yours in /anti status")
     Tick(3.5)
     check(St("raid6").curable and not St("raid6").coveredBy and ns.nextUnit == "raid6" and Sq13("raid6").fill._shown,
-        "still there 3 s later: yours again (safety net), lit, the halo on him")
+        "still there 3 s later: yours again (safety net), lit, the halo on them")
     SetAuras("raid6", { { id = 3902, type = "Magic", spellId = 3902001, name = "Brûlure" } })
     check(not St("raid6").coveredBy and ns.nextUnit == "raid6", "a magic debuff in group 3: yours at once")
     SetAuras("raid6", {})
@@ -323,7 +323,7 @@ do
     SetAuras("raid4", {})
     Tick(1)
     check(Dim("raid4"), "cured: dimmed again")
-    -- 4) the paladin dies: group 2 is yours at once; revived: his again 10 s later
+    -- 4) the paladin dies: group 2 is yours at once; revived: theirs again 10 s later
     M.units.raid3.dead = true
     Tick(0.5)
     check(not ns:FullyCovered(Info("raid4")) and Normal("raid4"), "the paladin dies: group 2 is yours at once")
@@ -331,7 +331,7 @@ do
     Tick(5)
     check(not ns:FullyCovered(Info("raid4")), "revived: still yours 5 s later")
     Tick(7)
-    check(ns:FullyCovered(Info("raid4")) and Dim("raid4"), "10 s after his resurrection, his group is his again")
+    check(ns:FullyCovered(Info("raid4")) and Dim("raid4"), "10 s after their resurrection, their group is theirs again")
     -- 5) group 5: the priest dies, the paladin there still covers it; both gone: yours
     M.units.raid9.dead = true
     Tick(0.5)
@@ -348,7 +348,7 @@ do
     Tick(0.5)
     check(not ns:FullyCovered(Info("raid4")) and not ns:FullyCovered(Info("raid8")), "the paladin moved: group 2 yours at once, group 4 not covered yet")
     Tick(1.5)
-    check(ns:FullyCovered(Info("raid8")) and Dim("raid8"), "then group 4, where he is now")
+    check(ns:FullyCovered(Info("raid8")) and Dim("raid8"), "then group 4, where they are now")
     M.units.raid3.group = 2
     M.fire("GROUP_ROSTER_UPDATE")
     Tick(2)
@@ -356,13 +356,13 @@ do
     M.units.raid3.group = M.secret(2)
     M.fire("GROUP_ROSTER_UPDATE")
     Tick(0.5)
-    check(not ns:FullyCovered(Info("raid4")) and (ns.coverUnknown or 0) >= 1, "his group hidden by the game: group 2 not covered")
+    check(not ns:FullyCovered(Info("raid4")) and (ns.coverUnknown or 0) >= 1, "their group hidden by the game: group 2 not covered")
     M.units.raid3.group = 2
     M.fire("GROUP_ROSTER_UPDATE")
     Tick(2)
     M.units.raid3.dead = M.secret(false)
     Tick(0.5)
-    check(not ns:FullyCovered(Info("raid4")), "his death state hidden: not covered")
+    check(not ns:FullyCovered(Info("raid4")), "their death state hidden: not covered")
     M.units.raid3.dead = false
     Tick(2)
     M.units.raid3.offline = true
@@ -379,7 +379,7 @@ do
     Fight(true)
     M.units.raid3.dead = true
     Tick(1)
-    check(Normal("raid4") and #M.blocked == 0, "in combat the paladin dies: his group lights up again at once")
+    check(Normal("raid4") and #M.blocked == 0, "in combat the paladin dies: their group lights up again at once")
     Fight(false)
     M.units.raid3.dead = false
     Tick(12)

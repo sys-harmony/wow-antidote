@@ -362,7 +362,7 @@ local function DoLayout()
     -- around the centre. A single row is centred (with three squares the middle one
     -- sits under the button's centre); with several rows the squares keep the
     -- columns of the full rows, the last row starting on the left: a player who
-    -- leaves only moves the squares after his, not the whole row by half a square.
+    -- leaves only moves the squares after theirs, not the whole row by half a square.
     local perRow = math.min(cols, count)
     local contentN = math.max(button and btnN or 0, (perRow > 0) and RowWidth(perRow) or 0)
     local widthN = 2 * padN + contentN

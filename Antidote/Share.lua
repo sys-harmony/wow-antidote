@@ -11,7 +11,7 @@ local GetBySpellID = C_UnitAuras and C_UnitAuras.GetUnitAuraBySpellID
 ------------------------------------------------------------------------
 -- Every same-class Antidote computes the same assignment from the same data, with
 -- no messages:
---   1. a dispeller with a debuff he can cure takes himself (not if crowd-controlled);
+--   1. a dispeller with a debuff they can cure takes themselves (not if crowd-controlled);
 --   2. the others take the remaining players in priority order, one each,
 --      preferably from the player's raid group;
 --   3. spare dispellers double up on urgent players (tanks, crowd-controlled
@@ -62,7 +62,7 @@ local function ByPriority(a, b)
     return ns:Compare(a, ns.state[a.unit].cc, b, ns.state[b.unit].cc, sortSharing)
 end
 
--- A free dispeller for this player, from his group first.
+-- A free dispeller for this player, from their group first.
 local function Take(t, dispellers)
     for _, d in ipairs(dispellers) do
         if not used[d] and d.group == t.group then used[d] = true return d end
@@ -97,11 +97,11 @@ local function Reachable(t)
 end
 
 -- Abolish: once your Abolish Disease / Abolish Poison lands on a player (cast
--- by an Antidote square, button or key), he is passed over for ABOLISH_WAIT
+-- by an Antidote square, button or key), they are passed over for ABOLISH_WAIT
 -- seconds: the spell removes one more debuff every 3 seconds, so two of its
 -- ticks are covered, plus a second of margin. Out of combat the buff is
--- readable: if it is gone (dispelled by an enemy), he is offered again at once;
--- so is he if his readable debuff is of a type Abolish does not remove.
+-- readable: if it is gone (dispelled by an enemy), they are offered again at once;
+-- so are they if their readable debuff is of a type Abolish does not remove.
 local ABOLISH_WAIT = 7
 local ABOLISH_KEYS = { ABOLISH_DISEASE = true, ABOLISH_POISON = true }
 local abolishUntil = {} -- unit -> { t = end time, id = spell ID, types = set }
@@ -241,7 +241,7 @@ function ns:NoteCast(unit)
     end
 end
 
--- "Target not in line of sight" right after an Antidote cast: pass him over.
+-- "Target not in line of sight" right after an Antidote cast: pass them over.
 local function OnUIError(_, _, message)
     if not lastCastUnit or issecret(message) or message ~= SPELL_FAILED_LINE_OF_SIGHT then return end
     local now = GetTime()
@@ -254,7 +254,7 @@ ns.OnUIError = OnUIError -- registered by Scanner.lua
 ns.losUntil = losUntil -- for the tests
 
 -- Your own successful cast: an Abolish on the player an Antidote button just
--- cast on starts his wait.
+-- cast on starts their wait.
 local ABOLISH_CAST_WINDOW = 1.5 -- seconds between the click and the success
 function ns.OnOwnCast(spellID)
     if not lastCastUnit or not ns.db or ns.db.abolishWait == false then return end

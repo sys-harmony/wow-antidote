@@ -288,7 +288,7 @@ do
     M.units.raid6.auras = { { id = 1403, type = "Curse" } }
     M.fire("UNIT_AURA", "raid6")
     M.advance(0.12)
-    check(St("raid4").inRange == false, "range of a player with a debuff follows on the next scan, without an event of his own")
+    check(St("raid4").inRange == false, "range of a player with a debuff follows on the next scan, without an event of their own")
     M.units.raid4.inRange = true
     -- new spells: everyone read again at once
     M.advance(0.6)
@@ -418,7 +418,7 @@ do
     M.advance(4)
     local resent = 0
     for _, m in ipairs(M.sent) do if m.msg:find("^R:") then resent = resent + 1 end end
-    check(resent == 0, "/anti prio list and /anti tank list: the master does not send his rules again")
+    check(resent == 0, "/anti prio list and /anti tank list: the master does not send their rules again")
     SlashCmdList.ANTIDOTE("master off")
     ns.cdb.master = false
     check(#M.errors == 0, "no Lua errors: " .. table.concat(M.errors, " | "))

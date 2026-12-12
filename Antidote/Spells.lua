@@ -37,7 +37,7 @@ local DATA = {
 ns.SPELL_DATA = DATA
 
 -- Answer to a mind-controlled member (Decursive's 1.12 list): an offensive dispel
--- or a spell that takes him out of the fight; first known entry wins. Druids and
+-- or a spell that takes them out of the fight; first known entry wins. Druids and
 -- paladins have none (the square still shows it).
 local CHARM = {
     PRIEST = {

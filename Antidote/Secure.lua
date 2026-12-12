@@ -2,7 +2,7 @@
 -- The Antidote keys: hidden SecureActionButtons for key bindings and macros.
 -- A restricted snippet picks the unit before each cast:
 --   0. cursor on the Quick dispel button: the key is a click on it: out of
---      combat the next player with the spell for his debuff; in combat, or with
+--      combat the next player with the spell for their debuff; in combat, or with
 --      nothing to cure, nothing is cast (the button is grey);
 --   1. the grid square under the cursor (geometric test);
 --   2. out of combat only: the unit Antidote chose (attributes cannot change in combat);

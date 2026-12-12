@@ -132,7 +132,7 @@ do
     check(ns.DecodeRules("v2;tank;;110m;roc;lame;brume;") == nil, "rules of another protocol are ignored")
     M.fire("CHAT_MSG_ADDON", "Antidote", "R:1:1:1:v3;smart;;100m;;;;2096@*", "RAID", "Tankou")
     M.advance(0.6)
-    check(ns.syncRules and #ns.cfg.ignoreList == 1, "following the raid leader: his list applies")
+    check(ns.syncRules and #ns.cfg.ignoreList == 1, "following the raid leader: their list applies")
     SetAuras("raid3", { { id = 980, type = "Magic", spellId = 15487, name = "Silence" } })
     check(St("raid3").curable, "the leader's list has no Silence: the rogue's Silence is cured")
     check(#ns.db.ignoreList == 15, "your own list is kept")
@@ -168,10 +168,10 @@ do
     M.fire("UNIT_FLAGS", "raid3")
     M.advance(0.3)
     check(St("raid3").charmed and not St("raid3").curable and St("raid3").cc, "a mind-controlled rogue: red, crowd control, not a dispel target")
-    check(ns.nextUnit ~= "raid3", "he is never 'next' (golden halo, Quick dispel, keys)")
+    check(ns.nextUnit ~= "raid3", "they are never 'next' (golden halo, Quick dispel, keys)")
     sq = Sq13("raid3")
-    check(sq.fill._shown and sq.fill._vc[1] == 1 and sq.fill._vc[2] < 0.2 and sq.ccText._shown, "his square turns red with the '!'")
-    check(not sq.glow._shown, "no golden halo on him")
+    check(sq.fill._shown and sq.fill._vc[1] == 1 and sq.fill._vc[2] < 0.2 and sq.ccText._shown, "their square turns red with the '!'")
+    check(not sq.glow._shown, "no golden halo on them")
     check(Has(TipLines("raid3"), ns.L.TIP_CHARMED), "the tooltip says it")
     sq._scripts.OnEnter(sq)
     local hl = _G.AntidoteHelpTooltip._lines or {}
@@ -179,11 +179,11 @@ do
         and hl[2] == ns.L.HELP_MIDDLE .. " / " .. ns.L.HELP_SHIFT .. " | " .. ns.L.HELP_TARGET,
         "help tooltip: Ctrl-left click answer, then how to target")
     sq._scripts.OnLeave(sq)
-    check(AntidoteButton:GetAttribute("atd-autounit") ~= "raid3", "out of combat the keys never aim at him")
+    check(AntidoteButton:GetAttribute("atd-autounit") ~= "raid3", "out of combat the keys never aim at them")
     M.secureClicks = {}
     sq:Click("LeftButton", true)
     local c = M.secureClicks[#M.secureClicks]
-    check(c and c.unit == "raid3" and c.type == nil, "left click on his square casts nothing")
+    check(c and c.unit == "raid3" and c.type == nil, "left click on their square casts nothing")
     sq:Click("RightButton", true)
     c = M.secureClicks[#M.secureClicks]
     check(c and c.type == nil, "right click casts nothing")
@@ -198,23 +198,23 @@ do
     M.shift = true
     sq:Click("LeftButton", true)
     c = M.secureClicks[#M.secureClicks]
-    check(c and c.type == "target" and c.unit == "raid3", "Shift-click targets him")
+    check(c and c.type == "target" and c.unit == "raid3", "Shift-click targets them")
     M.shift = false
     sq:Click("MiddleButton", true)
     c = M.secureClicks[#M.secureClicks]
-    check(c and c.type == "target" and c.unit == "raid3", "middle click targets him")
-    check(ns.spotButton:GetAttribute("atd-autounit") ~= "raid3", "the Quick dispel button never aims at him")
-    -- the button pointed at him before he was controlled: a click casts nothing
+    check(c and c.type == "target" and c.unit == "raid3", "middle click targets them")
+    check(ns.spotButton:GetAttribute("atd-autounit") ~= "raid3", "the Quick dispel button never aims at them")
+    -- the button pointed at them before they were controlled: a click casts nothing
     ns.spotButton:SetAttribute("atd-autounit", "raid3")
     ns.spotButton:SetAttribute("atd-autospell", "Dissipation de la magie")
     local n0 = #M.secureClicks
     ns.spotButton:Click("LeftButton", true)
-    check(#M.secureClicks == n0, "a stale Quick dispel click on him casts nothing")
+    check(#M.secureClicks == n0, "a stale Quick dispel click on them casts nothing")
     ns.appliedAuto = nil
     ns:UpdateAutoTarget()
     -- in combat: UnitIsCharmed is secret, UnitCanAttack is not
     Fight(true)
-    check(St("raid3").charmed and ns.nextUnit ~= "raid3", "in combat (charm state hidden by the game) he is still detected, never next")
+    check(St("raid3").charmed and ns.nextUnit ~= "raid3", "in combat (charm state hidden by the game) they are still detected, never next")
     -- Forever: auras secret in combat (beta35 switch); the charm check comes first
     M.aurasSecret, M.dropSecretAuras = true, true
     M.fire("UNIT_AURA", "raid3")
@@ -284,9 +284,9 @@ do
     ns:ApplySpellsToButtons()
     M.advance(0.6)
     check(ns:CharmSpell() == nil and St("raid3").charmed and not St("raid3").curable, "druid: no spell, but the square still shows the mind control")
-    check(ns.nextUnit ~= "raid3", "and he is never 'next'")
+    check(ns.nextUnit ~= "raid3", "and they are never 'next'")
     sq = Sq13("raid3")
-    check(sq.fill._shown and sq.fill._vc[1] == 1, "his square is red anyway")
+    check(sq.fill._shown and sq.fill._vc[1] == 1, "their square is red anyway")
     M.secureClicks = {}
     M.ctrl = true
     sq:Click("LeftButton", true)
@@ -294,7 +294,7 @@ do
     c = M.secureClicks[#M.secureClicks]
     check(c and c.type == nil, "Ctrl-left click casts nothing (no answer)")
     M.cursorOver = sq
-    check(M.runSnippet(ns.PRE_CLICK_SNIPPET, AntidoteButton3, "LeftButton", true) == false, "key 3 does nothing on him")
+    check(M.runSnippet(ns.PRE_CLICK_SNIPPET, AntidoteButton3, "LeftButton", true) == false, "key 3 does nothing on them")
     M.cursorOver = nil
     -- mage: Polymorph
     M.units.player.class, M.units.raid1.class = "MAGE", "MAGE"
@@ -326,7 +326,7 @@ do
     check(Has(M.printed, "Mago - Forever"), "/anti chars lists the other characters")
     SlashCmdList.ANTIDOTE("copy mago")
     M.advance(0.3)
-    check(ns.db == before and ns.db.profile == "detox" and ns.db.grid.size == 30 and ns.db.sound == false, "/anti copy Mago: his settings, same table")
+    check(ns.db == before and ns.db.profile == "detox" and ns.db.grid.size == 30 and ns.db.sound == false, "/anti copy Mago: their settings, same table")
     check(ns.db.grid.spacing == 2 and #ns.db.ignoreList == 15, "missing settings are filled in")
     check(math.abs(ns.squares[1]._w - 30) < 1e-9, "the grid follows at once")
     do
@@ -335,9 +335,9 @@ do
         check(p and p[2] == UIParent and math.abs(p[4] + ns.gridFrame._w / 2 - 700) <= px and math.abs(p[5] - 500) <= px,
             "and moves to Mago's place (beta36: the layout alone places it)")
     end
-    check(AntidoteDB.chars["Mago - Forever"].profile == "detox" and AntidoteDB.chars["Mago - Forever"] ~= ns.db, "Mago keeps his own")
+    check(AntidoteDB.chars["Mago - Forever"].profile == "detox" and AntidoteDB.chars["Mago - Forever"] ~= ns.db, "Mago keeps their own")
     ns.db.profile = "tank"
-    check(AntidoteDB.chars["Mago - Forever"].profile == "detox", "changing yours does not touch his")
+    check(AntidoteDB.chars["Mago - Forever"].profile == "detox", "changing yours does not touch theirs")
     SlashCmdList.ANTIDOTE("reset")
     M.advance(0.3)
     check(ns.db.profile == "smart" and ns.db.grid.size == 20 and AntidoteDB.chars["Mago - Forever"].grid.size == 30, "/anti reset: this character only")
@@ -379,7 +379,7 @@ do
     check(AntidoteTooltip._mouse == false, "it never takes the mouse")
     local lines = AntidoteTooltip._lines
     check(Has(lines, "Magounet") and Has(lines, "Brûlure de mana") and Has(lines, ns.L.TYPE_Magic), "name, debuff and type")
-    check(Has(lines, ns.L.TIP_WAITING:match("^[^%%]+")), "how long he has waited")
+    check(Has(lines, ns.L.TIP_WAITING:match("^[^%%]+")), "how long they have waited")
     M.advance(2)
     check(Has(AntidoteTooltip._lines, "2 s") or Has(AntidoteTooltip._lines, "3 s"), "the waiting time goes up while it is shown")
     sq._scripts.OnMouseDown(sq)

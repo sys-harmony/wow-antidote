@@ -16,7 +16,7 @@ local function Tip()
 end
 
 ------------------------------------------------------------------------
--- Square tooltip: who, debuffs, waiting time, who takes him. Shown at once
+-- Square tooltip: who, debuffs, waiting time, who takes them. Shown at once
 -- above the grid's left edge (below if no room), so it covers nothing; never
 -- takes the mouse. A click hides it until the mouse leaves the square. What the
 -- clicks and keys cast is in the help tooltip (below).
@@ -142,7 +142,7 @@ local function FillTip(t, unit)
     else
         t:AddLine(L.NOTHING, 0.5, 0.9, 0.5)
     end
-    -- covered groups (Cover.lua): who takes his debuffs
+    -- covered groups (Cover.lua): who takes their debuffs
     local cov = s and s.coverWho
     if cov and s.coveredNames then
         t:AddLine(L.TIP_COVERED_LIST:format(cov.name, cov.group, table.concat(s.coveredNames, ", ")), 0.5, 0.8, 1, true)

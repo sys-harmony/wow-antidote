@@ -1,5 +1,5 @@
 -- Antidote - Sync: raid rules shared by the raid leader (/anti master)
--- Raid rules: with /anti master, the raid leader (or an assistant) shares his
+-- Raid rules: with /anti master, the raid leader (or an assistant) shares their
 -- rules over the addon channel, out of combat, so every Antidote sorts and splits
 -- the work identically (sharing depends on it).
 -- Shared: profile, custom order, myself first, sharing, pets, filter, covered
@@ -291,7 +291,7 @@ local function AfterRulesChange()
     if ns.RefreshConfigIfShown then ns:RefreshConfigIfShown() end
 end
 
--- Member: tells the master whether he follows (only on change).
+-- Member: tells the master whether they follow (only on change).
 local function Ack(sender, s, doesFollow)
     local text = ("A:%d:%s:%s"):format(s, doesFollow and "1" or "0", tostring(ns.VERSION))
     if not Send(text, "WHISPER", sender) then
@@ -415,7 +415,7 @@ local function OnRules(key, sender, text)
     end
     local newMaster = not follow or follow.from ~= key
     local changed = newMaster or follow.payload ~= payload
-    -- a lower number: the master reloaded and forgot his followers
+    -- a lower number: the master reloaded and forgot their followers
     local restarted = not newMaster and s < (follow.seq or 0)
     follow = { from = key, name = name, sender = sender, rank = rank, seq = s, payload = payload }
     ns.syncRules = data
@@ -451,7 +451,7 @@ local function OnMessage(_, prefix, text, channel, sender)
         OnRules(key, sender, text)
     elseif kind == "X" then
         -- X's number is deliberately not checked: one player's messages arrive in order,
-        -- a pending stop is dropped when he shares again, and a member who missed his
+        -- a pending stop is dropped when they share again, and a member who missed their
         -- last rules would otherwise keep rules nobody shares.
         if follow and follow.from == key then
             Drop(L.SYNC_STOPPED:format(follow.name))

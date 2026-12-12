@@ -300,7 +300,7 @@ function ns:ScanUnit(info)
         -- range stays readable: the game-coloured square dims out of range
         CheckRange(s, ns:RangeSpell(), unit)
         if ns.watchList[1] then ns:WatchUnit(info, s) end
-        -- a debuff the game never hides, covered in his group: the safety net works
+        -- a debuff the game never hides, covered in their group: the safety net works
         local d = s.watched and ns:CoverActive() and ns:CoverOf(info, s.dispelName)
         if d and s.coverSeen then
             for id in pairs(s.coverSeen) do
@@ -327,7 +327,7 @@ function ns:ScanUnit(info)
     -- Covered groups (Cover.lua): a covered debuff stays in the list (sharing splits
     -- the whole list on every screen) but is not yours: coveredBy when none is.
     local cover = ns:CoverActive()
-    local ccSet, now -- crowd control among his debuffs: asked once, only for a covered one
+    local ccSet, now -- crowd control among their debuffs: asked once, only for a covered one
     local firstMine, coveredOnly = nil, true
     for _, id in ipairs(ids) do
         present[id] = true
@@ -341,7 +341,7 @@ function ns:ScanUnit(info)
             if not CoverWaiting(s, id, ccSet[id], now) then d = nil end
         end
         if d then
-            -- covered by another dispeller of his group: in the list, not yours yet
+            -- covered by another dispeller of their group: in the list, not yours yet
             kept[#kept + 1] = id
             s.coverWho = s.coverWho or d
             if not s.coveredNames then s.coveredNames = Reuse(s, "coveredBuf") end
@@ -523,7 +523,7 @@ ns.dirtyUnits = dirtyUnits -- for the tests
 ------------------------------------------------------------------------
 function ns:MarkDirty() dirtyAll = true end
 
--- Every unit token a group member (or his pet) can have.
+-- Every unit token a group member (or their pet) can have.
 local GROUP_UNITS = { player = true, pet = true }
 for i = 1, 4 do GROUP_UNITS["party" .. i], GROUP_UNITS["partypet" .. i] = true, true end
 for i = 1, 40 do GROUP_UNITS["raid" .. i], GROUP_UNITS["raidpet" .. i] = true, true end

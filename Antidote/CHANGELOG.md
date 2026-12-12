@@ -8,7 +8,7 @@
 
 - **Two players before a received debuff is used.** A debuff received from one player only is kept but waits: no sound, not followed in combat, not exported, never passed on. It is used once a second player sends it with the same type. One player alone (a broken or modified client) can no longer make the group ring for a spell that is not a dispellable debuff, nor spread it to other groups.
   - What the whole group sees is still learned by each Antidote on its own, at once.
-  - For the rest, Antidote asks the group's other Antidotes, out of combat, whether they know the waiting debuffs (new message on the same hidden channel): as soon as a waiting debuff arrives, again when an Antidote joins the group or comes back from a loading screen (he may know it, or have missed the question), and otherwise after a fight, at most every 30 minutes. One of them answers. With only one other Antidote in the group, what he learned elsewhere waits for a second player, and is not sent again at each loading screen.
+  - For the rest, Antidote asks the group's other Antidotes, out of combat, whether they know the waiting debuffs (new message on the same hidden channel): as soon as a waiting debuff arrives, again when an Antidote joins the group or comes back from a loading screen (they may know it, or have missed the question), and otherwise after a fight, at most every 30 minutes. One of them answers. With only one other Antidote in the group, what they learned elsewhere waits for a second player, and is not sent again at each loading screen.
   - Seen here, the game's word wins: a waiting or received debuff becomes your own, with the game's type, or is dropped if the game shows it without a dispel type.
   - A waiting debuff nobody confirms is forgotten after 30 days. `/anti learned` and `/anti status` say how many wait.
   - Debuffs received in beta39 now wait for one more player. Antidotes of beta39 still exchange with beta40 (they do not answer the questions).
@@ -21,24 +21,24 @@
   - **Every type is learned**: any magic, curse, disease or poison the game shows on a group member out of combat, whatever your class cures (a priest learns curses for the mages). 2,000 at most, for all your characters.
   - **Shared with the group**: each Antidote sends the new debuffs it sees to the group's other Antidotes at once, out of combat, on a hidden addon channel (prefix AntidoteK). Someone who joins says hello with a short summary; the one who knows most sends what differs, the others only what it left out. Received debuffs are checked (the spell must exist and must not be a buff) and marked as received. `/anti learned share on|off`, or "Share learned debuffs with the group" in the Character tab (on by default).
   - **Built in**: a list shipped with Antidote (KnownData.lua, empty for now), for debuffs collected by players. `/anti learned export [all]` (or the Export button) opens a window with the lines to copy for it.
-  - **No more cap of 16**: every known debuff of your types is registered for every player, a few hundred per frame between fights. A debuff ignored for a player's class no longer rings for him.
+  - **No more cap of 16**: every known debuff of your types is registered for every player, a few hundred per frame between fights. A debuff ignored for a player's class no longer rings for them.
   - Still impossible: learning in combat (the spell is secret then). A debuff never seen out of combat stays silent the first time; once known, it rings from the next fight on every Antidote of the group.
 - `/anti learned` gives the counts per type (seen, received, built in); `/anti status` too, with the number of other Antidotes heard. New texts in all 11 languages. Your settings and learned debuffs are kept.
 
 ## 1.0.0-beta38 (2026-12-08)
 
-- **Covered groups** (raid, off by default): `/anti cover on`, or "Raid: dim groups another dispeller covers" in the Priorities tab. A raid group holding another dispeller (priest, paladin, druid, shaman or mage, of your class or not; not warlocks, whose dispel is the felhunter's) is covered for the types he cures: its debuffs of those types are left to him (not lit, no halo, Quick dispel, key or alert for you; the tooltip says who takes them). Players covered for every type you cure are dimmed; squares never move, so it follows deaths in combat too.
+- **Covered groups** (raid, off by default): `/anti cover on`, or "Raid: dim groups another dispeller covers" in the Priorities tab. A raid group holding another dispeller (priest, paladin, druid, shaman or mage, of your class or not; not warlocks, whose dispel is the felhunter's) is covered for the types they cure: its debuffs of those types are left to them (not lit, no halo, Quick dispel, key or alert for you; the tooltip says who takes them). Players covered for every type you cure are dimmed; squares never move, so it follows deaths in combat too.
   - Your own group stays yours. Players of your class still split the whole list, so every screen agrees.
-  - A dispeller dead, disconnected or mind-controlled covers nothing, at once; back from the dead, 10 seconds later. Moves count at once where a player leaves, after one second without change where he arrives. Whatever the game hides counts as not covered.
+  - A dispeller dead, disconnected or mind-controlled covers nothing, at once; back from the dead, 10 seconds later. Moves count at once where a player leaves, after one second without change where they arrive. Whatever the game hides counts as not covered.
   - Out of combat, a covered debuff still there after 3 seconds (1.5 for crowd control) is yours again.
   - The game's sounds are set before each fight, only for what is yours then. No effect in a 5-player group. Shared by `/anti master` (members need beta38; with it off, the rules are the same as before). `/anti status` lists the covered groups.
 - New texts in all 11 languages. With the option off, Antidote works exactly as in beta37. Your settings are kept.
 
 ## 1.0.0-beta37 (2026-12-06)
 
-- **In combat, the game names the debuff.** While the game hides a player's debuffs, hovering his square shows a second tooltip beside Antidote's: the game's own tooltip for his first debuff you can remove (with your filter), as when you hover a debuff under a target frame. The game writes it, Antidote never reads it (Decursive's method). One debuff, in the game's order; nothing when there is nothing you can remove; not shown out of combat, where Antidote's tooltip already names every debuff. `/anti engine off` turns it off with the game's colours.
+- **In combat, the game names the debuff.** While the game hides a player's debuffs, hovering their square shows a second tooltip beside Antidote's: the game's own tooltip for their first debuff you can remove (with your filter), as when you hover a debuff under a target frame. The game writes it, Antidote never reads it (Decursive's method). One debuff, in the game's order; nothing when there is nothing you can remove; not shown out of combat, where Antidote's tooltip already names every debuff. `/anti engine off` turns it off with the game's colours.
 - **Debuff icon in squares** (option, off by default): "Show the debuff's icon in squares" in the Display tab, or `/anti icons on|off`. A lit square shows the icon of the debuff that lights it, the colour as a thin frame around it, the 1 / 2 in the corners. Out of combat Antidote draws it; in combat the game draws it on the squares it colours (AuraButton:SetIcon), without Antidote learning which debuff it is. Turned on or off in combat, the game-coloured squares change when the fight ends. Each debuff's icon is read once and kept: the option costs the scan nothing.
-- **One golden halo: where to click.** Out of combat, when the Quick dispel button can be used, it takes the golden halo (pulsing; its frame keeps the debuff's colour) and the next player's square keeps a thin golden frame. In combat, or with the button off, the full halo goes back to his square. A mind-controlled player never gets gold. Images 1, 4 and 5 updated.
+- **One golden halo: where to click.** Out of combat, when the Quick dispel button can be used, it takes the golden halo (pulsing; its frame keeps the debuff's colour) and the next player's square keeps a thin golden frame. In combat, or with the button off, the full halo goes back to their square. A mind-controlled player never gets gold. Images 1, 4 and 5 updated.
 - `/anti help` lists `/anti names on|off` and `/anti icons on|off`. New text in all 11 languages. Your settings are kept.
 
 ## 1.0.0-beta36 (2026-12-06)
@@ -60,7 +60,7 @@
 - **Fix: debuffs missed in combat.** On WoW Forever, while the game makes auras secret (in combat), its debuff lists still look normal but leave the secret debuffs out. Antidote trusted them, saw "nothing to cure", and neither lit the square nor showed that it could not see (seen in Thousand Needles: the Saltstone Gazer's Crystal Gaze, a Magic stun a priest removes, appeared in Decursive but not in Antidote, and in Antidote only once the fight was over). Antidote now asks the game whether auras are secret, as Decursive does, and while they are it reads no list: every square switches to the game's colours.
 - **Game-coloured squares sorted by type**, like Decursive: they take every harmful aura of the types your spells cure, instead of the game's "dispellable by you" filter.
 - **Debug mode** (`/anti debug on`):
-  - the probe: when a group member's debuffs change, a chat line says what each of the game's aura filters returns for him, and whether auras are secret;
+  - the probe: when a group member's debuffs change, a chat line says what each of the game's aura filters returns for them, and whether auras are secret;
   - it now also checks debuffs that land during a fight (it only looked during full scans);
   - game calls that fail are counted per place; the first failure of each is written in the chat, and `/anti status` lists them all. A client patch that changes an API shows up there.
 - `/anti status` starts with your Antidote version (for bug reports).
@@ -70,23 +70,23 @@
 
 ## 1.0.0-beta34 (2026-12-04)
 
-- **Mind control: your choice.** What frees a mind-controlled player depends on the boss (on Baroness Anastari in Stratholme you hit him down to 50%; elsewhere a Polymorph or a dispel), and in combat the game never tells addons which control it is. So Antidote no longer casts an answer by itself:
-  - his square stays red with the "!", and his tooltip says it;
-  - left and right clicks on it, the Antidote keys 1 and 2, the Smart Dispel button and the golden halo ignore him (the button no longer turns red);
-  - **Ctrl-left click** on his square casts your class's answer (Dispel Magic, Purge, Polymorph, Devour Magic or Fear);
+- **Mind control: your choice.** What frees a mind-controlled player depends on the boss (on Baroness Anastari in Stratholme you hit them down to 50%; elsewhere a Polymorph or a dispel), and in combat the game never tells addons which control it is. So Antidote no longer casts an answer by itself:
+  - their square stays red with the "!", and their tooltip says it;
+  - left and right clicks on it, the Antidote keys 1 and 2, the Smart Dispel button and the golden halo ignore them (the button no longer turns red);
+  - **Ctrl-left click** on their square casts your class's answer (Dispel Magic, Purge, Polymorph, Devour Magic or Fear);
   - new **Antidote key 3** (not bound by default; `/anti bind3 <KEY>`, `/anti macro 3`): the same on the red square under the mouse;
-  - middle click and Shift-click always target him, so you can use any of your own spells;
+  - middle click and Shift-click always target them, so you can use any of your own spells;
   - new option "Answer mind control" (Character tab), on by default: turned off, Ctrl-left click and key 3 cast nothing; greyed for druids and paladins, who have no answer.
 - **Help tooltip (bottom right):**
   - all its lines now use the same font size: the game was giving the first line its bigger title font (made for a player or item name), so "Left click" looked bigger than "Right click". Antidote sets it back to the normal size, as Decursive does;
   - on the squares, a "Middle click / Shift-click: Target" line;
   - on a red square, the Ctrl-left click answer (and key 3 once bound), then the target line.
-- README: Baroness Anastari advice (hit the possessed player down to 50%, do not polymorph him: Polymorph heals).
+- README: Baroness Anastari advice (hit the possessed player down to 50%, do not polymorph them: Polymorph heals).
 - Your settings are kept. Texts in all 11 languages.
 
 ## 1.0.0-beta33 (2026-12-04)
 
-- **One rule for the Antidote keys: the key is a click on what the mouse points at.** On a square it already was (key 1 = left click, key 2 = right click); it is now true on Smart Dispel too, in combat as well, and for the "Antidote" macros. Out of combat, on Smart Dispel, either key cures the next player with the spell for his debuff (the wrong key still casts the right spell, like the wrong click). In combat the key goes where a click would go, and the button's safety checks count it like a click. With nothing to cure, or the button greyed, a key pressed there casts nothing (never your friendly target). Elsewhere the keys work as before.
+- **One rule for the Antidote keys: the key is a click on what the mouse points at.** On a square it already was (key 1 = left click, key 2 = right click); it is now true on Smart Dispel too, in combat as well, and for the "Antidote" macros. Out of combat, on Smart Dispel, either key cures the next player with the spell for their debuff (the wrong key still casts the right spell, like the wrong click). In combat the key goes where a click would go, and the button's safety checks count it like a click. With nothing to cure, or the button greyed, a key pressed there casts nothing (never your friendly target). Elsewhere the keys work as before.
 - **Help tooltip, like Decursive's**: hovering a square or Smart Dispel shows, at the game's usual tooltip place (bottom right), what each click and key casts: "Left click / CTRL-D: Dispel Magic", "Right click / CTRL-F: Abolish Disease". A key is named only once you have bound it (Antidote has no default keys); a class with one dispel spell gets one line ("Click / CTRL-D"); a mind-controlled player, your class's answer. The click lines added to the square tooltip in beta32 are gone from it, and so is "Mouse only" from the button's. Translations in all 11 languages.
 - Unchanged: dispel choices and colours (the test suite and the sharing simulations give the same results as beta14), the squares, the clicks.
 
@@ -95,10 +95,10 @@
 - **Your settings start again from the defaults, once.** During the beta, settings of another version are no longer converted (that code is gone); this version saves them under your full name.
 - The decurse button is now called **Smart Dispel** (Dissipation intelligente, Intelligentes Bannen, Disipación inteligente, Dissoluzione intelligente, Dissipação inteligente, Умное рассеивание, 스마트 해제, 智能驱散, 智慧驅散), in every text and every language.
 - Full names: on WoW Forever every character has a first name and a surname, and Antidote now writes "First Surname" everywhere (tooltips, sharing messages, `/anti status`, lists); squares that show names keep the first four letters of the first name. Two players with the same first name are no longer mixed up.
-- Sharing between Antidote players on WoW Forever is fixed: Antidote compared the sender's full name, given by the game, with a first name, so the leader could not recognise the others' answers and each player could take his own messages for someone else's. The rules protocol changes (version 3): rules from older versions are ignored.
+- Sharing between Antidote players on WoW Forever is fixed: Antidote compared the sender's full name, given by the game, with a first name, so the leader could not recognise the others' answers and each player could take their own messages for someone else's. The rules protocol changes (version 3): rules from older versions are ignored.
 - Lists (tanks, skip, priority) hold full names. A first name typed alone (`/anti tank add Sebounet`) is completed from your group; if nobody or several players have it, Antidote asks for the full name. Targeting the player works as before.
 - The square tooltip says what your clicks cast: "Left click: Dispel Magic" and "Right click: Abolish Disease" (one "Click:" line for a class with one spell).
-- Abolish Disease and Abolish Poison: once your Abolish lands on a player (cast by a square, Smart Dispel or the Antidote key), he is passed over for 7 seconds (two ticks of the spell plus a second of margin), so the next player comes and you do not cast Abolish again for nothing. His square keeps its colour and its tooltip says how long is left. Out of combat Antidote sees the buff itself: if an enemy dispels it, or if what is left on him is not a disease (or a poison), he is offered again at once. Option in the Character tab, on by default. Not followed: an Abolish cast from your own action bar (Antidote only knows the target of its own casts), or another priest's.
+- Abolish Disease and Abolish Poison: once your Abolish lands on a player (cast by a square, Smart Dispel or the Antidote key), they are passed over for 7 seconds (two ticks of the spell plus a second of margin), so the next player comes and you do not cast Abolish again for nothing. Their square keeps its colour and its tooltip says how long is left. Out of combat Antidote sees the buff itself: if an enemy dispels it, or if what is left on them is not a disease (or a poison), they are offered again at once. Option in the Character tab, on by default. Not followed: an Abolish cast from your own action bar (Antidote only knows the target of its own casts), or another priest's.
 - Removed: the `/anti spot` alias and the old profile name "raid".
 - Comments reviewed across the code. Translations in all 11 languages. Unchanged: dispel choices and colours (the test suite and the sharing simulations give the same results as beta14), the keys and the macro.
 
@@ -110,7 +110,7 @@
 ## 1.0.0-beta30 (2026-12-03)
 
 - Smaller reference scale: squares are 20 pixels by default (pets 16), like Decursive's, with 2 pixels between them (24 and 3 before), and the decurse button is now the size of a game action button (36 pixels, about 1.8 squares; it follows the square size). Settings still at the old defaults move to the new ones once; a size or spacing you chose stays.
-- The block follows the group: it hangs from the top centre of the decurse button, which never moves, and grows left and right. Solo without a pet the block is just the button; with two players their squares are centred under it; with three the middle one sits under its centre; up to the Columns setting a row. Further rows keep the columns of the first one and start on the left, so a player who leaves only moves the squares after his. Nothing moves during a fight: changes wait for the end of combat, as before. Your position is kept (the button stays where it was, within a few pixels).
+- The block follows the group: it hangs from the top centre of the decurse button, which never moves, and grows left and right. Solo without a pet the block is just the button; with two players their squares are centred under it; with three the middle one sits under its centre; up to the Columns setting a row. Further rows keep the columns of the first one and start on the left, so a player who leaves only moves the squares after theirs. Nothing moves during a fight: changes wait for the end of combat, as before. Your position is kept (the button stays where it was, within a few pixels).
 - The alarm clock is the default alert sound and comes first in the list. If you had the tribal bell, the old default, you get the alarm clock once; any other choice stays.
 - The block could vanish and stay hidden until an option was ticked again: after a change of spells, Antidote did not lay the block out again, so a moment when the spell book answered late (no dispel spell found) hid it for good. The block and the button are now laid out again after every change of spells, and a spell that vanishes is looked up again 1.5 seconds later. `/anti status` says why the block is hidden when it is (turned off, no dispel spell, hidden when solo).
 - The button test talks next to the button: its instructions and its result show in a tooltip beside the block instead of in chat. The hover tooltip does not replace them during the test; the result stays 12.5 seconds, with the four rounds on a line of their own.
@@ -144,7 +144,7 @@
 ## 1.0.0-beta26 (2026-11-30)
 
 - Honest title: when the game hides the debuff list from addons (in combat on Forever, as in Midnight 12.1), the title says "Debuffs hidden" instead of "Nothing to cure", which was false. Nothing else changes when the game shows everything.
-- Out of line of sight: when a cure from an Antidote square, the spot or the Antidote key fails because the player is out of line of sight, Antidote passes him over for 3 seconds. The next press and the spot go to the next player, or to him again if he is the only one. With sharing, you back the other dispeller up after the usual delay (no double dispel at once).
+- Out of line of sight: when a cure from an Antidote square, the spot or the Antidote key fails because the player is out of line of sight, Antidote passes them over for 3 seconds. The next press and the spot go to the next player, or to them again if they are the only one. With sharing, you back the other dispeller up after the usual delay (no double dispel at once).
 - `/anti status` also says whether the game made auras secret for addons during the last fight, next to the existing line about a hidden debuff list: together they tell whether Antidote could see in combat.
 - Unchanged: dispel choices, colours and sharing (the test suite and the sharing simulations give the same results as beta14), the spot with someone to cure (exactly as in beta21), and the spot, still on by default.
 
@@ -179,28 +179,28 @@ Feedback from the first game in Gnomeregan:
 - Raid rules now reach everyone even when messages go astray. Tested with several Antidote clients side by side over a simulated addon channel that delays, doubles and loses messages, with loading screens, reloads and rank changes:
   - a member in a loading screen while the rules (or a change) go out asks for them again afterwards;
   - a member who got the rules only in part asks again, up to 3 times, until they arrive complete;
-  - when the raid leader stops sharing or loses his rank, an assistant who shares too takes over;
-  - after the master's /reload, his followers answer him again, so his `/anti status` shows them.
+  - when the raid leader stops sharing or loses their rank, an assistant who shares too takes over;
+  - after the master's /reload, their followers answer them again, so their `/anti status` shows them.
 - A member asks for the rules at most once every 5 seconds (commands you type always ask): the answer goes to the whole raid anyway.
 - Unchanged: dispel choices, colours and sharing (the test suite and the sharing simulations give the same results as beta14), and the spot, still on by default.
 
 ## 1.0.0-beta20 (2026-11-29)
 
-- The master's `/anti status` only counts answers to rules he really sent: an answer carrying a number he never sent (from before his /reload, or forged by a group member) is ignored.
+- The master's `/anti status` only counts answers to rules they really sent: an answer carrying a number they never sent (from before their /reload, or forged by a group member) is ignored.
 - Unchanged: dispel choices, colours and sharing (the test suite and the sharing simulations give the same results as beta14), and the spot, still on by default.
 
 ## 1.0.0-beta19 (2026-11-29)
 
-- Raid rules can no longer be faked from outside the group. Rules, stops and requests are only accepted on the group's own channel: before, someone carrying the raid leader's name on another realm could whisper rules the whole raid would follow, and anyone could whisper requests that made the master send his rules to the raid again and again. Only group members' answers count in the master's `/anti status`.
+- Raid rules can no longer be faked from outside the group. Rules, stops and requests are only accepted on the group's own channel: before, someone carrying the raid leader's name on another realm could whisper rules the whole raid would follow, and anyone could whisper requests that made the master send their rules to the raid again and again. Only group members' answers count in the master's `/anti status`.
 - `/anti size`, `/anti cols`, `/anti spacing` and `/anti spot size` stay within the limits of the options window (12-40, 1-40, 0-10, 24-200), and `/anti scale` within 0.5-2: a typo such as `/anti scale 0` no longer breaks the grid at every display, and `/anti size 0` no longer hides the squares.
-- `/anti prio list`, `/anti tank list` and `/anti skip list` only show the list: they no longer count as a change (the master no longer sends his rules again, and someone following raid rules no longer gets the "change saved for later" note).
+- `/anti prio list`, `/anti tank list` and `/anti skip list` only show the list: they no longer count as a change (the master no longer sends their rules again, and someone following raid rules no longer gets the "change saved for later" note).
 - Unchanged: dispel choices, colours and sharing (the test suite and the sharing simulations give the same results as beta14), and the spot, still on by default.
 
 ## 1.0.0-beta18 (2026-11-29)
 
 - Raid rules of any size reach the raid: members accepted at most 10 messages (about 2,000 characters), so a raid leader with many tanks, priority names or ignored debuffs was silently ignored by everyone. Up to 50 messages now, and the master never sends more than every member can keep (40 names per list, names of 48 characters at most).
 - When the game holds messages back (too many at once), the rest of the rules leaves later from where it stopped, with the same number; before, everything started again from the beginning and big rules could never arrive. A request from a newcomer while rules are on their way sends them again once they have all left.
-- A master demoted, then promoted again to leader or assistant, shares his rules again on his own.
+- A master demoted, then promoted again to leader or assistant, shares their rules again on their own.
 - `/anti status` for a master only counts the members who answered the current rules (answers to older rules no longer count; the same rules sent again keep them).
 - Debug mode remembers up to 40 debuffs per player in combat (was 10), like the scan.
 - Unchanged: dispel choices, colours and sharing (the test suite and the sharing simulations give the same results as beta14), and the spot, still on by default.
@@ -235,9 +235,9 @@ Feedback from the first game in Gnomeregan:
 ## 1.0.0-beta13 (2026-11-29)
 
 - Ignored debuffs, like Detox and Decursive. For everyone: Dreamless Sleep, Greater Dreamless Sleep, Mind Vision, Delusions of Jin'do, Banish (the player is left alone) and Frost Trap Aura. On warriors and rogues: Silence, Sonic Burst and the mana debuffs (Ancient Hysteria, Ignite Mana, Tainted Mind, Widow's Embrace). On hunters and mages: Magma Shackles. On casters: Cripple and Dust Cloud. Edit the list per class in the new Ignored tab or with `/anti ignore add|del|reset`; pets only follow the "Everyone" entries. The raid leader's list goes out with the raid rules. In combat the game hides debuff names from addons: the list works out of combat, and in combat for debuffs recognised before the fight and for the spells the game leaves visible (the Ignored tab and `/anti status` say how many).
-- Mind control: a mind-controlled group member gets a red square with a "!" and comes first, like crowd control. The Antidote key, a click on his square and the spot cast your class's answer: Dispel Magic (priest), Purge (shaman), Polymorph (mage), Devour Magic or Fear (warlock), in combat too. Druids and paladins see it, and nothing is cast on him. A duel is not taken for a mind control.
+- Mind control: a mind-controlled group member gets a red square with a "!" and comes first, like crowd control. The Antidote key, a click on their square and the spot cast your class's answer: Dispel Magic (priest), Purge (shaman), Polymorph (mage), Devour Magic or Fear (warlock), in combat too. Druids and paladins see it, and nothing is cast on them. A duel is not taken for a mind control.
 - Settings per character. After the update every character starts from your previous settings; copy another character's settings in the Character tab or with `/anti copy <Name - Realm>` (`/anti chars` lists them). `/anti reset` resets this character only.
-- Tooltip on the squares, after a short stop: name, debuffs, how long the player has waited, who takes him when you share the work, ignored debuffs, mind control. It shows next to the grid (never over a square), never takes the mouse, and a click hides it. No more click instructions in it.
+- Tooltip on the squares, after a short stop: name, debuffs, how long the player has waited, who takes them when you share the work, ignored debuffs, mind control. It shows next to the grid (never over a square), never takes the mouse, and a click hides it. No more click instructions in it.
 - New options window: the game's standard frame with four tabs (Priorities, Ignored, Display, Character). Square size, columns, spacing and transparency are sliders, and labels no longer run into each other.
 - Transparency of the squares with nothing to cure: 45 % by default, `/anti alpha <0-90>`.
 - Minimap button: left click for the options, right click to show or hide the grid, drag to move it. Hide it in the Display tab or with `/anti minimap off`.
@@ -268,7 +268,7 @@ Feedback from the first game in Gnomeregan:
 
 ## 1.0.0-beta9 (2026-11-29)
 
-- Raid rules: the raid leader or an assistant types `/anti master on` and his rules (profile and custom order, myself first, sharing, pets, filter, tank, priority and skip lists) go to every Antidote of the group over the addon channel. Members follow them without losing their own settings (`/anti sync off` to keep yours). Out of combat only (messages wait while the game restricts addon chat); newcomers and reloads ask for the rules; the raid leader wins over assistants; members answer only when something changes, so a 40-man raid stays quiet.
+- Raid rules: the raid leader or an assistant types `/anti master on` and their rules (profile and custom order, myself first, sharing, pets, filter, tank, priority and skip lists) go to every Antidote of the group over the addon channel. Members follow them without losing their own settings (`/anti sync off` to keep yours). Out of combat only (messages wait while the game restricts addon chat); newcomers and reloads ask for the rules; the raid leader wins over assistants; members answer only when something changes, so a 40-man raid stays quiet.
 - `/anti status` and `/anti sync` show whose rules you follow; the master sees how many Antidote users answered and how many follow.
 
 ## 1.0.0-beta8 (2026-11-29)
@@ -280,13 +280,13 @@ Feedback from the first game in Gnomeregan:
 ## 1.0.0-beta7 (2026-11-29)
 
 - Smart order, closer to how guilds play: crowd control on healers, decursers and tanks first (raid-wide), then yourself, tanks, healers, decursers, others. Inside each category, your own raid group comes first (except tanks). New "Yourself" category in the custom order; "Myself first" can be turned off.
-- Sharing: a player preferably goes to a dispeller of his own raid group, and spare dispellers double up on urgent players (crowd control on healers, decursers and tanks; tanks), so that one of them acts even if the other is busy healing.
+- Sharing: a player preferably goes to a dispeller of their own raid group, and spare dispellers double up on urgent players (crowd control on healers, decursers and tanks; tanks), so that one of them acts even if the other is busy healing.
 - Chosen with a new simulation (40-man raid, priests busy healing half of the time, fear waves, 20 fights per case) against several other strategies. Compared with everyone rushing the top player, wasted dispels (healing time lost) are divided by 2 to 3, the time players stay debuffed is about the same in calm fights and 4 to 11% lower in hard ones, and the overall score drops by 17 to 47%. Compared with beta6, tanks wait less and the overall score is equal or up to 11% better.
 - No addon-channel coordination: the simulation showed no gain, and the game restricts addon messages in some situations.
 
 ## 1.0.0-beta6 (2026-11-29)
 
-- No double dispels: players of the same class using Antidote split the work without talking to each other. Each takes a different player, a player with a curable debuff takes himself, spare players back up after 1 s (0.5 s for crowd control), and a crowd-controlled healer left waiting gets help from everyone. On by default, `/anti share off` to turn it off. Alone of your class, nothing changes.
+- No double dispels: players of the same class using Antidote split the work without talking to each other. Each takes a different player, a player with a curable debuff takes themselves, spare players back up after 1 s (0.5 s for crowd control), and a crowd-controlled healer left waiting gets help from everyone. On by default, `/anti share off` to turn it off. Alone of your class, nothing changes.
 - In a raid simulation (2 to 6 priests, 0.6 and 1.5 debuffs per second), double dispels drop from 14-80% of casts to 1-35%, far fewer debuffs wear off uncured (almost none with 3 priests or more), and with 3 priests or more the average wait is roughly halved.
 
 ## 1.0.0-beta5 (2026-11-28)

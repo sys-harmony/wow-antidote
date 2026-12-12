@@ -60,7 +60,7 @@ Clear()
 M.units.raid2.auras = { { id = 5, type = "Disease" } } -- Brume (priest) has a disease
 M.units.raid4.auras = { { id = 6, type = "Magic" } }
 M.advance(0.1)
-check(NextFor("raid2") == "raid2", "a priest with a curable debuff takes himself")
+check(NextFor("raid2") == "raid2", "a priest with a curable debuff takes themselves")
 check(NextFor("raid1") == "raid4", "and another priest takes the tank")
 check(NextFor("raid3") == "raid4", "the spare priest doubles up on the tank (urgent)")
 
@@ -82,7 +82,7 @@ check(NextFor("raid1") == "raid4", "after a second, back up the tank")
 M.units.raid6.inRange = true
 Clear()
 for _, info in ipairs(ns.roster) do info.isPlayer = (info.unit == "raid1") end
--- raid groups: a player preferably goes to a priest of his own group
+-- raid groups: a player preferably goes to a priest of their own group
 M.units = {
     raid1 = U("Aube", "PRIEST", "HEALER", { group = 1 }),
     raid2 = U("Brume", "PRIEST", "HEALER", { group = 2 }),
@@ -103,8 +103,8 @@ M.units.raid9.auras = { { id = 20, type = "Magic" } } -- group 3 rogue... hunter
 M.units.raid10.auras = { { id = 21, type = "Magic" } } -- group 2 rogue
 M.advance(0.1)
 check(NextFor("raid3") == "raid9" and NextFor("raid2") == "raid10",
-    "each player goes to the priest of his own group (" .. tostring(NextFor("raid3")) .. ", " .. tostring(NextFor("raid2")) .. ")")
-check(NextFor("raid1") == nil, "the priest of group 1 has nothing of his own: he only backs up later")
+    "each player goes to the priest of their own group (" .. tostring(NextFor("raid3")) .. ", " .. tostring(NextFor("raid2")) .. ")")
+check(NextFor("raid1") == nil, "the priest of group 1 has nothing of their own: they only back up later")
 Clear()
 
 -- without sharing (alone of your class): your group first inside each category,

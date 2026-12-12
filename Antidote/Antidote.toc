@@ -49,6 +49,7 @@ KnownData.lua
 Known.lua
 KnownNet.lua
 Secure.lua
+Tooltips.lua
 Grid.lua
 Spot.lua
 Move.lua

@@ -21,16 +21,24 @@ Everything below lives in `Antidote/`, in the order of `Antidote.toc`.
 | `Ignore.lua` | Debuffs left alone: harmless ones, ones to keep, ones irrelevant to some classes |
 | `Roster.lua` | Group list, role tiers and priority profiles |
 | `Cover.lua` | Covered groups: raid groups another dispeller already takes care of |
-| `Scanner.lua` | Who has a debuff we can cure, and the next player to cure, shared between players of the same class |
+| `Scanner.lua` | Who has a debuff we can cure |
+| `Colors.lua` | Dispel type colours, painted even when the type is secret |
+| `Watch.lua` | In combat: debuffs that are never secret, and casts aimed at the group |
+| `Share.lua` | Who cures whom when several Antidotes of a class play together |
+| `Debug.lua` | `/anti debug`: debuffs Antidote may have missed |
 | `Engine.lua` | Squares coloured by the game itself while it hides debuffs from addons |
 | `Sound.lua` | The alert sound, once per wave |
 | `Sync.lua` | Raid rules shared by the raid leader (`/anti master`) |
-| `KnownData.lua`, `Known.lua` | Dispellable debuffs: built in, seen here, and exchanged with the group's other Antidotes |
+| `KnownData.lua`, `Known.lua` | Dispellable debuffs: built in, learned here, received |
+| `KnownNet.lua` | Exchanging learned debuffs with the group's other Antidotes |
 | `Secure.lua` | The hidden secure buttons behind the Antidote keys and the macro |
+| `Tooltips.lua` | The tooltips of the squares, of the help and of the Quick dispel button |
 | `Grid.lua`, `Spot.lua` | The grid of squares and the Quick dispel button |
 | `Move.lua` | Alt + drag moves the block |
 | `Minimap.lua` | The minimap button |
-| `Config.lua` | Slash commands and the options window |
+| `Config.lua` | What follows a change of settings |
+| `Commands.lua` | `/anti`, its subcommands and `/anti status` |
+| `Options.lua`, `OptionsTabs.lua` | The options window: its widgets and its Esc > Options > AddOns entry, then its four tabs |
 | `README.md` | The full player guide, shipped in the zip |
 | `CHANGELOG.md` | What changes, version by version, for players |
 
@@ -45,7 +53,7 @@ The text of the CurseForge and Wago page is in `docs/description.md`, English fi
 Antidote talks to the group's other Antidotes over hidden addon messages:
 
 - `Sync.lua`: raid rules, from the raid leader or an assistant only. The message carries a protocol number (`PROTO`); rules of another protocol are ignored.
-- `Known.lua`: learned debuffs, and questions about debuffs received from a single player. A received debuff is used once two players have sent it.
+- `KnownNet.lua`: learned debuffs, and questions about debuffs received from a single player. A received debuff is used once two players have sent it.
 
 Nothing is sent in combat. `tests/test_multiclient.lua` runs several clients over a channel that delays, doubles and loses messages.
 
@@ -62,7 +70,7 @@ lua5.1 tools/merge_learned.lua --dry-run export1.txt export2.txt   # what would 
 lua5.1 tools/merge_learned.lua export1.txt export2.txt             # writes Antidote/KnownData.lua
 ```
 
-A debuff is built in when a player saw it himself, or when two players received it. A type that differs between sources is left out and reported.
+A debuff is built in when a player saw it themselves, or when two players received it. A type that differs between sources is left out and reported.
 
 ## Checking
 

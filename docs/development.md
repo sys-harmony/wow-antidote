@@ -81,17 +81,34 @@ cd tests && lua5.1 run_tests.lua   # the test suite, see tests/README.md
 
 The CI runs both on every push. `.luacheckrc` lists the WoW API the addon uses: luacheck reports any other global, which is either new API to add to the list or a typo.
 
+In combat, the test client hands over the tables that come with an event as the game does: secret, field by field. A test fails when a handler reads fields of such a table without asking `issecretvalue` about any of them, which is how the `isFullUpdate` error of Nat's Tall Tales 0.5.1 would have been caught.
+
+## Checking in game
+
+The tests run on a simulated client; the real one can still differ (two warnings, from the world map and the achievement banners, were only ever seen in game). Before tagging a version, copy the addon folder of the repository into `Interface/AddOns`, restart the game (a new or changed file needs a restart, `/reload` is not enough), show Lua errors with `/console scriptErrors 1`, then:
+
+- `/anti` opens the options: go through every tab.
+- `/anti status` lists the dispels found and the rules in force.
+- Hover the grid's squares; in a group, dispel a debuff with a click and with the Antidote key.
+- Enter and leave a fight once with the grid shown.
+- The minimap button: left click, right click, drag.
+
+No error window should open. `/console scriptErrors 0` hides them again.
+
 ## Releasing a version
 
 The version number comes from the git tag: the TOC holds `@project-version@`, which the BigWigs packager fills in. While Antidote is in beta, versions are `1.0.0-betaNN`.
 
-1. Add the version at the top of `Antidote/CHANGELOG.md`.
-2. If the page changes, update `docs/description.md`.
-3. Commit and push, then tag the version and push the tag:
+1. Check the addon in game (above).
+2. In `Antidote/CHANGELOG.md`, turn `## Unreleased` into the version and its date, `## 1.0.0-beta42 (YYYY-MM-DD)`.
+3. If what players see has changed, update `docs/description.md`, in both languages.
+4. Commit and push, then tag the version and push the tag:
 
    ```sh
-   git tag -a 1.0.0-beta41 -m "Antidote 1.0.0-beta41"
-   git push origin 1.0.0-beta41
+   git tag -a 1.0.0-beta42 -m "Antidote 1.0.0-beta42"
+   git push origin 1.0.0-beta42
    ```
 
-The release workflow runs the lint and the tests on the tagged commit, then the packager publishes to CurseForge, Wago and GitHub Releases.
+The release workflow checks that the changelog's first section is the tag and runs the lint and the tests on the tagged commit; if any of them fails, nothing is published. Then the packager publishes to CurseForge, Wago and GitHub Releases.
+
+To build the zip locally without publishing anything, run the BigWigs packager with `-d` (skip upload): it reads the same `.pkgmeta` and fills in the version from the tag.

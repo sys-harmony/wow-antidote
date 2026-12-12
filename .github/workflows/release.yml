@@ -1,7 +1,8 @@
 name: Release
 
 # A pushed tag publishes that version to CurseForge, Wago and GitHub Releases,
-# once lint and tests pass on the tagged commit.
+# once lint and tests pass on the tagged commit and the changelog's first
+# section is that version.
 on:
   push:
     tags:
@@ -14,9 +15,25 @@ jobs:
   tests:
     uses: ./.github/workflows/tests.yml
 
+  changelog:
+    name: Changelog names the tag
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check the first section of the changelog
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          first=$(grep -m1 '^## ' Antidote/CHANGELOG.md)
+          case "$first" in
+            "## $TAG" | "## $TAG "*) echo "Changelog section: $first" ;;
+            *) echo "::error file=Antidote/CHANGELOG.md::The first section is \"$first\": rename it \"## $TAG (date)\" before tagging."
+               exit 1 ;;
+          esac
+
   release:
     name: Package and publish
-    needs: tests
+    needs: [tests, changelog]
     runs-on: ubuntu-latest
     env:
       CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}

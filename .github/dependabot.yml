@@ -1,0 +1,10 @@
+# Dependabot: proposes an update of the GitHub Actions used by the workflows
+# (actions/checkout, BigWigsMods/packager) when a new version comes out.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: ci

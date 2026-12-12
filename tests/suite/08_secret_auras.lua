@@ -451,3 +451,27 @@ do
     SetAuras("raid4", {})
     check(#M.errors == 0 and #M.blocked == 0, "no Lua errors, nothing blocked: " .. table.concat(M.errors, " | ") .. table.concat(M.blocked, " | "))
 end
+
+section("Event tables in combat")
+do
+    -- In combat the game makes the tables an event carries secret; Antidote never
+    -- reads them (UNIT_AURA's updateInfo included), so no field is ever tested.
+    local payload = { isFullUpdate = false, addedAuras = { { auraInstanceID = 901, spellId = 6136 } },
+                      updatedAuraInstanceIDs = { 901 }, removedAuraInstanceIDs = { 900 } }
+    M.inCombat = true
+    local ok, err = pcall(M.fire, "UNIT_AURA", "raid2", payload)
+    check(ok, "UNIT_AURA in combat, with a secret updateInfo: no field read unchecked " .. tostring(err or ""))
+    -- the test client itself: a field read and tested without issecretvalue fails
+    local probe = CreateFrame("Frame")
+    probe:RegisterEvent("TEST_PAYLOAD")
+    probe:SetScript("OnEvent", function(_, _, info) if info.flag then return end end)
+    ok, err = pcall(M.fire, "TEST_PAYLOAD", { flag = true })
+    check(not ok and tostring(err):find("field flag read in combat without issecretvalue", 1, true),
+        "test client: an unchecked field read in combat fails the test")
+    probe:SetScript("OnEvent", function(_, _, info) if issecretvalue(info.flag) then return end end)
+    check(pcall(M.fire, "TEST_PAYLOAD", { flag = true }), "test client: a field asked about first is fine")
+    M.inCombat = false
+    probe:SetScript("OnEvent", function(_, _, info) if info.flag then return end end)
+    check(pcall(M.fire, "TEST_PAYLOAD", { flag = true }), "test client: out of combat the same table is readable")
+    probe:UnregisterEvent("TEST_PAYLOAD")
+end

@@ -36,7 +36,13 @@ function M.secret(v)
     rawset(s, "\0v", v) -- never read by addon code
     return s
 end
-function issecretvalue(v) return type(v) == "table" and getmetatable(v) == secretMT end
+-- What issecretvalue was asked about (see M.fire: event tables in combat).
+local askedSecrets = setmetatable({}, { __mode = "k" })
+function issecretvalue(v)
+    local secret = type(v) == "table" and getmetatable(v) == secretMT
+    if secret then askedSecrets[v] = true end
+    return secret
+end
 function canaccessvalue(v) return not issecretvalue(v) end
 local function reveal(v) if issecretvalue(v) then return rawget(v, "\0v") end return v end
 M.reveal = reveal
@@ -418,10 +424,45 @@ function GetRealmName() return M.realm or "Forever" end
 function GetBuildInfo() return "1.60.1", M.build or "71139", "Nov 13 2026", 16001 end
 M.shift = false
 
+-- In combat, the tables that come with an event (UNIT_AURA's updateInfo...) are
+-- secret field by field, all together. M.fire fails when addon code read
+-- fields of such a table without asking issecretvalue about any of them:
+-- testing one directly errors in the game (an "if" on a secret is the one
+-- misuse only the game itself can see).
+local function secretFields(t, reads)
+    return setmetatable({}, {
+        __index = function(_, k)
+            if t[k] == nil then return nil end
+            local s = M.secret(t[k])
+            reads[#reads + 1] = { k, s }
+            return s
+        end,
+        __newindex = boom("newindex"),
+    })
+end
 function M.fire(event, ...)
     if event == "UNIT_AURA" then M.EngineRefreshAll() end -- the game's containers react first
+    local n, args, reads = select("#", ...), { ... }, {}
+    if M.inCombat then
+        for i = 1, n do
+            if type(args[i]) == "table" and not issecretvalue(args[i]) then
+                reads[i] = {}
+                args[i] = secretFields(args[i], reads[i])
+            end
+        end
+    end
     for f in pairs(eventFrames) do
-        if f._events[event] and f._scripts.OnEvent then f._scripts.OnEvent(f, event, ...) end
+        if f._events[event] and f._scripts.OnEvent then f._scripts.OnEvent(f, event, unpack(args, 1, n)) end
+    end
+    for _, list in pairs(reads) do
+        local fields, asked = {}, false
+        for _, r in ipairs(list) do
+            fields[#fields + 1] = tostring(r[1])
+            asked = asked or askedSecrets[r[2]] == true
+        end
+        if #fields > 0 and not asked then
+            error(("SECRET MISUSE: %s: field %s read in combat without issecretvalue"):format(event, table.concat(fields, ", ")), 2)
+        end
     end
 end
 

@@ -4,23 +4,23 @@ local dir = arg[1] or "../Antidote"
 local lua = arg[-1] or "lua5.1"
 local pass, fail = 0, 0
 local function check(cond, msg)
-	if cond then pass = pass + 1 else fail = fail + 1; io.write("FAIL: ", msg, "\n") end
+    if cond then pass = pass + 1 else fail = fail + 1; io.write("FAIL: ", msg, "\n") end
 end
 local function read(path) local f = assert(io.open(path)) local s = f:read("*a") f:close() return s end
 local function write(path, s) local f = assert(io.open(path, "w")) f:write(s) f:close() end
 local function run(args)
-	local h = io.popen(lua .. " ../tools/merge_learned.lua " .. args .. " 2>&1")
-	local out = h:read("*a")
-	h:close()
-	return out
+    local h = io.popen(lua .. " ../tools/merge_learned.lua " .. args .. " 2>&1")
+    local out = h:read("*a")
+    h:close()
+    return out
 end
 -- The KnownData table the addon would see.
 local function load(path)
-	local ns = {}
-	local chunk = assert(loadfile(path))
-	setfenv(chunk, { })
-	chunk("Antidote", ns)
-	return ns.KNOWN_DATA
+    local ns = {}
+    local chunk = assert(loadfile(path))
+    setfenv(chunk, { })
+    chunk("Antidote", ns)
+    return ns.KNOWN_DATA
 end
 
 local data = os.tmpname()
@@ -33,19 +33,19 @@ for _ in pairs(before) do shipped = shipped + 1 end
 -- Two players. The first header line and the chat around are ignored.
 local a, b = os.tmpname(), os.tmpname()
 write(a, table.concat({
-	"Here is my list!",
-	"\t-- Antidote 1.0.0-beta40, 2026-12-01: 4 debuffs, 3 seen here, 1 received",
-	'\t[900001] = { "Magic", 409 }, -- Test Hex, Molten Core',
-	'\t[900002] = { "Curse" }, -- Test Curse (received)',
-	'\t[900003] = { "Poison", 48 }, -- Test Venom, Blackfathom Deeps',
-	'\t[900004] = { "Disease" }, -- Test Plague',
+    "Here is my list!",
+    "\t-- Antidote 1.0.0-beta40, 2026-12-01: 4 debuffs, 3 seen here, 1 received",
+    '\t[900001] = { "Magic", 409 }, -- Test Hex, Molten Core',
+    '\t[900002] = { "Curse" }, -- Test Curse (received)',
+    '\t[900003] = { "Poison", 48 }, -- Test Venom, Blackfathom Deeps',
+    '\t[900004] = { "Disease" }, -- Test Plague',
 }, "\n"))
 write(b, table.concat({
-	'[900002] = { "Curse", 36 }, -- Test Curse, Deadmines (received)',
-	'[900003] = { "Disease" }, -- Test Venom',
-	'[900005] = { "Magic" }, -- Lonely Hex (received)',
-	'[900001] = { "Magic" }, -- Test Hex',
-	'[900006] = { "Shadow" }, -- not a dispel type',
+    '[900002] = { "Curse", 36 }, -- Test Curse, Deadmines (received)',
+    '[900003] = { "Disease" }, -- Test Venom',
+    '[900005] = { "Magic" }, -- Lonely Hex (received)',
+    '[900001] = { "Magic" }, -- Test Hex',
+    '[900006] = { "Shadow" }, -- not a dispel type',
 }, "\n"))
 
 local out = run("--dry-run --data " .. data .. " " .. a .. " " .. b)

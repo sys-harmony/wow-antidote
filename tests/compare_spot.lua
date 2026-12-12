@@ -6,19 +6,19 @@ local M = dofile("wowmock.lua")
 local dir = arg[1] or "../Antidote"
 local files = {}
 for line in io.lines(dir .. "/Antidote.toc") do
-	if line:match("%.lua%s*$") then files[#files + 1] = line:match("^%s*(.-)%s*$") end
+    if line:match("%.lua%s*$") then files[#files + 1] = line:match("^%s*(.-)%s*$") end
 end
 local function U(name, class, role, extra)
-	local u = { name = name, class = class, role = role, friendly = true, auras = {}, inRange = true }
-	for k, v in pairs(extra or {}) do u[k] = v end
-	return u
+    local u = { name = name, class = class, role = role, friendly = true, auras = {}, inRange = true }
+    for k, v in pairs(extra or {}) do u[k] = v end
+    return u
 end
 M.raid = true
 M.units = {
-	raid1 = U("Moi", "PRIEST", "HEALER"),
-	raid2 = U("Tankou", "WARRIOR", "TANK", { mt = true }),
-	raid3 = U("Magounet", "MAGE", "DAMAGER"),
-	raid4 = U("Voleur", "ROGUE", "DAMAGER"),
+    raid1 = U("Moi", "PRIEST", "HEALER"),
+    raid2 = U("Tankou", "WARRIOR", "TANK", { mt = true }),
+    raid3 = U("Magounet", "MAGE", "DAMAGER"),
+    raid4 = U("Voleur", "ROGUE", "DAMAGER"),
 }
 M.units.player = M.units.raid1
 M.known[527] = true; M.known[988] = true; M.known[552] = true; M.known[528] = true
@@ -33,25 +33,25 @@ M.advance(0.6)
 
 local ov = ns.spotOverlay
 local function V(t)
-	if type(t) ~= "table" then return tostring(t) end
-	local out = {}
-	for i = 1, 4 do
-		local x = t[i]
-		out[i] = (x == nil and "-") or (type(x) == "number" and ("%.3f"):format(x)) or "secret"
-	end
-	return table.concat(out, ",")
+    if type(t) ~= "table" then return tostring(t) end
+    local out = {}
+    for i = 1, 4 do
+        local x = t[i]
+        out[i] = (x == nil and "-") or (type(x) == "number" and ("%.3f"):format(x)) or "secret"
+    end
+    return table.concat(out, ",")
 end
 local function S(r) return r:IsShown() and "on" or "off" end
 local function Dump(label)
-	io.write(("%s | edge=%s bg=%s glow=%s:%s icon1=%s:%s:%s:%s:%.3f range=%s badge=%s\n"):format(label,
-		V(ov.edge._vc), V(ov.bg._vc), S(ov.glow), V(ov.glow._vc),
-		S(ov.icon1), tostring(ov.icon1._texture), V(ov.icon1._vc), tostring(ov.icon1._desat or false), ov.icon1:GetAlpha(),
-		S(ov.range), S(ov.badge)))
+    io.write(("%s | edge=%s bg=%s glow=%s:%s icon1=%s:%s:%s:%s:%.3f range=%s badge=%s\n"):format(label,
+        V(ov.edge._vc), V(ov.bg._vc), S(ov.glow), V(ov.glow._vc),
+        S(ov.icon1), tostring(ov.icon1._texture), V(ov.icon1._vc), tostring(ov.icon1._desat or false), ov.icon1:GetAlpha(),
+        S(ov.range), S(ov.badge)))
 end
 local function Set(unit, auras)
-	M.units[unit].auras = auras
-	M.fire("UNIT_AURA", unit)
-	ns:ScanAll()
+    M.units[unit].auras = auras
+    M.fire("UNIT_AURA", unit)
+    ns:ScanAll()
 end
 -- someone to cure: every debuff type the priest cures, out of combat and in combat
 Set("raid3", { { id = 1, type = "Magic", spellId = 100, name = "Brûlure" } })

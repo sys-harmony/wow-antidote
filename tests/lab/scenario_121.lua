@@ -7,19 +7,19 @@ local M = dofile("wowmock.lua")
 local dir = arg[1] or "../Antidote"
 local files = {}
 for line in io.lines(dir .. "/Antidote.toc") do
-	if line:match("%.lua%s*$") then files[#files + 1] = line:match("^%s*(.-)%s*$") end
+    if line:match("%.lua%s*$") then files[#files + 1] = line:match("^%s*(.-)%s*$") end
 end
 local function U(name, class, role, extra)
-	local u = { name = name, class = class, role = role, friendly = true, auras = {}, inRange = true }
-	for k, v in pairs(extra or {}) do u[k] = v end
-	return u
+    local u = { name = name, class = class, role = role, friendly = true, auras = {}, inRange = true }
+    for k, v in pairs(extra or {}) do u[k] = v end
+    return u
 end
 M.raid = true
 M.units = {
-	raid1 = U("Moi", "PRIEST", "HEALER"),
-	raid2 = U("Tankou", "WARRIOR", "TANK", { mt = true }),
-	raid3 = U("Magounet", "MAGE", "DAMAGER"),
-	raid4 = U("Voleur", "ROGUE", "DAMAGER"),
+    raid1 = U("Moi", "PRIEST", "HEALER"),
+    raid2 = U("Tankou", "WARRIOR", "TANK", { mt = true }),
+    raid3 = U("Magounet", "MAGE", "DAMAGER"),
+    raid4 = U("Voleur", "ROGUE", "DAMAGER"),
 }
 M.units.player = M.units.raid1
 M.known[527] = true; M.known[988] = true; M.known[552] = true; M.known[528] = true
@@ -32,41 +32,41 @@ M.advance(0.6)
 
 -- the 12.1 rule: these calls raise an error while auras are secret
 for _, name in ipairs({ "GetAuraDataByAuraInstanceID", "GetAuraDataByIndex", "GetAuraDispelTypeColor", "IsAuraFilteredOutByInstanceID" }) do
-	local real = C_UnitAuras[name]
-	C_UnitAuras[name] = function(...)
-		if M.inCombat and M.hideAuraList then error(name .. ": auras are secret") end
-		return real(...)
-	end
+    local real = C_UnitAuras[name]
+    C_UnitAuras[name] = function(...)
+        if M.inCombat and M.hideAuraList then error(name .. ": auras are secret") end
+        return real(...)
+    end
 end
 
 local function Sq(unit)
-	for _, sq in ipairs(ns.squares) do if sq:GetAttribute("unit") == unit then return sq end end
+    for _, sq in ipairs(ns.squares) do if sq:GetAttribute("unit") == unit then return sq end end
 end
 local function Report(label)
-	local lit = {}
-	for _, u in ipairs({ "raid2", "raid3", "raid4" }) do
-		local sq = Sq(u)
-		local what = "dark"
-		if sq and sq.fill._shown then
-			what = "lit"
-		elseif sq and sq.engine and sq.engine._shown and sq.engineC then
-			local b = M.EngineVisible(sq.engineC)
-			if b then
-				local hint = b._dtText and b._dtText.fs._shown and b._dtText.fs._text or ""
-				what = "game:" .. tostring(b._type) .. (hint ~= "" and ("[" .. hint .. "]") or "")
-			end
-		end
-		lit[#lit + 1] = u .. "=" .. what
-	end
-	local ov = ns.spotOverlay
-	local button = ov.glow:IsShown() and "lit" or "grey"
-	io.write(("%-34s next=%-7s button=%-5s squares: %s errors=%d\n"):format(label,
-		tostring(ns.nextUnit), button, table.concat(lit, " "), #M.errors))
+    local lit = {}
+    for _, u in ipairs({ "raid2", "raid3", "raid4" }) do
+        local sq = Sq(u)
+        local what = "dark"
+        if sq and sq.fill._shown then
+            what = "lit"
+        elseif sq and sq.engine and sq.engine._shown and sq.engineC then
+            local b = M.EngineVisible(sq.engineC)
+            if b then
+                local hint = b._dtText and b._dtText.fs._shown and b._dtText.fs._text or ""
+                what = "game:" .. tostring(b._type) .. (hint ~= "" and ("[" .. hint .. "]") or "")
+            end
+        end
+        lit[#lit + 1] = u .. "=" .. what
+    end
+    local ov = ns.spotOverlay
+    local button = ov.glow:IsShown() and "lit" or "grey"
+    io.write(("%-34s next=%-7s button=%-5s squares: %s errors=%d\n"):format(label,
+        tostring(ns.nextUnit), button, table.concat(lit, " "), #M.errors))
 end
 local function Set(unit, auras)
-	M.units[unit].auras = auras
-	M.fire("UNIT_AURA", unit)
-	M.advance(0.2)
+    M.units[unit].auras = auras
+    M.fire("UNIT_AURA", unit)
+    M.advance(0.2)
 end
 
 Set("raid3", { { id = 1, type = "Magic" } })

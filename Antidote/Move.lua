@@ -11,14 +11,14 @@ poll:Hide()
 
 -- Alt is down and moving is allowed (never in combat).
 local function AltHeld()
-	return (IsAltKeyDown and IsAltKeyDown()) and true or false
+    return (IsAltKeyDown and IsAltKeyDown()) and true or false
 end
 
 -- Shows or hides the block's move layer.
 function ns:UpdateMoveMode()
-	local allowed = AltHeld() and ns.protectedReady and not ns.inCombat and not InCombatLockdown()
-	if ns.SetGridMoveMode then ns:SetGridMoveMode(allowed or ns.moving == "grid") end
-	poll:SetShown((allowed or ns.moving ~= nil) and true or false)
+    local allowed = AltHeld() and ns.protectedReady and not ns.inCombat and not InCombatLockdown()
+    if ns.SetGridMoveMode then ns:SetGridMoveMode(allowed or ns.moving == "grid") end
+    poll:SetShown((allowed or ns.moving ~= nil) and true or false)
 end
 
 -- Alt may be released outside any event we get: check every frame while held.
@@ -28,13 +28,13 @@ ns:On("MODIFIER_STATE_CHANGED", function() ns:UpdateMoveMode() end)
 
 -- Entering combat: stop any move and give the clicks back.
 ns:On("PLAYER_REGEN_DISABLED", function()
-	if ns.moving == "grid" and ns.gridFrame then
-		ns.gridFrame:StopMovingOrSizing()
-		if ns.SaveGridPosition then ns.SaveGridPosition() end
-	end
-	ns.moving = nil
-	if ns.SetGridMoveMode then ns:SetGridMoveMode(false) end
-	poll:Hide()
+    if ns.moving == "grid" and ns.gridFrame then
+        ns.gridFrame:StopMovingOrSizing()
+        if ns.SaveGridPosition then ns.SaveGridPosition() end
+    end
+    ns.moving = nil
+    if ns.SetGridMoveMode then ns:SetGridMoveMode(false) end
+    poll:Hide()
 end)
 
 ns:On("PLAYER_REGEN_ENABLED", function() ns:UpdateMoveMode() end)

@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.0-beta43 (2026-12-14)
 
 - 19 debuffs seen in game are now built in, so the game rings for them in combat from the very first fight: among them Inquisition, Silence, Slow and Hammer of Justice in the Scarlet Monastery, and Chains of Ice and Frost Shot in Razorfen Kraul.
 - Debug mode (`/anti debug on`) now says why a click did nothing: the game's red message right after it ("Another action is in progress", "Out of range"...), or, when your dispel went through, what the player still has. A dispel removes one effect per cast (two for Dispel Magic rank 2), and the game picks which.

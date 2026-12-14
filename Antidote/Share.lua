@@ -241,11 +241,20 @@ function ns:NoteCast(unit)
     end
 end
 
--- "Target not in line of sight" right after an Antidote cast: pass them over.
+-- The game's red error right after an Antidote cast: debug mode tells why the
+-- click was refused (once per click); "Target not in line of sight" passes the
+-- player over.
+local reportedCast = nil
 local function OnUIError(_, _, message)
-    if not lastCastUnit or issecret(message) or message ~= SPELL_FAILED_LINE_OF_SIGHT then return end
+    if not lastCastUnit or issecret(message) or type(message) ~= "string" then return end
     local now = GetTime()
     if now - lastCastTime > LOS_WINDOW then return end
+    if ns.db and ns.db.debug and reportedCast ~= lastCastTime then
+        reportedCast = lastCastTime
+        local info = ns.unitInfo[lastCastUnit]
+        ns.Print(ns.L.DEBUG_REFUSED, info and info.name or lastCastUnit, message)
+    end
+    if message ~= SPELL_FAILED_LINE_OF_SIGHT then return end
     losUntil[lastCastUnit] = now + LOS_SKIP
     lastCastUnit = nil
     ns:Rechoose() -- choose again next tick, nothing to read
@@ -256,12 +265,20 @@ ns.losUntil = losUntil -- for the tests
 -- Your own successful cast: an Abolish on the player an Antidote button just
 -- cast on starts their wait.
 local ABOLISH_CAST_WINDOW = 1.5 -- seconds between the click and the success
+-- In debug mode, any other dispel: a moment later, says if the player still has
+-- something you cure (Debug.lua).
+local STILL_DELAY = 0.8 -- seconds: the game removes the aura, Antidote reads it again
 function ns.OnOwnCast(spellID)
-    if not lastCastUnit or not ns.db or ns.db.abolishWait == false then return end
+    if not lastCastUnit or not ns.db then return end
     local now = GetTime()
     if now - lastCastTime > ABOLISH_CAST_WINDOW then return end
     for _, r in ipairs(ns.spells and ns.spells.list or EMPTY) do
-        if ABOLISH_KEYS[r.key] and r.id == spellID then
+        if r.id == spellID and not ABOLISH_KEYS[r.key] and ns.db.debug and ns.DebugStillThere then
+            local unit, name = lastCastUnit, r.name
+            C_Timer.After(STILL_DELAY, function() ns:DebugStillThere(unit, name) end)
+            return
+        end
+        if ABOLISH_KEYS[r.key] and r.id == spellID and ns.db.abolishWait ~= false then
             local unit = lastCastUnit
             abolishUntil[unit] = { t = now + ABOLISH_WAIT, id = r.id, types = r.types }
             lastCastUnit = nil

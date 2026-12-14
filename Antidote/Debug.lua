@@ -141,6 +141,18 @@ function ns.DebugProbe(info)
 end
 
 -- Debug: checks the auras remembered during the fight.
+-- Debug mode: your dispel went through, yet the player still has something you
+-- cure. A dispel removes one effect per cast (two for Dispel Magic rank 2), and the
+-- game picks which: another one may be left, or the same one put back.
+function ns:DebugStillThere(unit, spell)
+    if not (ns.db and ns.db.debug) then return end
+    local s, info = ns.state[unit], ns.unitInfo[unit]
+    if not (s and s.curable and info) then return end
+    local what = s.auraNames and #s.auraNames > 0 and table.concat(s.auraNames, ", ")
+        or (s.dispelName and L["TYPE_" .. s.dispelName]) or "?"
+    ns.Print(L.DEBUG_STILL, spell, info.name or unit, what)
+end
+
 function ns:DebugAfterCombat()
     if not ns.db.debug then wipe(debugPending) return end
     local types = ClassTypes()

@@ -340,3 +340,69 @@ do
     M.aurasSecret = false
     check(#M.errors == 0 and #M.blocked == 0, "no Lua errors, nothing blocked: " .. table.concat(M.errors, " | ") .. table.concat(M.blocked, " | "))
 end
+
+section("Inquisition (Scarlet Monastery Library): built in, Dispel Magic, debug")
+do
+    local St, Sq13 = T.St, T.Sq13
+    World13()
+    M.errors, M.blocked, M.printed = {}, {}, {}
+    ClearLearned()
+    ns.KNOWN_DATA = T.shippedData
+    ns:BuildKnown()
+    local e1, e2 = ns.known[14517], ns.known[14518]
+    check(e1 and e1.shipped and e1.t == "Magic" and e1.z == 189 and e2 and e2.shipped and e2.t == "Magic",
+        "both Inquisition spells are built in, as magic, in the Scarlet Monastery")
+    -- the Library's casters: Inquisition and Hammer of Justice on the same player
+    SetAuras("raid4", {
+        { id = 3960, type = "Magic", spellId = 14517, name = "Inquisition" },
+        { id = 3961, type = "Magic", spellId = 5589, name = "Marteau de la justice" },
+    })
+    local dm = ns:SpellForType("Magic")
+    check(dm == "Dissipation de la magie" and St("raid4").curable and ns.nextUnit == "raid4",
+        "seen and curable: the priest's Dispel Magic, raid4 first")
+    check(ns.spotButton:GetAttribute("atd-autospell") == dm, "the Quick dispel button aims at them with Dispel Magic")
+    local sq = Sq13("raid4")
+    M.secureClicks = {}
+    sq:Click("LeftButton", true)
+    local c = M.secureClicks[1]
+    check(c and c.macro == "/stopcasting\n/cast [@raid4] " .. dm, "left click: stop the heal, then Dispel Magic on raid4")
+    -- the dispel goes through but the game takes the Hammer of Justice
+    ns:SetDebug(true)
+    M.printed = {}
+    local id = ns.spells.slot1.id
+    M.fire("UNIT_SPELLCAST_SUCCEEDED", "player", "cast-inq", id)
+    SetAuras("raid4", { { id = 3960, type = "Magic", spellId = 14517, name = "Inquisition" } })
+    M.advance(1)
+    check(St("raid4").curable and ns.nextUnit == "raid4" and ns.spotButton:GetAttribute("atd-autounit") == "raid4",
+        "Inquisition left: still lit, still next, the button still aims at them")
+    check(T.Has(M.printed, ns.L.DEBUG_STILL:format(dm, "Magounet", "Inquisition")),
+        "debug: the dispel went through, Inquisition is left, cast again")
+    -- the game refuses the next click: debug says why, once
+    M.printed = {}
+    sq:Click("LeftButton", true)
+    M.fire("UI_ERROR_MESSAGE", 51, "Une autre action est en cours.")
+    M.fire("UI_ERROR_MESSAGE", 51, "Une autre action est en cours.")
+    local n = 0
+    for _, l in ipairs(M.printed) do if tostring(l):find("Une autre action est en cours.", 1, true) then n = n + 1 end end
+    check(n == 1 and T.Has(M.printed, ns.L.DEBUG_REFUSED:format("Magounet", "Une autre action est en cours.")),
+        "debug: a refused click says what the game answered, once")
+    -- the second dispel takes Inquisition
+    M.fire("UNIT_SPELLCAST_SUCCEEDED", "player", "cast-inq2", id)
+    SetAuras("raid4", {})
+    M.advance(1)
+    check(not St("raid4").curable and not T.Has(M.printed, "Inquisition."), "gone: nothing more to say")
+    -- debug off: silent
+    ns:SetDebug(false)
+    SetAuras("raid4", { { id = 3962, type = "Magic", spellId = 14518, name = "Inquisition" }, { id = 3963, type = "Magic", spellId = 6146, name = "Lenteur" } })
+    M.printed = {}
+    sq:Click("LeftButton", true)
+    M.fire("UI_ERROR_MESSAGE", 51, "Hors de portée.")
+    M.fire("UNIT_SPELLCAST_SUCCEEDED", "player", "cast-inq3", id)
+    SetAuras("raid4", { { id = 3962, type = "Magic", spellId = 14518, name = "Inquisition" } })
+    M.advance(1)
+    check(#M.printed == 0, "debug off: nothing in the chat")
+    SetAuras("raid4", {})
+    ns.KNOWN_DATA = {}
+    ns:BuildKnown()
+    check(#M.errors == 0 and #M.blocked == 0, "no Lua errors, nothing blocked: " .. table.concat(M.errors, " | ") .. table.concat(M.blocked, " | "))
+end

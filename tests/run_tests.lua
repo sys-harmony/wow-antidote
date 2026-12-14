@@ -52,6 +52,20 @@ M.playerTypes = { Magic = true, Disease = true }
 local ns = M.loadAddon(dir)
 check(type(ns.Print) == "function", "addon namespace loaded")
 
+-- The built-in debuffs (KnownData.lua): checked here, then set aside, so the parts
+-- test the mechanics from an empty list (11_shared_learning puts it back).
+local shippedData, nShipped, badShipped = ns.KNOWN_DATA, 0, {}
+local TYPES = { Magic = true, Curse = true, Disease = true, Poison = true }
+for id, d in pairs(shippedData or {}) do
+    nShipped = nShipped + 1
+    if type(id) ~= "number" or type(d) ~= "table" or not TYPES[d[1]] or (d[2] ~= nil and type(d[2]) ~= "number") then
+        badShipped[#badShipped + 1] = tostring(id)
+    end
+end
+check(nShipped > 0 and #badShipped == 0, "KnownData.lua: " .. nShipped .. " built-in debuffs, each a type and an instance ID"
+    .. (#badShipped > 0 and (" (wrong: " .. table.concat(badShipped, ", ") .. ")") or ""))
+ns.KNOWN_DATA = {}
+
 M.fire("ADDON_LOADED", "Antidote")
 M.fire("PLAYER_LOGIN")
 M.fire("PLAYER_ENTERING_WORLD")
@@ -60,7 +74,7 @@ M.advance(0.6)
 ------------------------------------------------------------------------
 -- The parts, in order: each one starts from the game the previous one left.
 ------------------------------------------------------------------------
-local T = { M = M, ns = ns, check = check, section = section, dir = dir, U = U }
+local T = { M = M, ns = ns, check = check, section = section, dir = dir, U = U, shippedData = shippedData }
 assert(loadfile("suite/helpers.lua"))(T)
 for _, part in ipairs({
     "01_core",

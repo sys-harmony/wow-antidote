@@ -57,6 +57,7 @@ local function NewClient(me, saved)
     env.AntidoteDB = saved and saved.db or nil
     env.AntidoteCharDB = saved and saved.cdb or nil
     local ns = M.loadAddon(dir)
+    ns.KNOWN_DATA = {} -- the exchange is tested from an empty built-in list (run_tests.lua checks the real one)
     M.fire("ADDON_LOADED", "Antidote")
     M.fire("PLAYER_LOGIN")
     M.fire("PLAYER_ENTERING_WORLD")

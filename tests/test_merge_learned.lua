@@ -63,7 +63,7 @@ check(known[900006] == nil, "not a dispel type: ignored")
 local count = 0
 for _ in pairs(known) do count = count + 1 end
 check(count == shipped + 3, "exactly three debuffs added: " .. count)
-check(read(data):find('\t[900001] = { "Magic", 409 }, -- Test Hex, Molten Core', 1, true), "the line keeps the name for the reader")
+check(read(data):find('\n    [900001] = { "Magic", 409 }, -- Test Hex, Molten Core', 1, true), "the line keeps the name for the reader, indented like the code")
 check(not read(data):find("(received)", 1, true), "markers of the export are not copied")
 
 -- Again with the same exports: nothing changes.

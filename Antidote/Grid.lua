@@ -130,6 +130,21 @@ local function CreateGrid()
     ns.gridFrame = grid
 end
 
+-- The spells of a square's left and right clicks. With "stop my cast" on
+-- (Spells.lua), each click is a macro: /stopcasting, then the spell on the
+-- square's unit; the spell attributes stay for everything that reads them.
+-- Out of combat only, like every attribute here.
+local function SetSquareActions(sq, s1, s2)
+    local unit = sq:GetAttribute("unit")
+    local stop = ns:StopCastingOn() and unit ~= nil
+    sq:SetAttribute("spell1", s1)
+    sq:SetAttribute("spell2", s2)
+    sq:SetAttribute("type1", (stop and s1) and "macro" or "spell")
+    sq:SetAttribute("type2", (stop and s2) and "macro" or "spell")
+    sq:SetAttribute("macrotext1", stop and ns.StopCastMacro(unit, s1) or nil)
+    sq:SetAttribute("macrotext2", stop and ns.StopCastMacro(unit, s2) or nil)
+end
+
 -- A secure square: clicks cast, visuals are textures.
 local function CreateSquare(index)
     local sq = CreateFrame("Button", "AntidoteSquare" .. index, grid, "SecureActionButtonTemplate")
@@ -229,9 +244,7 @@ local function CreateSquare(index)
 
     squares[index] = sq
     local s1 = ns:SlotSpell(1)
-    local s2 = ns:SlotSpell(2) or s1
-    sq:SetAttribute("spell1", s1)
-    sq:SetAttribute("spell2", s2)
+    SetSquareActions(sq, s1, ns:SlotSpell(2) or s1)
     ns:SetCharmAttributes(sq, ns:CharmAnswer())
     ns:RegisterSquare(index, sq)
     return sq
@@ -240,8 +253,7 @@ end
 -- Spells of every square (out of combat).
 function ns:ApplySpellsToSquares(s1, s2, charm)
     for _, sq in ipairs(squares) do
-        sq:SetAttribute("spell1", s1)
-        sq:SetAttribute("spell2", s2)
+        SetSquareActions(sq, s1, s2)
         ns:SetCharmAttributes(sq, charm)
     end
 end
@@ -381,6 +393,7 @@ local function DoLayout()
         local info = ns.roster[i]
         sq.unit = info.unit
         sq:SetAttribute("unit", info.unit)
+        SetSquareActions(sq, ns:SlotSpell(1), ns:SlotSpell(2) or ns:SlotSpell(1))
         local sN = info.isPet and petN or sizeN
         local inset = info.isPet and insetN or 0
         sq:SetSize(sN * px, sN * px)
@@ -397,6 +410,7 @@ local function DoLayout()
         local sq = squares[i]
         sq.unit = nil
         sq:SetAttribute("unit", nil)
+        SetSquareActions(sq, ns:SlotSpell(1), ns:SlotSpell(2) or ns:SlotSpell(1))
         ns.Engine:Attach(sq, nil)
         sq:Hide()
     end

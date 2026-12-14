@@ -174,6 +174,7 @@ ns.LOCALES.koKR = function(L)
     L.CFG_PLAYERFIRST = "나 먼저 (군중 제어 다음)"
     L.CFG_ABOLISH = "치료보다 해소 우선"
     L.CFG_ABOLISHWAIT = "해소 성공 후 7초 동안 그 플레이어를 다시 제안하지 않기"
+    L.CFG_STOPCAST = "시전 중인 주문을 끊고 바로 해제 (Decursive처럼)"
     L.CFG_CHARMANSWER = "정신 지배 대응: 빨간 칸에 Ctrl-왼쪽 클릭 (또는 Antidote 키 3)"
     L.CFG_HIDESOLO = "솔로일 때 격자 숨기기"
     L.CFG_SPOT = "빠른 해제 (격자 맨 위)"

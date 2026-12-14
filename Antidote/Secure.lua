@@ -8,6 +8,8 @@
 --   2. out of combat only: the unit Antidote chose (attributes cannot change in combat);
 --   3. fallback: [@mouseover,help,nodead], then [@target,help,nodead].
 -- An attackable (mind-controlled) group member gets nothing from keys 1 and 2.
+-- With "stop my cast" on (atd-stop, Spells.lua), keys 1 and 2 run a macro:
+-- /stopcasting, then the spell on the unit.
 -- Key 3 is Ctrl-left click on a red square: the class answer (atd-charm, nil when
 -- the player turned it off) on the attackable member of the square under the
 -- cursor, tested at press time, so it works in combat too.
@@ -32,6 +34,7 @@ local PRE_CLICK = [=[
         if not unit or not UnitExists(unit) or UnitIsDead(unit) or not PlayerCanAttack(unit) then return false end
         self:SetAttribute("unit", unit)
         self:SetAttribute("spell", spell)
+        self:SetAttribute("type", "spell") -- the charm answer never stops your cast
         self:SetAttribute("atd-cast", unit)
         return
     end
@@ -67,6 +70,12 @@ local PRE_CLICK = [=[
     if not spell then return false end
     self:SetAttribute("unit", unit)
     self:SetAttribute("spell", spell)
+    if self:GetAttribute("atd-stop") then
+        self:SetAttribute("type", "macro")
+        self:SetAttribute("macrotext", "/stopcasting\n/cast [@" .. unit .. "] " .. spell)
+    else
+        self:SetAttribute("type", "spell")
+    end
     self:SetAttribute("atd-cast", unit)
 ]=]
 ns.PRE_CLICK_SNIPPET = PRE_CLICK
@@ -172,12 +181,15 @@ function ns:ApplySpellsToButtons()
         local s1 = ns:SlotSpell(1)
         local s2 = ns:SlotSpell(2) or s1
         local charm = ns:CharmAnswer()
+        local stop = ns:StopCastingOn()
         for _, b in ipairs(ns.keyButtons) do
             b:SetAttribute("atd-spell1", s1)
             b:SetAttribute("atd-spell2", s2)
             b:SetAttribute("atd-charm", charm)
             b:SetAttribute("atd-fallback", ns.db.fallback)
+            b:SetAttribute("atd-stop", stop)
         end
+        if ns.spotButton then ns.spotButton:SetAttribute("atd-stop", stop) end
         if ns.ApplySpellsToSquares then ns:ApplySpellsToSquares(s1, s2, charm) end
         ns.appliedAuto = nil -- forces the auto target to be set again
         ns:UpdateAutoTarget()

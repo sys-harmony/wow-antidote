@@ -159,7 +159,8 @@ do
     local top = ns.db.spot.enabled and (4 + math.floor(size * 1.8 + 0.5) + 4) or 4
     check(p and p[4] == 4 + col * (size + spacing) + inset and p[5] == -(top + row * (size + spacing) + inset),
         "the pet square sits in the middle of its cell")
-    check(petSq and petSq:GetAttribute("type1") == "spell" and petSq:GetAttribute("spell1") ~= nil
+    check(petSq and petSq:GetAttribute("type1") == "macro" and petSq:GetAttribute("spell1") ~= nil
+        and petSq:GetAttribute("macrotext1") == "/stopcasting\n/cast [@partypet1] " .. petSq:GetAttribute("spell1")
         and petSq:GetAttribute("unit") == "partypet1", "a pet square still casts the dispel on the pet")
     M.secureClicks = {}
     petSq:Click("LeftButton", true)

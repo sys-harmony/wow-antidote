@@ -395,7 +395,8 @@ function CreateFrame(kind, name, parent, template)
                 end
             end
             M.secureClicks[#M.secureClicks + 1] = { frame = self, button = button, down = down,
-                unit = unit, spell = Lookup("spell", suffix), type = Lookup("type", suffix) }
+                unit = unit, spell = Lookup("spell", suffix), type = Lookup("type", suffix),
+                macro = Lookup("macrotext", suffix) }
         end
     end
     if M.inCombat and f._protected then

@@ -207,6 +207,21 @@ function ns:DetectSpells()
     return ns.spells
 end
 
+-- A click first stops your own cast (a heal half-way through), then dispels:
+-- Decursive does the same. On by default; never when the pet dispels (felhunter),
+-- since stopping your cast would not help it.
+function ns:StopCastingOn()
+    if ns.db and ns.db.stopCasting == false then return false end
+    local s1 = ns.spells and ns.spells.slot1
+    return s1 ~= nil and not s1.pet
+end
+
+-- The macro a click runs when it stops your cast first, or nil.
+function ns.StopCastMacro(unit, spell)
+    if not unit or not spell then return nil end
+    return "/stopcasting\n/cast [@" .. unit .. "] " .. spell
+end
+
 -- Spell for a dispel type (out of combat, when the type is readable).
 function ns:SpellForType(dispelName)
     local s = ns.spells

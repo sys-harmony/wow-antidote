@@ -184,6 +184,7 @@ ns.LOCALES.frFR = function(L)
     L.CFG_PLAYERFIRST    = "Moi d'abord (après les contrôles)"
     L.CFG_ABOLISH        = "Préférer Abolir à Guérison"
     L.CFG_ABOLISHWAIT = "Après un Abolir réussi, attendre 7 s avant de reproposer ce joueur"
+    L.CFG_STOPCAST = "Interrompre mon sort en cours pour dissiper tout de suite (comme Decursive)"
     L.CFG_CHARMANSWER = "Répondre au contrôle mental : Ctrl-clic gauche sur une case rouge (ou touche Antidote 3)"
     L.CFG_HIDESOLO       = "Masquer la grille en solo"
     L.CFG_SPOT           = "Dissipation rapide (en haut de la grille)"

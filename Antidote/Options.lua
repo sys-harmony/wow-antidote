@@ -11,7 +11,7 @@ local widgets = {}
 -- Options window: the game's standard frame with four tabs. Every label has a
 -- fixed width and line count, so nothing overlaps.
 ------------------------------------------------------------------------
-local W, H = 480, 528
+local W, H = 480, 536
 local PAD = 12
 local INNER = W - 15 - 2 * PAD -- inside the inset
 local ROW = 22

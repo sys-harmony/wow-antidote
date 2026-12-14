@@ -174,6 +174,7 @@ ns.LOCALES.itIT = function(L)
     L.CFG_PLAYERFIRST = "Prima io (dopo i controlli)"
     L.CFG_ABOLISH = "Preferisci Abolisci a Cura"
     L.CFG_ABOLISHWAIT = "Dopo un Abolisci riuscito, attendi 7 s prima di riproporre quel giocatore"
+    L.CFG_STOPCAST = "Interrompi il mio incantesimo in corso per dissipare subito (come Decursive)"
     L.CFG_CHARMANSWER = "Rispondi al controllo mentale: Ctrl-clic sinistro su una casella rossa (o tasto Antidote 3)"
     L.CFG_HIDESOLO = "Nascondi la griglia in solitario"
     L.CFG_SPOT = "Dissoluzione rapida (in cima alla griglia)"

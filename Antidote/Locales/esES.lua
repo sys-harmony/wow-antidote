@@ -174,6 +174,7 @@ ns.LOCALES.esES = function(L)
     L.CFG_PLAYERFIRST = "Yo primero (después de los controles)"
     L.CFG_ABOLISH = "Preferir Suprimir a Curar"
     L.CFG_ABOLISHWAIT = "Tras un Suprimir con éxito, esperar 7 s antes de volver a proponer a ese jugador"
+    L.CFG_STOPCAST = "Interrumpir mi hechizo en curso para disipar al instante (como Decursive)"
     L.CFG_CHARMANSWER = "Responder al control mental: Ctrl-clic izquierdo en una casilla roja (o tecla Antidote 3)"
     L.CFG_HIDESOLO = "Ocultar la cuadrícula en solitario"
     L.CFG_SPOT = "Disipación rápida (arriba de la cuadrícula)"

@@ -174,6 +174,7 @@ ns.LOCALES.ptBR = function(L)
     L.CFG_PLAYERFIRST = "Eu primeiro (depois dos controles)"
     L.CFG_ABOLISH = "Preferir Abolir a Curar"
     L.CFG_ABOLISHWAIT = "Após um Abolir bem-sucedido, esperar 7 s antes de sugerir esse jogador de novo"
+    L.CFG_STOPCAST = "Interromper meu feitiço em andamento para dissipar na hora (como o Decursive)"
     L.CFG_CHARMANSWER = "Responder ao controle mental: Ctrl-clique esquerdo num quadrado vermelho (ou tecla Antidote 3)"
     L.CFG_HIDESOLO = "Ocultar a grade quando solo"
     L.CFG_SPOT = "Dissipação rápida (no topo da grade)"

@@ -33,6 +33,12 @@ local CLICK = [=[
     if PlayerCanAttack(unit) then return false end
     self:SetAttribute("unit", unit)
     self:SetAttribute("spell", spell)
+    if self:GetAttribute("atd-stop") then
+        self:SetAttribute("type", "macro")
+        self:SetAttribute("macrotext", "/stopcasting\n/cast [@" .. unit .. "] " .. spell)
+    else
+        self:SetAttribute("type", "spell")
+    end
     self:SetAttribute("atd-cast", unit)
 ]=]
 
@@ -135,6 +141,7 @@ local function CreateRoot()
     button:SetFrameLevel(root:GetFrameLevel() + 1)
     button:RegisterForClicks("AnyUp", "AnyDown")
     button:SetAttribute("type", "spell")
+    button:SetAttribute("atd-stop", ns:StopCastingOn())
     SecureHandlerWrapScript(button, "OnClick", button, CLICK)
     button:HookScript("PostClick", function(self) ns:NoteCast(self:GetAttribute("atd-cast")) end)
     button:HookScript("OnEnter", Enter)
@@ -194,6 +201,7 @@ function ns:SetSpotAuto(unit, spell)
     if not button or InCombatLockdown() then return end
     button:SetAttribute("atd-autounit", unit)
     button:SetAttribute("atd-autospell", spell)
+    button:SetAttribute("atd-stop", ns:StopCastingOn())
 end
 
 ------------------------------------------------------------------------

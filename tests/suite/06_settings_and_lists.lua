@@ -388,7 +388,8 @@ do
     check(not AntidoteTooltip:IsShown(), "and it stays hidden on that square")
     M.secureClicks = {}
     sq:Click("LeftButton", true)
-    check(M.secureClicks[1] and M.secureClicks[1].unit == "raid4" and M.secureClicks[1].type == "spell", "the click itself casts as always")
+    check(M.secureClicks[1] and M.secureClicks[1].unit == "raid4" and M.secureClicks[1].type == "macro"
+        and M.secureClicks[1].macro == "/stopcasting\n/cast [@raid4] " .. ns:SlotSpell(1), "the click itself casts as always")
     sq._scripts.OnLeave(sq)
     M.mouseOver = nil
     check(not AntidoteTooltip:IsShown(), "hidden when the mouse leaves")
@@ -525,7 +526,7 @@ do
         local page = w.pages[i]
         if -page.y > deepest then deepest = -page.y end
     end
-    check(deepest <= 528 - 24 - 12 + 2 - 16, "every page fits in the window (deepest: " .. deepest .. " px)")
+    check(deepest <= 536 - 24 - 12 + 2 - 16, "every page fits in the window (deepest: " .. deepest .. " px)")
     ns:ToggleConfig(false)
     check(#M.errors == 0, "no Lua errors: " .. table.concat(M.errors, " | "))
 end
@@ -550,6 +551,66 @@ do
     check(St("raid4").curable, "after the fight: seen again")
     ns:SetDebug(false)
     ns.auraListHidden = nil
+    SetAuras("raid4", {})
+    check(#M.errors == 0, "no Lua errors: " .. table.concat(M.errors, " | "))
+end
+
+section("Stop my cast to dispel (as Decursive does)")
+do
+    World13()
+    M.errors = {}
+    local s1, s2 = ns:SlotSpell(1), ns:SlotSpell(2)
+    local function Macro(unit, spell) return "/stopcasting\n/cast [@" .. unit .. "] " .. spell end
+    check(s1 and s2 and s1 ~= s2 and ns:StopCastingOn(), "on by default")
+    local sq = Sq13("raid4")
+    check(sq and sq:GetAttribute("type1") == "macro" and sq:GetAttribute("macrotext1") == Macro("raid4", s1)
+        and sq:GetAttribute("type2") == "macro" and sq:GetAttribute("macrotext2") == Macro("raid4", s2),
+        "a square's left and right clicks stop your cast, then dispel its player")
+    check(sq:GetAttribute("spell1") == s1 and sq:GetAttribute("spell2") == s2, "the square still names its two spells")
+    M.secureClicks = {}
+    sq:Click("RightButton", true)
+    local c = M.secureClicks[1]
+    check(c and c.type == "macro" and c.macro == Macro("raid4", s2), "right click: the macro with the second spell")
+    -- keys 1 and 2 on the hovered square, in combat
+    Fight(true)
+    M.cursorOver = sq
+    check(M.runSnippet(ns.PRE_CLICK_SNIPPET, AntidoteButton, "LeftButton", true) ~= false
+        and AntidoteButton:GetAttribute("type") == "macro" and AntidoteButton:GetAttribute("macrotext") == Macro("raid4", s1),
+        "key 1 in combat: stop, then the first spell on the hovered player")
+    check(M.runSnippet(ns.PRE_CLICK_SNIPPET, AntidoteButton2, "LeftButton", true) ~= false
+        and AntidoteButton2:GetAttribute("type") == "macro" and AntidoteButton2:GetAttribute("macrotext") == Macro("raid4", s2),
+        "key 2: the second spell")
+    M.cursorOver = nil
+    Fight(false)
+    -- the Quick dispel button (out of combat)
+    SetAuras("raid4", { { id = 996, type = "Magic" } })
+    local auto = ns.spotButton:GetAttribute("atd-autospell")
+    check(ns.nextUnit == "raid4" and auto ~= nil, "raid4 is next")
+    M.secureClicks = {}
+    ns.spotButton:Click("LeftButton", true)
+    c = M.secureClicks[#M.secureClicks]
+    check(c and c.type == "macro" and c.macro == Macro("raid4", auto), "Quick dispel: stop, then the spell for their debuff")
+    -- the option off: every click casts the spell directly, as before
+    ns.db.stopCasting = false
+    ns:ApplySpellsToButtons()
+    check(not ns:StopCastingOn() and sq:GetAttribute("type1") == "spell" and sq:GetAttribute("type2") == "spell"
+        and sq:GetAttribute("macrotext1") == nil and sq:GetAttribute("spell1") == s1, "option off: the squares cast the spell")
+    M.cursorOver = sq
+    M.runSnippet(ns.PRE_CLICK_SNIPPET, AntidoteButton, "LeftButton", true)
+    check(AntidoteButton:GetAttribute("type") == "spell" and AntidoteButton:GetAttribute("spell") == s1, "so do the keys")
+    M.cursorOver = nil
+    M.secureClicks = {}
+    ns.spotButton:Click("LeftButton", true)
+    c = M.secureClicks[#M.secureClicks]
+    check(c and c.type == "spell" and c.spell == auto, "and the Quick dispel button")
+    ns.db.stopCasting = true
+    ns:ApplySpellsToButtons()
+    check(sq:GetAttribute("type1") == "macro" and sq:GetAttribute("macrotext1") == Macro("raid4", s1), "back on")
+    -- a warlock's felhunter dispels: stopping your own cast would not help it
+    local saved = ns.spells
+    ns.spells = { slot1 = { name = "Dévorer la magie", pet = true } }
+    check(not ns:StopCastingOn(), "never when the pet dispels")
+    ns.spells = saved
     SetAuras("raid4", {})
     check(#M.errors == 0, "no Lua errors: " .. table.concat(M.errors, " | "))
 end

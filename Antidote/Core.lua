@@ -176,6 +176,7 @@ local DEFAULTS = {
     syncFollow = true, -- follow the raid rules
     shareLearned = true, -- exchange learned debuffs with the group's Antidotes (Known.lua)
     preferAbolish = true,
+    stopCasting = true, -- a click first stops your own cast, as in Decursive (Spells.lua)
     abolishWait = true, -- pass a player over 7 s after your Abolish lands on them
     charmAnswer = true, -- Ctrl-left click / key 3 on a mind-controlled member: the class answer
     sound = true, -- alert sound (Sound.lua)

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- A click on a square, an Antidote key or the Quick dispel button now stops the spell you are casting, then dispels, as Decursive does: a click in the middle of a heal is no longer refused by the game. On by default; "Stop my current cast to dispel at once" in the Character tab turns it off. Never for a warlock's felhunter.
 - Simplified Chinese removed: the WoW Forever client does not offer it. Traditional Chinese stays. Antidote comes in 9 languages.
 - English: the covered-groups message speaks of the other dispeller as "they", no longer "he".
 

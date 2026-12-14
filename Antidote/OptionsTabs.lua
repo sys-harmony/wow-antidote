@@ -434,6 +434,8 @@ local function BuildCharacter(page)
         function(v) db.preferAbolish = v; ns:DetectSpells(); ns:ApplySpellsToButtons() end), ROW)
     Put(page, Checkbox(page, L.CFG_ABOLISHWAIT, function() return db.abolishWait ~= false end,
         function(v) db.abolishWait = v; wipe(ns.abolishUntil); ns:MarkDirty() end), ROW)
+    Put(page, Checkbox(page, L.CFG_STOPCAST, function() return db.stopCasting ~= false end,
+        function(v) db.stopCasting = v; ns:ApplySpellsToButtons() end), ROW)
 
     Header(page, L.CFG_RAID)
     local status = Text(page, "", 2)

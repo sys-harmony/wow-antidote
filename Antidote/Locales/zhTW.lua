@@ -174,6 +174,7 @@ ns.LOCALES.zhTW = function(L)
     L.CFG_PLAYERFIRST = "自己優先（在控場效果之後）"
     L.CFG_ABOLISH = "優先使用驅除而非治療"
     L.CFG_ABOLISHWAIT = "驅除成功後等待 7 秒再推薦該玩家"
+    L.CFG_STOPCAST = "中斷施放中的法術以立即驅散（如同 Decursive）"
     L.CFG_CHARMANSWER = "應對精神控制：在紅色方塊上 Ctrl-左鍵（或 Antidote 按鍵 3）"
     L.CFG_HIDESOLO = "單人時隱藏網格"
     L.CFG_SPOT = "快速驅散（網格頂端）"

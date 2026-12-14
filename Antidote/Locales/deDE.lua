@@ -174,6 +174,7 @@ ns.LOCALES.deDE = function(L)
     L.CFG_PLAYERFIRST = "Ich zuerst (nach Kontrolleffekten)"
     L.CFG_ABOLISH = "Aufheben statt Heilen bevorzugen"
     L.CFG_ABOLISHWAIT = "Nach erfolgreichem Aufheben 7 s warten, bevor der Spieler erneut vorgeschlagen wird"
+    L.CFG_STOPCAST = "Laufenden Zauber abbrechen, um sofort zu bannen (wie Decursive)"
     L.CFG_CHARMANSWER = "Auf Gedankenkontrolle antworten: Strg-Linksklick auf ein rotes Feld (oder Antidote-Taste 3)"
     L.CFG_HIDESOLO = "Raster solo ausblenden"
     L.CFG_SPOT = "Schnelles Bannen (oben im Raster)"

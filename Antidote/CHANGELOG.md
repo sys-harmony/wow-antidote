@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- 19 debuffs seen in game are now built in, so the game rings for them in combat from the very first fight: among them Inquisition, Silence, Slow and Hammer of Justice in the Scarlet Monastery, and Chains of Ice and Frost Shot in Razorfen Kraul.
+- Debug mode (`/anti debug on`) now says why a click did nothing: the game's red message right after it ("Another action is in progress", "Out of range"...), or, when your dispel went through, what the player still has. A dispel removes one effect per cast (two for Dispel Magic rank 2), and the game picks which.
+
 ## 1.0.0-beta42 (2026-12-14)
 
 - A click on a square, an Antidote key or the Quick dispel button now stops the spell you are casting, then dispels, as Decursive does: a click in the middle of a heal is no longer refused by the game. On by default; "Stop my current cast to dispel at once" in the Character tab turns it off. Never for a warlock's felhunter.

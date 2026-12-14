@@ -143,7 +143,7 @@ table.sort(order)
 local lines = {}
 for _, id in ipairs(order) do
     local e = built[id]
-    lines[#lines + 1] = ("\t[%d] = { %q%s },%s"):format(id, e.t, e.z and (", " .. e.z) or "",
+    lines[#lines + 1] = ("    [%d] = { %q%s },%s"):format(id, e.t, e.z and (", " .. e.z) or "",
         (e.note and e.note ~= "") and (" -- " .. e.note) or "")
 end
 local out = head .. table.concat(lines, "\n") .. (#lines > 0 and "\n" or "") .. "}\n"

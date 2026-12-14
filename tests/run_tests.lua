@@ -4,10 +4,25 @@ local M = dofile("wowmock.lua")
 local dir = arg[1] or "../Antidote"
 
 local pass, fail = 0, 0
-local function check(cond, msg)
-    if cond then pass = pass + 1 else fail = fail + 1; io.write("  FAIL: ", msg, "\n") end
+local current = "" -- the running section, for the annotations
+-- On GitHub Actions, each failure also becomes an annotation on the run.
+local function annotate(title, msg)
+    if os.getenv("GITHUB_ACTIONS") ~= "true" then return end
+    local function esc(text, property)
+        text = tostring(text):gsub("%%", "%%25"):gsub("\r", "%%0D"):gsub("\n", "%%0A")
+        if property then text = text:gsub(":", "%%3A"):gsub(",", "%%2C") end
+        return text
+    end
+    io.write("::error title=", esc(title, true), "::", esc(msg), "\n")
 end
-local function section(name) io.write("\n== ", name, "\n") end
+local function check(cond, msg)
+    if cond then pass = pass + 1 else
+        fail = fail + 1
+        io.write("  FAIL: ", msg, "\n")
+        annotate(current, msg)
+    end
+end
+local function section(name) current = name; io.write("\n== ", name, "\n") end
 
 ------------------------------------------------------------------------
 -- World setup: a priest in a 10-man raid
@@ -61,7 +76,13 @@ for _, part in ipairs({
     "11_shared_learning",
     "12_separate_runs",
 }) do
-    assert(loadfile("suite/" .. part .. ".lua"))(T)
+    local ok, err = xpcall(function() assert(loadfile("suite/" .. part .. ".lua"))(T) end, debug.traceback)
+    if not ok then
+        fail = fail + 1
+        io.write("  ERROR in ", part, ": ", tostring(err), "\n")
+        annotate("Lua error in " .. part, err)
+        break -- the next parts start from the game this one left
+    end
 end
 
 io.write(string.format("\n%d passed, %d failed\n", pass, fail))

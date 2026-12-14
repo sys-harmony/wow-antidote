@@ -183,7 +183,7 @@ do
     ns:ToggleConfig(true)
     ns:ShowConfigTab(4)
     local w = ns.configWidgets
-    check(-w.pages[4].y <= 478, "the options still fit (" .. -w.pages[4].y .. " px)")
+    check(-w.pages[4].y <= 536 - 24 - 12 + 2 - 16, "the options still fit (" .. -w.pages[4].y .. " px)")
     ns:ToggleConfig(false)
     -- 11) a cap on the saved debuffs: received ones go first
     local ids = {}

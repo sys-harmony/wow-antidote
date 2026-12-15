@@ -614,3 +614,39 @@ do
     SetAuras("raid4", {})
     check(#M.errors == 0, "no Lua errors: " .. table.concat(M.errors, " | "))
 end
+
+section("Names with accents, hyphens, Cyrillic or Korean letters")
+do
+    check(ns.FirstChars("Élîsa", 4) == "Élîs" and ns.FirstChars("Bo", 4) == "Bo" and ns.FirstChars("", 4) == "", "cut by letters, not by bytes")
+    local shown = ns.db.grid.showNames
+    for _, case in ipairs({
+        { "Élîsa", "Ñandú", "Élîs" },
+        { "Jean-Loup", "D'Arc", "Jean" },
+        { "Ярослав", "Ёлкин", "Ярос" },
+        { "홍길동전기", nil, "홍길동전" },
+        { "A[b]%s;c", nil, "A[b]" },
+    }) do
+        World13()
+        M.errors = {}
+        M.units.raid4.name, M.units.raid4.surname = case[1], case[2]
+        ns.db.grid.showNames = true
+        M.fire("GROUP_ROSTER_UPDATE")
+        M.advance(0.6)
+        SetAuras("raid4", { { id = 3970, type = "Magic", spellId = 14517, name = "Inquisition" } })
+        local sq = Sq13("raid4")
+        check(St("raid4").curable and ns.nextUnit == "raid4", case[1] .. ": seen, and next")
+        check(sq.text._text == case[3], case[1] .. ": the square shows \"" .. tostring(sq.text._text) .. "\"")
+        M.secureClicks = {}
+        sq:Click("LeftButton", true)
+        local c = M.secureClicks[1]
+        check(c and c.unit == "raid4" and c.macro == "/stopcasting\n/cast [@raid4] " .. ns:SlotSpell(1), case[1] .. ": a square's click never uses the name")
+        M.secureClicks = {}
+        ns.spotButton:Click("LeftButton", true)
+        c = M.secureClicks[#M.secureClicks]
+        check(c and c.unit == "raid4" and c.macro == "/stopcasting\n/cast [@raid4] " .. ns:SlotSpell(1), case[1] .. ": nor the Quick dispel button's")
+        SetAuras("raid4", {})
+        check(#M.errors == 0, "no Lua errors: " .. table.concat(M.errors, " | "))
+    end
+    ns.db.grid.showNames = shown
+    World13()
+end

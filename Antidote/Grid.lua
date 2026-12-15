@@ -556,7 +556,7 @@ function ns:UpdateGridVisuals(force)
                     sq.hint2:Hide()
                 end
                 if showNames and info and info.name then
-                    sq.text:SetText((info.first or info.name):sub(1, 4))
+                    sq.text:SetText(ns.FirstChars(info.first or info.name, 4))
                     sq.text:Show()
                 else
                     sq.text:Hide()

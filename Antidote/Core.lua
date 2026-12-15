@@ -105,6 +105,17 @@ function ns.Lower(s)
     return s
 end
 
+-- The first n characters of a UTF-8 text: string.sub counts bytes, and would cut an
+-- accented, Cyrillic or Korean letter in half.
+function ns.FirstChars(s, n)
+    local out = {}
+    for c in s:gmatch("[%z\1-\127\194-\244][\128-\191]*") do
+        if #out == n then break end
+        out[#out + 1] = c
+    end
+    return table.concat(out)
+end
+
 ------------------------------------------------------------------------
 -- Pixel-perfect layout
 ------------------------------------------------------------------------

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Names on the squares (option): the first four letters are now cut properly for accented, Cyrillic, Korean and Chinese names, instead of leaving a broken character.
+
 ## 1.0.0-beta43 (2026-12-14)
 
 - 19 debuffs seen in game are now built in, so the game rings for them in combat from the very first fight: among them Inquisition, Silence, Slow and Hammer of Justice in the Scarlet Monastery, and Chains of Ice and Frost Shot in Razorfen Kraul.

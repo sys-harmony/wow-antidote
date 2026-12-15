@@ -16,7 +16,9 @@ local ADDON, ns = ...
 local L = ns.L
 local issecret = ns.issecret
 
-local MAX_LINES = 2000 -- about five dungeons: a dispel is three lines, a priest casts 60 to 130 in one
+-- About five long dungeons: measured at some 10 lines a minute in the Scarlet
+-- Monastery Library (three per dispel, two per refused click); under half a megabyte.
+local MAX_LINES = 5000
 local SHOWN_LINES = 200 -- what /anti log shows (/anti log all: everything)
 local ANSWER_WINDOW = 1.0 -- seconds: a red message this soon after a press answers it
 local CAST_WINDOW = 1.5 -- seconds between a press and the cast it asked for

@@ -250,7 +250,7 @@ In combat the game only plays a sound for a debuff it was given by its exact spe
                                    game's aura filters returns when a debuff changes (the probe), and the
                                    game calls that failed (also listed by /anti status)
 /anti log [all|clear]              your last clicks on Antidote and what the game answered, ready to copy
-                                   (always on, the last 2000 lines per character; no player names)
+                                   (always on, the last 5000 lines per character; no player names)
 /anti reset                        factory settings (this character)
 ```
 

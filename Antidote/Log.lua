@@ -161,8 +161,8 @@ local function IsDispel(spellID)
     return false
 end
 
-local After = Guard(function(unit, roster)
-    if roster ~= ns.rosterVersion then return end -- the slot may be someone else now
+local After = Guard(function(unit, who)
+    if not who or ns.unitInfo[unit] ~= who then return end -- someone else now, or never read (mouseover)
     Add("  after: " .. Who(unit) .. " has: " .. Debuffs(unit))
 end)
 
@@ -175,8 +175,8 @@ ns.LogCast = Guard(function(spellID)
     if press and press.unit and not press.answered and now - press.t <= CAST_WINDOW then
         press.answered = true
         Add(("  %s, %.2f s after the press"):format(what, now - press.t))
-        local unit, roster = press.unit, ns.rosterVersion
-        C_Timer.After(AFTER_DELAY, function() After(unit, roster) end)
+        local unit, who = press.unit, ns.unitInfo[press.unit]
+        C_Timer.After(AFTER_DELAY, function() After(unit, who) end)
     else
         Add(what .. ", not asked by Antidote (action bar or another addon)")
     end

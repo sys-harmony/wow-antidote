@@ -282,8 +282,10 @@ function ns.OnOwnCast(spellID)
     if now - lastCastTime > ABOLISH_CAST_WINDOW then return end
     for _, r in ipairs(ns.spells and ns.spells.list or EMPTY) do
         if r.id == spellID and not ABOLISH_KEYS[r.key] and ns.db.debug and ns.DebugStillThere then
-            local unit, name = lastCastUnit, r.name
-            C_Timer.After(STILL_DELAY, function() ns:DebugStillThere(unit, name) end)
+            local unit, name, who = lastCastUnit, r.name, ns.unitInfo[lastCastUnit]
+            C_Timer.After(STILL_DELAY, function()
+                if ns.unitInfo[unit] == who then ns:DebugStillThere(unit, name) end -- not another target
+            end)
             return
         end
         if ABOLISH_KEYS[r.key] and r.id == spellID and ns.db.abolishWait ~= false then

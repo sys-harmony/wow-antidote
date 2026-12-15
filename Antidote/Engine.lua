@@ -262,12 +262,23 @@ function Engine:Attach(sq, unit)
     return true
 end
 
+-- The square keeps its unit ("target") but the unit is someone else now: the game
+-- reads their debuffs again. Blizzard offers this call for target changes; it only
+-- marks the container, so it is fine in combat.
+function Engine:UnitChanged(sq)
+    local c = sq.engineC
+    if not c or sq.engineParked or not c.UpdateAllAuras then return end
+    local ok, err = pcall(c.UpdateAllAuras, c)
+    if not ok then ns.Fail("AuraContainer:UpdateAllAuras", err) end
+end
+
 -- Every square checks its container (spells, filter or sizes changed; out of combat).
 function Engine:RefreshAll()
     if not ns.squares then return end
     for _, sq in ipairs(ns.squares) do
         self:Attach(sq, sq.unit)
     end
+    ns:AttachOutside()
     Engine.spells, Engine.filter, Engine.icon = ns.spellsVersion, ns.cfg and ns.cfg.filterMode, IconOption()
 end
 

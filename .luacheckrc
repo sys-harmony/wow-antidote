@@ -36,10 +36,10 @@ read_globals = {
     "issecrettable", "issecretvalue", "KeyBindingFrame", "KeyBindingFrame_LoadUI",
     "LE_PARTY_CATEGORY_HOME", "LE_PARTY_CATEGORY_INSTANCE", "LoadAddOn", "LOCALIZED_CLASS_NAMES_MALE",
     "Minimap", "PanelTemplates_SetNumTabs", "PanelTemplates_SetTab", "PixelUtil", "PlaySound",
-    "PlaySoundFile", "RAID_CLASS_COLORS", "ReloadUI", "SaveBindings", "SecureHandlerSetFrameRef",
+    "PlaySoundFile", "RAID_CLASS_COLORS", "RegisterStateDriver", "ReloadUI", "SaveBindings", "SecureHandlerSetFrameRef",
     "SecureHandlerWrapScript", "SetBindingClick", "Settings", "SettingsPanel", "ShowUIPanel",
-    "SOUNDKIT", "SPELL_FAILED_LINE_OF_SIGHT", "time", "UIParent", "UISpecialFrames", "UnitCanAssist",
+    "SOUNDKIT", "SPELL_FAILED_LINE_OF_SIGHT", "time", "UIParent", "UISpecialFrames", "UnitCanAssist", "UnregisterStateDriver",
     "UnitCanAttack", "UnitCastingInfo", "UnitChannelInfo", "UnitClass", "UnitClassBase", "UnitExists", "UnitGroupRolesAssigned", "UnitGUID",
     "UnitIsCharmed", "UnitIsConnected", "UnitIsDeadOrGhost", "UnitIsGroupAssistant",
-    "UnitIsGroupLeader", "UnitIsPlayer", "UnitIsUnit", "UnitName", "UNKNOWNOBJECT", "wipe",
+    "UnitIsGroupLeader", "UnitIsPlayer", "UnitIsPVP", "UnitIsUnit", "UnitName", "UnitPlayerOrPetInParty", "UnitPlayerOrPetInRaid", "UNKNOWNOBJECT", "wipe",
 }

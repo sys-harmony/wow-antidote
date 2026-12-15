@@ -198,6 +198,27 @@ local function PruneVerdicts(unit, present)
     end
 end
 
+-- The unit is someone else now (your target: Outside.lua): forget what was read.
+function ns:ForgetUnit(unit)
+    ns.state[unit], verdicts[unit] = nil, nil
+    ns.abolishUntil[unit], ns.losUntil[unit] = nil, nil -- Share.lua
+end
+
+-- The spell for the first debuff you can cure on any unit, read out of combat (the
+-- keys use it for whoever the mouse is on); nil: nothing, or the game hides it.
+function ns:SpellForUnit(unit)
+    local best = ns.spells and ns.spells.best
+    if not best or not GetByID or AurasSecretNow() then return nil end
+    for _, id in ipairs(AuraIDs(unit, FilterString(), MAX_AURAS) or EMPTY) do
+        local ok, spellId, name, dn = pcall(AuraIdentity, unit, id)
+        if ok and not issecret(dn) and type(dn) == "string" and best[dn]
+            and not ns:IgnoreEntryFor(ns.SafeValue(spellId), ns.SafeValue(name), nil) then
+            return ns:SpellForType(dn)
+        end
+    end
+    return nil
+end
+
 -- The ignore list changed: forget every verdict.
 function ns:ClearAuraVerdicts()
     wipe(verdicts)
@@ -477,6 +498,7 @@ function ns:ScanAll()
     ns:CheckWatch()
     ns:UpdateCover() -- covered groups (Cover.lua): before the units, which use it
     for _, info in ipairs(ns.roster) do ns:ScanUnit(info) end
+    ns:ScanOutside(true) -- your target outside the group (Outside.lua)
     if ns.secretFight ~= true and InCombatLockdown() and ShouldAurasBeSecret then
         -- what the game declares, for /anti status
         ns.secretFight = AurasSecretNow()
@@ -508,6 +530,7 @@ function ns:ScanChanged()
             end
         end
     end
+    if dirtyUnits.target then ns:ScanOutside() end
     wipe(dirtyUnits)
     -- debug: a debuff that lands in combat comes through here, not ScanAll
     if ns.db.debug and GetTime() - (ns.debugScanAt or 0) >= 0.5 then
@@ -552,7 +575,7 @@ local function BuildAliases()
 end
 
 -- Aura, flag or connection change: only that player is read again (payload
--- never read). Non-group units are ignored.
+-- never read). Other units are ignored, except your target outside the group.
 local function GroupUnitChanged(_, unit)
     if issecret(unit) or type(unit) ~= "string" then dirtyAll = true return end -- safe side
     if ns.unitInfo[unit] then dirtyUnits[unit] = true return end
@@ -598,6 +621,7 @@ function ns:OnRosterChanged()
     wipe(verdicts)
     BuildAliases()
     dirtyAll = true
+    ns:OutsideChanged()
     if ns.Engine then ns.Engine:SoundsChanged() end
     if ns.KnownRosterChanged then ns:KnownRosterChanged() end -- Known.lua
     if ns.LayoutGrid then ns:LayoutGrid() end

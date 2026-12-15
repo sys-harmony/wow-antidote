@@ -442,6 +442,7 @@ local function secretFields(t, reads)
     })
 end
 function M.fire(event, ...)
+    if event == "PLAYER_TARGET_CHANGED" or event == "PLAYER_REGEN_DISABLED" or event == "PLAYER_REGEN_ENABLED" then M.resolveDrivers() end
     if event == "UNIT_AURA" then M.EngineRefreshAll() end -- the game's containers react first
     local n, args, reads = select("#", ...), { ... }, {}
     if M.inCombat then
@@ -469,6 +470,7 @@ end
 
 function M.advance(dt)
     M.time = M.time + dt
+    M.resolveDrivers() -- the game looks again every 0.2 s
     for _, f in ipairs(frames) do
         local fn = f._scripts.OnUpdate
         if fn then fn(f, dt) end
@@ -522,6 +524,46 @@ local function Handle(f)
 end
 
 -- Mock of SecureCmdOptionParse for "[@mouseover,help,nodead] mouseover; [@target,help,nodead] target"
+-- The secure state driver's conditions, enough for "[@target,help,nodead,noparty] show; hide".
+local function DriverParse(s)
+    for clause in s:gmatch("[^;]+") do
+        local cond, action = clause:match("^%s*%[(.-)%]%s*(%S+)%s*$")
+        if not cond then return clause:match("^%s*(%S+)%s*$") end
+        local unit = cond:match("@(%w+)") or "target"
+        local holds = {
+            combat = M.inCombat, exists = UnitExists(unit),
+            help = UnitExists(unit) and UnitCanAssist("player", unit), dead = UnitIsDeadOrGhost(unit),
+            party = UnitPlayerOrPetInParty(unit), raid = UnitPlayerOrPetInRaid(unit),
+        }
+        local ok = true
+        for word in cond:gmatch("[^,]+") do
+            if not word:find("^@") then
+                local no = holds[word] == nil and word:match("^no(%a+)$")
+                assert(holds[word] ~= nil or holds[no] ~= nil, "state driver: unknown condition " .. word)
+                if no then ok = ok and not holds[no] else ok = ok and holds[word] end
+            end
+        end
+        if ok then return action end
+    end
+end
+-- SecureStateDriver.lua: on "visibility" only show and hide act, in combat too.
+M.drivers = {}
+local function ResolveDriver(frame)
+    local v = DriverParse(M.drivers[frame])
+    if v == "show" then frame._shown = true elseif v == "hide" then frame._shown = false end
+end
+function M.resolveDrivers() for frame in pairs(M.drivers) do ResolveDriver(frame) end end
+function RegisterStateDriver(frame, state, values)
+    if M.inCombat then M.blocked[#M.blocked + 1] = "ADDON_ACTION_BLOCKED: RegisterStateDriver" return end
+    assert(state == "visibility", "only visibility is emulated")
+    M.drivers[frame] = values
+    ResolveDriver(frame)
+end
+function UnregisterStateDriver(frame)
+    if M.inCombat then M.blocked[#M.blocked + 1] = "ADDON_ACTION_BLOCKED: UnregisterStateDriver" return end
+    M.drivers[frame] = nil
+end
+
 local function OptionParse(s)
     for clause in s:gmatch("[^;]+") do
         local cond, action = clause:match("%[(.-)%]%s*(%S+)")
@@ -567,6 +609,16 @@ function UnitGroupRolesAssigned(u) local x = M.resolve(u) return (x and x.role) 
 function UnitIsUnit(a, b) local x, y = M.resolve(a), M.resolve(b) return x ~= nil and x == y end
 function UnitIsConnected(u) local x = M.resolve(u) return x and not x.offline end
 function UnitIsDeadOrGhost(u) local x = M.resolve(u) return x and x.dead or false end
+local function InGroup(u, pattern)
+    local x = M.resolve(u)
+    for token, y in pairs(M.units) do
+        if x ~= nil and x == y and (token == "player" or token == "pet" or token:find(pattern)) then return true end
+    end
+    return false
+end
+function UnitPlayerOrPetInParty(u) return (M.party or M.raid) and InGroup(u, "^party") or false end
+function UnitPlayerOrPetInRaid(u) return M.raid and InGroup(u, "^raid") or false end
+function UnitIsPVP(u) local x = M.resolve(u) return x and x.pvp or false end
 function UnitIsPlayer(u) return M.resolve(u) ~= nil end
 function IsInRaid() return M.raid end
 function IsInGroup() return M.raid or M.party end
@@ -697,7 +749,10 @@ function M.MakeAuraContainer(f)
         self._enabled = v and true or false
         M.EngineRefresh(self)
     end
-    function f:UpdateAllAuras() M.EngineRefresh(self) end
+    function f:UpdateAllAuras()
+        self._updates = (self._updates or 0) + 1
+        M.EngineRefresh(self)
+    end
     M.containers[#M.containers + 1] = f
 end
 function M.AuraIcon(a) return a.icon or (500000 + a.id) end

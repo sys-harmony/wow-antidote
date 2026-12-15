@@ -72,14 +72,14 @@ do
     SlashCmdList.ANTIDOTE("log")
     local box = _G.AntidoteExport and _G.AntidoteExport.box
     check(box and _G.AntidoteExport:IsShown() and box:GetText() == table.concat(ns:LogLines(), "\n") and box._highlighted, "/anti log: ready to copy")
-    for i = 1, 2100 do ns.LogLine("filler " .. i) end
+    for i = 1, 5100 do ns.LogLine("filler " .. i) end
     local lines = ns:LogLines()
-    check(#lines == 2000 and lines[1]:find("filler 101$") and lines[2000]:find("filler 2100$"), "2000 lines at most, oldest dropped first: " .. #lines)
+    check(#lines == 5000 and lines[1]:find("filler 101$") and lines[5000]:find("filler 5100$"), "5000 lines at most, oldest dropped first: " .. #lines)
     SlashCmdList.ANTIDOTE("log")
     local short = box and box:GetText() or ""
-    check(select(2, short:gsub("\n", "")) == 199 and short:find("filler 2100$"), "/anti log shows the last 200")
+    check(select(2, short:gsub("\n", "")) == 199 and short:find("filler 5100$"), "/anti log shows the last 200")
     SlashCmdList.ANTIDOTE("log all")
-    check(select(2, box:GetText():gsub("\n", "")) == 1999, "/anti log all shows everything")
+    check(select(2, box:GetText():gsub("\n", "")) == 4999, "/anti log all shows everything")
     _G.AntidoteExport:Hide()
     -- 6) cleared, empty, damaged by hand
     SlashCmdList.ANTIDOTE("log clear")

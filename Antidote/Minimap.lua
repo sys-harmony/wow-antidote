@@ -76,12 +76,12 @@ local function Create()
     local background = button:CreateTexture(nil, "BACKGROUND")
     background:SetSize(24, 24)
     background:SetTexture(136467) -- Interface\Minimap\UI-Minimap-Background
-    background:SetPoint("CENTER", button, "CENTER")
+    background:SetPoint("CENTER", 0, 1)   -- the middle of the ring, one unit above the button's
 
     local icon = button:CreateTexture(nil, "ARTWORK")
     icon:SetSize(20, 20)
     icon:SetTexture(ICON)
-    icon:SetPoint("CENTER", button, "CENTER")
+    icon:SetPoint("CENTER", 0, 1)
     button.icon = icon
 
     button:SetScript("OnClick", function(_, mouse)

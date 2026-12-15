@@ -1,6 +1,7 @@
 -- Antidote - KnownData: the dispellable debuffs built into this version
 -- Dispellable debuffs built into this version, collected in game by Antidote
--- players (/anti learned export) and added by the author between versions.
+-- players (/anti learned export, or a combat log) and added by the author between
+-- versions.
 -- Format: [spellID] = { "Magic" | "Curse" | "Disease" | "Poison", instanceID },
 -- instanceID being where it was first seen (may be left out). Names in the
 -- comments are only there to read the list.
@@ -23,6 +24,7 @@ ns.KNOWN_DATA = {
     [8988] = { "Magic", 189 }, -- Silence, Scarlet Monastery
     [9672] = { "Magic", 47 }, -- Eclair de givre, Razorfen Kraul
     [12531] = { "Magic", 1 }, -- Toucher glacial, Kalimdor
+    [13323] = { "Magic", 189 }, -- Métamorphose, Scarlet Monastery
     [14517] = { "Magic", 189 }, -- Inquisition, Scarlet Monastery
     [14518] = { "Magic", 189 }, -- Inquisition, Scarlet Monastery
     [15548] = { "Magic", 47 }, -- Coup de tonnerre, Razorfen Kraul

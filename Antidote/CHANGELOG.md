@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The minimap button is redrawn: the flask sits in the middle of its ring and no longer touches the top of it, on a lighter background without the black edge.
+
 ## 1.0.0-beta44 (2026-12-15)
 
 - New: **help players outside your group.** Target a friendly player or NPC who has something you can cure, and a square for them appears beside the Quick dispel button: left and right click work as on any square. In combat the game hides debuffs, so the square shows for any friendly target outside the group and the game colours it. It never rings, is never chosen by the Quick dispel button, and warns you in its tooltip when helping them would flag you for PvP. On by default; "Square for a non-group target" in the Display tab turns it off.

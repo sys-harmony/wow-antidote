@@ -83,8 +83,9 @@ function ns:DebugScan()
             end
         end
     end
-    -- A friendly target outside the group is not watched: say so once.
-    if UnitExists("target") and not inCombat then
+    -- A friendly target outside the group has its square (Outside.lua); with that
+    -- option off it is not watched: say so once.
+    if UnitExists("target") and not inCombat and not ns.unitInfo.target then
         local okA, assist = pcall(UnitCanAssist, "player", "target")
         local tracked = false
         for _, info in ipairs(ns.roster) do

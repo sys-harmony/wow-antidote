@@ -17,8 +17,8 @@ Languages: English, Deutsch, Español (España and México), Français, Italiano
 
 | Action | Effect |
 |---|---|
-| Antidote key, out of combat | Cures the next player in the list, with the right spell for the debuff type |
-| Antidote key, in combat | Hovered square, otherwise your mouseover, otherwise your friendly target |
+| Antidote key, out of combat | Cures the next player in the list, with the right spell for the debuff type; with nobody left to cure in your group, your mouseover, otherwise your friendly target, in your group or not |
+| Antidote key, in combat | Hovered square, otherwise your mouseover, otherwise your friendly target, in your group or not |
 | Antidote key with the mouse on Quick dispel | A click on it (any key, out of combat) |
 | Antidote key 2 | Same, with your secondary spell (priest: disease, druid: poison, shaman: disease) |
 | "Antidote" macro | Exactly the Antidote key, on the action bar button of your choice (`/anti macro 2` and `3` for keys 2 and 3) |
@@ -40,6 +40,8 @@ The **Quick dispel** button at the top of the grid shows the spell that cures th
 **Abolish Disease / Abolish Poison**: once your Abolish lands on a player (cast by a square, the Quick dispel button or the Antidote key), Antidote passes them over for 7 seconds, two ticks of the spell plus a second of margin, so you do not cast it again for nothing; their square keeps its colour and its tooltip says how long is left. Out of combat Antidote sees the buff itself: if an enemy dispels it, the player is offered again at once, and so are they if what is left on them is a type Abolish does not remove. Option: "After a successful Abolish, wait 7 s" (Character tab), on by default.
 
 **Stop my cast to dispel** (on by default, Character tab): like Decursive, every click of a square, an Antidote key or the Quick dispel button first stops the spell you are casting, then dispels. Without it, a click in the middle of a heal is refused by the game. A warlock's Devour Magic is cast by the felhunter, so it never stops your own cast. Ctrl-left click on a mind-controlled player (key 3) does not stop it either.
+
+**Players outside your group** (on by default, "Square for a non-group target" in the Display tab): target a friendly player or NPC with a debuff you can cure, and a square for them appears beside the Quick dispel button. It works like the others: left click spell 1, right click spell 2, or an Antidote key with the mouse on it. It goes away once they are clean. In combat the game hides debuffs, so the square shows for any friendly target outside the group, and the game colours it if there is something to cure. It makes no sound, the Quick dispel button never picks it, and your group always comes first for the Antidote key. Helping a player flagged for PvP flags you too: the square's tooltip warns you. Without targeting them, point your mouse at them and press the Antidote key.
 
 When a cure fails because the player is **out of line of sight**, Antidote passes them over for 3 seconds: the next press of the Antidote key, and the Quick dispel button, go to the next player (to them again if they are the only one). With sharing, you back the others up after the usual delay, so two dispellers never jump on the same player at once.
 
@@ -281,7 +283,7 @@ Since patch 2.0, Blizzard does not let any addon choose the target of a spell du
 
 ## Performance
 
-Antidote only wakes up when the auras of a group member change (nameplates, your target and the like are ignored), at most 10 times a second, and then reads again only the players who changed, plus the range of the players with a debuff. A full scan runs twice a second for range and deaths (with covered groups on, it also looks at who can dispel in each raid group). A square is redrawn only when what it shows changes, and players without debuffs cost no memory. Learning reads each new debuff of a player once, out of combat, when their auras change. `/anti status` shows Antidote's own CPU time, read from the game's addon profiler.
+Antidote only wakes up when the auras of a group member change (nameplates and the like are ignored; your target counts only while it is a friend outside the group), at most 10 times a second, and then reads again only the players who changed, plus the range of the players with a debuff. A full scan runs twice a second for range and deaths (with covered groups on, it also looks at who can dispel in each raid group). A square is redrawn only when what it shows changes, and players without debuffs cost no memory. Learning reads each new debuff of a player once, out of combat, when their auras change. `/anti status` shows Antidote's own CPU time, read from the game's addon profiler.
 
 Names are compared without case, accented and Cyrillic capitals included: `/anti tank add élise` finds "Élise".
 

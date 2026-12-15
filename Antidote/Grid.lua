@@ -145,9 +145,11 @@ local function SetSquareActions(sq, s1, s2)
     sq:SetAttribute("macrotext2", stop and ns.StopCastMacro(unit, s2) or nil)
 end
 
+ns.SetSquareActions = SetSquareActions -- Outside.lua
+
 -- A secure square: clicks cast, visuals are textures.
-local function CreateSquare(index)
-    local sq = CreateFrame("Button", "AntidoteSquare" .. index, grid, "SecureActionButtonTemplate")
+local function BuildSquare(name)
+    local sq = CreateFrame("Button", name, grid, "SecureActionButtonTemplate")
     sq:RegisterForClicks("AnyUp", "AnyDown")
     sq:SetAttribute("type1", "spell")
     sq:SetAttribute("type2", "spell")
@@ -242,7 +244,13 @@ local function CreateSquare(index)
     sq:HookScript("OnMouseDown", scripts.OnMouseDown)
     sq:HookScript("PreClick", ns.LogPreClick)
     sq:HookScript("PostClick", scripts.PostClick)
+    return sq
+end
+ns.BuildSquare = BuildSquare -- Outside.lua
 
+-- The square of the index-th group member.
+local function CreateSquare(index)
+    local sq = BuildSquare("AntidoteSquare" .. index)
     squares[index] = sq
     local s1 = ns:SlotSpell(1)
     SetSquareActions(sq, s1, ns:SlotSpell(2) or s1)
@@ -257,6 +265,7 @@ function ns:ApplySpellsToSquares(s1, s2, charm)
         SetSquareActions(sq, s1, s2)
         ns:SetCharmAttributes(sq, charm)
     end
+    ns:ApplySpellsToOutside()
 end
 
 ------------------------------------------------------------------------
@@ -316,6 +325,7 @@ local function SquarePixels(sq, px, sN)
     sq.icon:SetPoint("TOPLEFT", sq, "TOPLEFT", inner, -inner)
     sq.icon:SetPoint("BOTTOMRIGHT", sq, "BOTTOMRIGHT", -inner, inner)
 end
+ns.SquarePixels = SquarePixels -- Outside.lua
 
 -- Top centre of the block in screen pixels: the saved { "TOP", "BOTTOMLEFT", x, y },
 -- or the default point (the block's centre, offset from the screen's centre).
@@ -416,6 +426,18 @@ local function DoLayout()
         sq:Hide()
     end
 
+    -- Your target outside the group: beside the button (or the first row without
+    -- it), on the right, on the left at the edge of the screen. The button never
+    -- moves, so neither does it.
+    local leftN = button and (halfN - math.floor(btnN / 2)) or rowLeftN
+    local rightN = leftN + (button and btnN or RowWidth(perRow))
+    local gapN = padN + spacingN -- clear of the button's halo
+    local scale = grid:GetScale() or 1
+    local screenN = ns.Pixels((UIParent:GetWidth() or 0) / scale, px)
+    local outN = rightN + gapN
+    if cxN - halfN + outN + sizeN > screenN then outN = leftN - gapN - sizeN end
+    ns:PlaceOutside(px, outN, button and (padN + math.floor((btnN - sizeN) / 2)) or topN, sizeN)
+
     grid:SetSize(widthN * px, heightN * px)
     grid:ClearAllPoints()
     grid:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", (cxN - halfN) * px, topAbsN * px)
@@ -481,90 +503,93 @@ end
 
 local paintedSpells -- spells the "1"/"2" hints were painted for
 
+-- Repaints one square if what it shows changed. force: anyway.
+local function PaintSquare(sq, force)
+    local unit = sq.unit
+    if not unit then return end
+    local showNames, idle = ns.db.grid.showNames, IdleAlpha()
+    local info = ns.unitInfo[unit]
+    local s = ns.state[unit]
+    local curable = s and s.exists and not s.offline and not s.dead and s.curable and not s.coveredBy
+        and not (info and ns:IsSkipped(info))
+    -- Redrawn only when what it shows changes.
+    local sig = Signature(unit, info, s, showNames)
+    if force or sig ~= sq.sig then
+        sq.sig = sig
+        local r, g, b = ns.ClassColor(info and info.class)
+        sq.border:SetVertexColor(r, g, b, 1)
+        sq.bg:SetVertexColor(0.08, 0.08, 0.08, 0.9)
+        local engineOn, iconShown = false, false
+        local alpha = idle
+        if not s or not s.exists then
+            sq.fill:Hide()
+            alpha = idle * 0.45
+        elseif s.offline or s.dead then
+            sq.fill:Show()
+            sq.fill:SetVertexColor(0.3, 0.3, 0.3, 1)
+            alpha = idle * 0.75
+        elseif s.charmed then
+            -- red even without an answer for your class: the raid must know (dimmed
+            -- out of the answer's range, when the player wants it)
+            sq.fill:Show()
+            sq.fill:SetVertexColor(CHARMED_COLOR[1], CHARMED_COLOR[2], CHARMED_COLOR[3], 1)
+            alpha = (s.inRange == false) and 0.35 or 1
+        elseif s.hidden and not curable and sq.engineC and not sq.engineParked and sq.engineUnit == unit then
+            -- The game colours the square itself (Antidote is blind). Idle and lit squares
+            -- look the same to Antidote, so the idle look goes on the frame only and the
+            -- square keeps full opacity (dimmed out of range). engineUnit check: a container
+            -- not yet retargeted (encounter) would show someone else's debuffs.
+            sq.fill:Hide()
+            engineOn = true
+            sq.border:SetVertexColor(r, g, b, idle)
+            sq.bg:SetVertexColor(0.08, 0.08, 0.08, 0.9 * idle)
+            alpha = (s.inRange == false) and 0.35 or 1
+        elseif curable then
+            sq.fill:Show()
+            -- a fallback colour is painted again next scan
+            if not ns:ApplyDebuffColor(sq.fill, unit, s) then sq.sig = nil end
+            if ns.db.grid.debuffIcon and s.auraIcon then
+                sq.icon:SetTexture(s.auraIcon)
+                iconShown = true
+            end
+            alpha = (s.inRange == false) and 0.35 or 1
+        else
+            sq.fill:Hide()
+        end
+        if Covered(info, s) then alpha = alpha * COVER_ALPHA end
+        sq:SetAlpha(alpha)
+        sq.icon:SetShown(iconShown)
+        sq.engine:SetShown(engineOn)
+        if unit == ns.nextUnit then
+            SetGlow(sq, ns.SpotUsable and ns:SpotUsable() or false)
+            sq.glow:Show()
+        else
+            sq.glow:Hide()
+        end
+        sq.ccText:SetShown((curable and s.cc) or (s and s.charmed) or false)
+        if curable and not s.charmed then
+            if not ns:ApplySlotHints(sq.hint1, sq.hint2, unit, s) then sq.sig = nil end
+        else
+            sq.hint1:Hide()
+            sq.hint2:Hide()
+        end
+        if showNames and info and info.name then
+            sq.text:SetText(ns.FirstChars(info.first or info.name, 4))
+            sq.text:Show()
+        else
+            sq.text:Hide()
+        end
+    end
+end
+ns.PaintSquare = PaintSquare -- Outside.lua
+
 -- Repaints what changed (every scan, in combat too). force: everything.
 function ns:UpdateGridVisuals(force)
     if not grid then return end
     if ns.spellsVersion ~= paintedSpells then paintedSpells, force = ns.spellsVersion, true end
     ns.Engine:CheckConfig()
-    local showNames = ns.db.grid.showNames
-    local idle = IdleAlpha()
-    for _, sq in ipairs(squares) do
-        local unit = sq.unit
-        if unit then
-            local info = ns.unitInfo[unit]
-            local s = ns.state[unit]
-            local curable = s and s.exists and not s.offline and not s.dead and s.curable and not s.coveredBy
-                and not (info and ns:IsSkipped(info))
-            -- Redrawn only when what it shows changes.
-            local sig = Signature(unit, info, s, showNames)
-            if force or sig ~= sq.sig then
-                sq.sig = sig
-                local r, g, b = ns.ClassColor(info and info.class)
-                sq.border:SetVertexColor(r, g, b, 1)
-                sq.bg:SetVertexColor(0.08, 0.08, 0.08, 0.9)
-                local engineOn, iconShown = false, false
-                local alpha = idle
-                if not s or not s.exists then
-                    sq.fill:Hide()
-                    alpha = idle * 0.45
-                elseif s.offline or s.dead then
-                    sq.fill:Show()
-                    sq.fill:SetVertexColor(0.3, 0.3, 0.3, 1)
-                    alpha = idle * 0.75
-                elseif s.charmed then
-                    -- red even without an answer for your class: the raid must know (dimmed
-                    -- out of the answer's range, when the player wants it)
-                    sq.fill:Show()
-                    sq.fill:SetVertexColor(CHARMED_COLOR[1], CHARMED_COLOR[2], CHARMED_COLOR[3], 1)
-                    alpha = (s.inRange == false) and 0.35 or 1
-                elseif s.hidden and not curable and sq.engineC and not sq.engineParked and sq.engineUnit == unit then
-                    -- The game colours the square itself (Antidote is blind). Idle and lit squares
-                    -- look the same to Antidote, so the idle look goes on the frame only and the
-                    -- square keeps full opacity (dimmed out of range). engineUnit check: a container
-                    -- not yet retargeted (encounter) would show someone else's debuffs.
-                    sq.fill:Hide()
-                    engineOn = true
-                    sq.border:SetVertexColor(r, g, b, idle)
-                    sq.bg:SetVertexColor(0.08, 0.08, 0.08, 0.9 * idle)
-                    alpha = (s.inRange == false) and 0.35 or 1
-                elseif curable then
-                    sq.fill:Show()
-                    -- a fallback colour is painted again next scan
-                    if not ns:ApplyDebuffColor(sq.fill, unit, s) then sq.sig = nil end
-                    if ns.db.grid.debuffIcon and s.auraIcon then
-                        sq.icon:SetTexture(s.auraIcon)
-                        iconShown = true
-                    end
-                    alpha = (s.inRange == false) and 0.35 or 1
-                else
-                    sq.fill:Hide()
-                end
-                if Covered(info, s) then alpha = alpha * COVER_ALPHA end
-                sq:SetAlpha(alpha)
-                sq.icon:SetShown(iconShown)
-                sq.engine:SetShown(engineOn)
-                if unit == ns.nextUnit then
-                    SetGlow(sq, ns.SpotUsable and ns:SpotUsable() or false)
-                    sq.glow:Show()
-                else
-                    sq.glow:Hide()
-                end
-                sq.ccText:SetShown((curable and s.cc) or (s and s.charmed) or false)
-                if curable and not s.charmed then
-                    if not ns:ApplySlotHints(sq.hint1, sq.hint2, unit, s) then sq.sig = nil end
-                else
-                    sq.hint1:Hide()
-                    sq.hint2:Hide()
-                end
-                if showNames and info and info.name then
-                    sq.text:SetText(ns.FirstChars(info.first or info.name, 4))
-                    sq.text:Show()
-                else
-                    sq.text:Hide()
-                end
-            end
-        end
-    end
+    for _, sq in ipairs(squares) do PaintSquare(sq, force) end
+    ns:UpdateOutside(force)
 
     grid.bg:SetVertexColor(0, 0, 0, BackgroundAlpha())
     ns:RefreshSquareTip()

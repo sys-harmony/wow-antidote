@@ -50,6 +50,7 @@ KnownNet.lua
 Secure.lua
 Tooltips.lua
 Grid.lua
+Outside.lua
 Spot.lua
 Move.lua
 Minimap.lua

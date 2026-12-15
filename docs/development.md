@@ -35,6 +35,7 @@ Everything below lives in `Antidote/`, in the order of `Antidote.toc`.
 | `Secure.lua` | The hidden secure buttons behind the Antidote keys and the macro |
 | `Tooltips.lua` | The tooltips of the squares, of the help and of the Quick dispel button |
 | `Grid.lua`, `Spot.lua` | The grid of squares and the Quick dispel button |
+| `Outside.lua` | One more square, for a friendly target outside the group. Its unit is always `target`; in combat the game's own state driver shows and hides it |
 | `Move.lua` | Alt + drag moves the block |
 | `Minimap.lua` | The minimap button |
 | `Config.lua` | What follows a change of settings |

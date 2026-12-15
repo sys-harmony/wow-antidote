@@ -274,6 +274,7 @@ local function BuildInfo(unit, index)
     info.tier = ns:ClassifyTier(info)
     return info
 end
+ns.BuildUnitInfo = BuildInfo -- Outside.lua
 
 -- Rebuilds the group list in grid order (players, then pets).
 function ns:RebuildRoster()

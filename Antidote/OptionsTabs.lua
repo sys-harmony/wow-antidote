@@ -291,10 +291,9 @@ local function BuildDisplay(page)
         Checkbox(page, L.CFG_LOCK, function() return db.grid.locked end, function(v) ns:SetGridLocked(v) end, half))
     Two(Checkbox(page, L.CFG_NAMES, function() return db.grid.showNames end, function(v) db.grid.showNames = v; ns:UpdateGridVisuals() end, half),
         Checkbox(page, L.CFG_HIDESOLO, function() return db.grid.hideSolo end, function(v) db.grid.hideSolo = v; ns:LayoutGrid() end, half))
-    local icons = Checkbox(page, L.CFG_ICONS, function() return db.grid.debuffIcon end,
-        function(v) db.grid.debuffIcon = v; ns:UpdateGridVisuals(true) end)
-    icons:SetPoint("TOPLEFT", page, "TOPLEFT", 0, page.y)
-    page.y = page.y - ROW - 4
+    Two(Checkbox(page, L.CFG_ICONS, function() return db.grid.debuffIcon end, function(v) db.grid.debuffIcon = v; ns:UpdateGridVisuals(true) end, half),
+        Checkbox(page, L.CFG_OUTSIDE, function() return db.outside ~= false end, function(v) ns:SetOutside(v) end, half))
+    page.y = page.y - 4
     Put(page, Slider(page, L.CFG_SIZE, 12, 40, 1, function() return db.grid.size or 20 end,
         function(v) db.grid.size = v; ns:LayoutGrid() end), 26)
     Put(page, Slider(page, L.CFG_COLUMNS, 1, 40, 1, function() return db.grid.columns or 8 end,

@@ -4,9 +4,11 @@
 --   0. cursor on the Quick dispel button: the key is a click on it: out of
 --      combat the next player with the spell for their debuff; in combat, or with
 --      nothing to cure, nothing is cast (the button is grey);
---   1. the grid square under the cursor (geometric test);
+--   1. the grid square under the cursor (geometric test), or the one of your
+--      target outside the group (Outside.lua);
 --   2. out of combat only: the unit Antidote chose (attributes cannot change in combat);
---   3. fallback: [@mouseover,help,nodead], then [@target,help,nodead].
+--   3. fallback: [@mouseover,help,nodead], then [@target,help,nodead], in the
+--      group or not; out of combat with the spell for their debuff.
 -- An attackable (mind-controlled) group member gets nothing from keys 1 and 2.
 -- With "stop my cast" on (atd-stop, Spells.lua), keys 1 and 2 run a macro:
 -- /stopcasting, then the spell on the unit.
@@ -53,6 +55,10 @@ local PRE_CLICK = [=[
                 if unit then break end
             end
         end
+        if not unit then
+            local o = self:GetFrameRef("outside")
+            if o and o:IsVisible() and o:IsUnderMouse() then unit = o:GetAttribute("unit") end
+        end
         if not unit and not PlayerInCombat() then
             unit = self:GetAttribute("atd-autounit")
             if unit then spell = self:GetAttribute("atd-autospell") end
@@ -60,6 +66,8 @@ local PRE_CLICK = [=[
         if not unit then
             local fallback = self:GetAttribute("atd-fallback")
             if fallback then unit = SecureCmdOptionParse(fallback) end
+            -- read just before this press (KeyPreClick); never in combat, where it would be old
+            if unit and not PlayerInCombat() then spell = self:GetAttribute("atd-spell-" .. unit) end
         end
     end
     if not unit or unit == "" or not UnitExists(unit) or UnitIsDead(unit) or UnitIsGhost(unit) then
@@ -89,6 +97,15 @@ local BUTTON_NAMES = { "AntidoteButton", "AntidoteButton2", "AntidoteButton3" }
 -- "up" click, so these ignore ActionButtonUseKeyDown and always fire on it.
 local MACRO_NAMES = { "AntidoteMacro", "AntidoteMacro2", "AntidoteMacro3" }
 
+-- Out of combat, before a press: the spell for what the person under the mouse, or
+-- your target, has. They may be outside the group, where Antidote reads nobody.
+local POINTED = { "mouseover", "target" }
+local function KeyPreClick(self)
+    ns.LogPreClick()
+    if InCombatLockdown() then return end
+    for _, unit in ipairs(POINTED) do self:SetAttribute("atd-spell-" .. unit, ns:SpellForUnit(unit)) end
+end
+
 -- Remembers the unit of a press that went through.
 local function KeyPostClick(self, button, down)
     local unit = self:GetAttribute("atd-cast")
@@ -111,7 +128,7 @@ local function CreateKeyButton(name, slot, forMacro)
     -- atd-cast: the unit of a press that went through (nil if cancelled), for the
     -- line-of-sight skip.
     b.logName = (forMacro and "macro" or "key") .. slot -- Log.lua
-    b:HookScript("PreClick", ns.LogPreClick)
+    b:HookScript("PreClick", KeyPreClick)
     b:HookScript("PostClick", KeyPostClick)
     b:Show()
     return b

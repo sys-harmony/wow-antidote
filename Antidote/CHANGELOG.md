@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- New: **help players outside your group.** Target a friendly player or NPC who has something you can cure, and a square for them appears beside the Quick dispel button: left and right click work as on any square. In combat the game hides debuffs, so the square shows for any friendly target outside the group and the game colours it. It never rings, is never chosen by the Quick dispel button, and warns you in its tooltip when helping them would flag you for PvP. On by default; "Square for a non-group target" in the Display tab turns it off.
+- The Antidote key already worked on someone outside the group (under your mouse, otherwise your target); out of combat it now picks the right spell for what they have, instead of always the first one.
+- Polymorph, cast by Arcanist Doan in the Scarlet Monastery, joins the built-in debuffs: the game rings for it in combat from the first fight.
 - New: `/anti log`. Antidote now always keeps your last clicks (square, key or Quick dispel button) and what the game answered: the spell, what the player had, what you were casting, the red message, whether a dispel came from Antidote or from elsewhere, and what was left. Nothing to turn on; paste it in a bug report. No player names, about five dungeons per character.
 - A click the game refuses at once ("Another action is in progress") is now recognised: its red message could come before Antidote knew about the click, so debug mode stayed silent.
 - Names on the squares (option): the first four letters are now cut properly for accented, Cyrillic, Korean and Chinese names, instead of leaving a broken character.

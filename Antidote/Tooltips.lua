@@ -96,6 +96,14 @@ local function ShowGameTip(t, unit)
     end
 end
 
+-- Helping someone flagged for PvP flags you too.
+local function WouldFlag(unit)
+    if not UnitIsPVP then return false end
+    local okT, theirs = pcall(UnitIsPVP, unit)
+    local okM, mine = pcall(UnitIsPVP, "player")
+    return okT and okM and ns.SafeBool(theirs, false) and not ns.SafeBool(mine, true)
+end
+
 -- Tooltip lines for a unit.
 local function FillTip(t, unit)
     local info = ns.unitInfo[unit]
@@ -154,6 +162,7 @@ local function FillTip(t, unit)
         t:AddLine(L.TIP_IGNORED:format(table.concat(s.ignoredNames, ", ")), 0.6, 0.6, 0.6, true)
     end
     if info and ns:IsSkipped(info) then t:AddLine(L.TIP_SKIPPED, 0.6, 0.6, 0.6) end
+    if info and info.outside and WouldFlag(unit) then t:AddLine(L.TIP_PVP, 1, 0.5, 0.2) end
     t:Show()
 end
 
@@ -219,7 +228,7 @@ local function FillHelp(t, unit, square)
             Line(Input(L.HELP_CLICK, 1), s1)
         end
     end
-    if square then Line(L.HELP_MIDDLE .. " / " .. L.HELP_SHIFT, L.HELP_TARGET) end
+    if square and unit ~= "target" then Line(L.HELP_MIDDLE .. " / " .. L.HELP_SHIFT, L.HELP_TARGET) end
     return true
 end
 

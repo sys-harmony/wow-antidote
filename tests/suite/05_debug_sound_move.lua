@@ -57,7 +57,11 @@ M.units.escort = U("Kernobee", "WARRIOR", nil)
 M.units.escort.auras = { { id = 960, type = "Magic", name = "Filet" } }
 M.targetUnit = "escort"
 M.advance(0.6)
-check(CountPrinted("Kernobee") == 1, "debug: a friendly target outside the group is reported")
+check(CountPrinted("Kernobee") == 0, "debug: a friendly target outside the group has its square, nothing to report")
+ns:SetOutside(false)
+M.advance(0.6)
+check(CountPrinted("Kernobee") == 1, "debug: with that square turned off, it is reported")
+ns:SetOutside(true)
 M.targetUnit = nil
 M.units.escort = nil
 SlashCmdList.ANTIDOTE("debug off")

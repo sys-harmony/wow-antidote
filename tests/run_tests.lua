@@ -90,6 +90,7 @@ for _, part in ipairs({
     "11_shared_learning",
     "12_separate_runs",
     "13_click_log",
+    "14_outside_target",
 }) do
     local ok, err = xpcall(function() assert(loadfile("suite/" .. part .. ".lua"))(T) end, debug.traceback)
     if not ok then

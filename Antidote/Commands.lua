@@ -258,6 +258,8 @@ local function SlashHandler(msg)
         if sub == "" then ns.Print(ns:SyncStatusText()) else ns:SetSyncFollow(OnOff(sub, db.syncFollow)) end
     elseif cmd == "debug" then
         ns:SetDebug(OnOff(sub, ns.db.debug))
+    elseif cmd == "log" then
+        ns:HandleLogCommand(sub)
     elseif cmd == "engine" then
         ns.Engine:SetEnabled(OnOff(sub, ns.db.engine ~= false))
     elseif cmd == "sound" then

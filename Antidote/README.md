@@ -249,6 +249,8 @@ In combat the game only plays a sound for a debuff it was given by its exact spe
 /anti debug on|off                 report in chat any debuff Antidote may have missed, what each of the
                                    game's aura filters returns when a debuff changes (the probe), and the
                                    game calls that failed (also listed by /anti status)
+/anti log [all|clear]              your last clicks on Antidote and what the game answered, ready to copy
+                                   (always on, the last 2000 lines per character; no player names)
 /anti reset                        factory settings (this character)
 ```
 
@@ -285,7 +287,7 @@ Names are compared without case, accented and Cyrillic capitals included: `/anti
 
 ## Status
 
-Beta for WoW Forever 1.60.x. Feedback is welcome. Please send: your Antidote version (first line of `/anti status`), the whole output of `/anti status` typed right after the problem, a screenshot, and what you expected instead; for a debuff not shown, what `/anti debug on` wrote in the chat.
+Beta for WoW Forever 1.60.x. Feedback is welcome. Please send: your Antidote version (first line of `/anti status`), the whole output of `/anti status` typed right after the problem, the text of `/anti log`, a screenshot, and what you expected instead; for a debuff not shown, what `/anti debug on` wrote in the chat.
 
 ## License
 

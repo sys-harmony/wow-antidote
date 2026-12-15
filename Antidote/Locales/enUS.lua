@@ -181,6 +181,7 @@ L.HELP = {
     "|cff33ff99/anti lang auto||enUS||frFR||deDE||...|r - Antidote's language (auto: the game's)",
     "|cff33ff99Alt + drag|r - move the grid and its button (out of combat)",
     "|cff33ff99/anti status|r - diagnostics, |cff33ff99/anti debug on||off|r - report missed debuffs, |cff33ff99/anti reset|r - factory settings (this character)",
+    "|cff33ff99/anti log|r - the last clicks and the game's answers, to paste in a bug report",
 }
 
 L.CFG_PROFILE        = "Priority profile"
@@ -311,6 +312,10 @@ L.EXPORT_TITLE = "Learned debuffs"
 L.EXPORT_HINT = "Ctrl+A then Ctrl+C to copy, then send it to Antidote's author: these debuffs will be built into the next stable version."
 L.EXPORT_EMPTY = "Nothing to export: every known debuff is already built in."
 L.EXPORT_SHOWN = "%d debuffs ready to copy in the export window."
+L.LOG_TITLE = "Click log"
+L.LOG_HINT = "Your last clicks and the game's answers, without any player name. Ctrl+A then Ctrl+C to copy, then paste it in your bug report."
+L.LOG_EMPTY = "The log is empty: no click on Antidote yet."
+L.LOG_CLEARED = "Log cleared."
 L.CFG_LEARN_SHARE = "Share learned debuffs with the group"
 L.CFG_LEARN_EXPORT = "Export"
 L.STATUS_SOUNDS      = "Sounds played by the game (debuffs it hides in combat): %d debuffs for %d players."

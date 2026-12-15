@@ -90,8 +90,10 @@ local BUTTON_NAMES = { "AntidoteButton", "AntidoteButton2", "AntidoteButton3" }
 local MACRO_NAMES = { "AntidoteMacro", "AntidoteMacro2", "AntidoteMacro3" }
 
 -- Remembers the unit of a press that went through.
-local function KeyPostClick(self)
-    ns:NoteCast(self:GetAttribute("atd-cast"))
+local function KeyPostClick(self, button, down)
+    local unit = self:GetAttribute("atd-cast")
+    ns:NoteCast(unit)
+    ns.LogPress(self, self.logName, unit, self:GetAttribute("spell"), button, down)
 end
 
 -- Hidden secure button run by a key binding or a /click macro.
@@ -108,6 +110,8 @@ local function CreateKeyButton(name, slot, forMacro)
     SecureHandlerWrapScript(b, "OnClick", b, PRE_CLICK)
     -- atd-cast: the unit of a press that went through (nil if cancelled), for the
     -- line-of-sight skip.
+    b.logName = (forMacro and "macro" or "key") .. slot -- Log.lua
+    b:HookScript("PreClick", ns.LogPreClick)
     b:HookScript("PostClick", KeyPostClick)
     b:Show()
     return b

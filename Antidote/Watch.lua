@@ -130,9 +130,13 @@ local INCOMING_FOR = 3
 local function OnCast(event, unit, _, spellID)
     if issecret(spellID) or type(spellID) ~= "number" then return end
     if unit == "player" then
-        if event == "UNIT_SPELLCAST_SUCCEEDED" and ns.OnOwnCast then ns.OnOwnCast(spellID) end
+        if event == "UNIT_SPELLCAST_SUCCEEDED" then
+            ns.LogCast(spellID)
+            if ns.OnOwnCast then ns.OnOwnCast(spellID) end
+        end
         return
     end
+    if unit == "pet" and event == "UNIT_SPELLCAST_SUCCEEDED" then ns.LogCast(spellID) end -- felhunter
     local e = ns.known and ns.known[spellID]
     if not e or not CuredTypes()[e.t] then return end
     -- casts by your own group are not threats

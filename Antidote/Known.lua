@@ -463,7 +463,7 @@ end
 
 local exportFrame
 
--- The export window: a read-only text box to copy from.
+-- The copy window (learned debuffs, /anti log): a read-only text box to copy from.
 local function BuildExport()
     local f = CreateFrame("Frame", "AntidoteExport", UIParent, "ButtonFrameTemplate")
     f:SetSize(560, 420)
@@ -479,7 +479,6 @@ local function BuildExport()
     for _, fn in ipairs({ ButtonFrameTemplate_HidePortrait, ButtonFrameTemplate_HideAttic, ButtonFrameTemplate_HideButtonBar }) do
         if fn then pcall(fn, f) end
     end
-    if f.SetTitle then pcall(f.SetTitle, f, L.TITLE .. " - " .. L.EXPORT_TITLE) end
     if UISpecialFrames then table.insert(UISpecialFrames, "AntidoteExport") end
     local hint = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     hint:SetPoint("TOPLEFT", f, "TOPLEFT", 20, -32)
@@ -487,7 +486,7 @@ local function BuildExport()
     hint:SetJustifyH("LEFT")
     if hint.SetMaxLines then hint:SetMaxLines(2) end
     hint:SetWordWrap(true)
-    hint:SetText(L.EXPORT_HINT)
+    f.hint = hint
     local scroll = CreateFrame("ScrollFrame", nil, f, "UIPanelScrollFrameTemplate")
     scroll:SetPoint("TOPLEFT", f, "TOPLEFT", 20, -62)
     scroll:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -36, 16)
@@ -509,6 +508,18 @@ local function BuildExport()
     return f
 end
 
+-- Shows a text in the copy window, selected.
+function ns:ShowCopyWindow(text, title, hint)
+    exportFrame = exportFrame or BuildExport()
+    if exportFrame.SetTitle then pcall(exportFrame.SetTitle, exportFrame, L.TITLE .. " - " .. title) end
+    exportFrame.hint:SetText(hint)
+    exportFrame.text = text
+    exportFrame.box:SetText(text)
+    exportFrame:Show()
+    exportFrame.box:SetFocus()
+    exportFrame.box:HighlightText()
+end
+
 -- /anti learned export [all]
 function ns:ShowKnownExport(all)
     local text, n = ns:KnownExportText(all)
@@ -516,12 +527,7 @@ function ns:ShowKnownExport(all)
         ns.Print(L.EXPORT_EMPTY)
         return
     end
-    exportFrame = exportFrame or BuildExport()
-    exportFrame.text = text
-    exportFrame.box:SetText(text)
-    exportFrame:Show()
-    exportFrame.box:SetFocus()
-    exportFrame.box:HighlightText()
+    ns:ShowCopyWindow(text, L.EXPORT_TITLE, L.EXPORT_HINT)
     ns.Print(L.EXPORT_SHOWN:format(n))
 end
 

@@ -168,6 +168,7 @@ ns.LOCALES.frFR = function(L)
         "|cff33ff99/anti lang auto||enUS||frFR||deDE||...|r - langue d'Antidote (auto : celle du jeu)",
         "|cff33ff99Alt + glisser|r - déplacer la grille et son bouton (hors combat)",
         "|cff33ff99/anti status|r - diagnostic, |cff33ff99/anti debug on||off|r - signaler les debuffs ratés, |cff33ff99/anti reset|r - réglages d'usine (ce personnage)",
+        "|cff33ff99/anti log|r - les derniers clics et les réponses du jeu, à coller dans un rapport de bug",
     }
 
     L.CFG_PROFILE        = "Profil de priorité"
@@ -298,6 +299,10 @@ ns.LOCALES.frFR = function(L)
     L.EXPORT_HINT = "Ctrl+A puis Ctrl+C pour copier, puis envoyez-le à l'auteur d'Antidote : ces debuffs seront intégrés à la prochaine version stable."
     L.EXPORT_EMPTY = "Rien à exporter : tous les debuffs connus sont déjà intégrés."
     L.EXPORT_SHOWN = "%d debuffs prêts à copier dans la fenêtre d'export."
+    L.LOG_TITLE = "Journal des clics"
+    L.LOG_HINT = "Vos derniers clics et les réponses du jeu, sans aucun nom de joueur. Ctrl+A puis Ctrl+C pour copier, puis collez-le dans votre rapport de bug."
+    L.LOG_EMPTY = "Le journal est vide : aucun clic sur Antidote pour l'instant."
+    L.LOG_CLEARED = "Journal effacé."
     L.CFG_LEARN_SHARE = "Partager les debuffs appris avec le groupe"
     L.CFG_LEARN_EXPORT = "Exporter"
     L.STATUS_SOUNDS      = "Sons joués par le jeu (debuffs qu'il cache en combat) : %d debuffs pour %d joueurs."

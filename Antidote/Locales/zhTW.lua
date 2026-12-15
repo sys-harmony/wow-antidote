@@ -159,6 +159,7 @@ ns.LOCALES.zhTW = function(L)
         "|cff33ff99/anti lang auto||enUS||frFR||deDE||...|r - Antidote 的語言（auto：遊戲語言）",
         "|cff33ff99Alt + 拖曳|r - 連同按鈕一起移動網格（脫戰時）",
         "|cff33ff99/anti status|r - 診斷，|cff33ff99/anti debug on||off|r - 提示漏掉的減益效果，|cff33ff99/anti reset|r - 恢復預設設定（目前角色）",
+        "|cff33ff99/anti log|r - 最近的點擊與遊戲的回應，供錯誤回報使用",
     }
     L.CFG_PROFILE = "優先順序設定檔"
     L.CFG_ORDER = "順序（越上面越優先）"
@@ -288,6 +289,10 @@ ns.LOCALES.zhTW = function(L)
     L.EXPORT_HINT = "按 Ctrl+A 再按 Ctrl+C 複製，然後傳給 Antidote 的作者：這些減益效果會內建到下一個穩定版本。"
     L.EXPORT_EMPTY = "沒有可匯出的內容：所有已知減益效果都已內建。"
     L.EXPORT_SHOWN = "匯出視窗中有 %d 個減益效果可複製。"
+    L.LOG_TITLE = "點擊紀錄"
+    L.LOG_HINT = "你最近的點擊與遊戲的回應，不含任何玩家名稱。按 Ctrl+A 再按 Ctrl+C 複製，然後貼到你的錯誤回報中。"
+    L.LOG_EMPTY = "紀錄是空的：尚未點擊 Antidote。"
+    L.LOG_CLEARED = "紀錄已清除。"
     L.CFG_LEARN_SHARE = "與隊伍分享學到的減益效果"
     L.CFG_LEARN_EXPORT = "匯出"
     L.STATUS_SOUNDS = "由遊戲播放的聲音（戰鬥中隱藏的減益效果）：%d 個減益效果，%d 名玩家。"

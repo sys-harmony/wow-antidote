@@ -234,10 +234,15 @@ end
 ns.ChooseNext = ChooseNext -- for tests/lab/sim_strategies.lua
 -- Last player an Antidote button cast on (square, Quick dispel button, key).
 local lastCastUnit, lastCastTime = nil, 0
--- An Antidote button cast on unit.
+local heldError, heldAt = nil, nil -- a red error no press explains yet
+local OnUIError
+-- An Antidote button cast on unit. The game refuses some casts at once, before
+-- PostClick tells us about the press: that error is answered now.
 function ns:NoteCast(unit)
-    if type(unit) == "string" and not issecret(unit) and ns.unitInfo[unit] then
+    if not issecret(unit) and type(unit) == "string" and ns.unitInfo[unit] then
         lastCastUnit, lastCastTime = unit, GetTime()
+        if heldError and heldAt == lastCastTime then OnUIError(nil, nil, heldError) end
+        heldError = nil
     end
 end
 
@@ -245,10 +250,13 @@ end
 -- click was refused (once per click); "Target not in line of sight" passes the
 -- player over.
 local reportedCast = nil
-local function OnUIError(_, _, message)
-    if not lastCastUnit or issecret(message) or type(message) ~= "string" then return end
+function OnUIError(_, _, message)
+    if issecret(message) or type(message) ~= "string" then return end
     local now = GetTime()
-    if now - lastCastTime > LOS_WINDOW then return end
+    if not lastCastUnit or now - lastCastTime > LOS_WINDOW then
+        heldError, heldAt = message, now
+        return
+    end
     if ns.db and ns.db.debug and reportedCast ~= lastCastTime then
         reportedCast = lastCastTime
         local info = ns.unitInfo[lastCastUnit]

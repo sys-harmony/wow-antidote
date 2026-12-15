@@ -42,10 +42,11 @@ ns.fails = {}
 function ns.Fail(site, err)
     local n = (ns.fails[site] or 0) + 1
     ns.fails[site] = n
-    if n == 1 and ns.db and ns.db.debug then
-        local text = (type(err) == "string" and not issecret(err)) and err or "?"
+    if n == 1 then
+        local text = (not issecret(err) and type(err) == "string") and err or "?"
         if #text > 120 then text = text:sub(1, 117) .. "..." end
-        ns.Print(ns.L.DEBUG_FAIL, site, text)
+        if ns.LogLine then ns.LogLine("refused call " .. site .. ": " .. text) end -- Log.lua
+        if ns.db and ns.db.debug then ns.Print(ns.L.DEBUG_FAIL, site, text) end
     end
 end
 

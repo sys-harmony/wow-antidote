@@ -26,6 +26,7 @@ Everything below lives in `Antidote/`, in the order of `Antidote.toc`.
 | `Watch.lua` | In combat: debuffs that are never secret, and casts aimed at the group |
 | `Share.lua` | Who cures whom when several Antidotes of a class play together |
 | `Debug.lua` | `/anti debug`: debuffs Antidote may have missed |
+| `Log.lua` | `/anti log`: the last clicks and the game's answers, always on, kept in `AntidoteCharDB.log` |
 | `Engine.lua` | Squares coloured by the game itself while it hides debuffs from addons |
 | `Sound.lua` | The alert sound, once per wave |
 | `Sync.lua` | Raid rules shared by the raid leader (`/anti master`) |

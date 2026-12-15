@@ -94,6 +94,7 @@ Spells are detected automatically. If one is not found, you can set it with `/an
 | <code>Alt</code> + drag                                         | Move the grid and its button                       |
 | <code>/anti status</code>                                       | Diagnostics                                        |
 | <code>/anti debug on\|off</code>                                | Report debuffs Antidote may have missed            |
+| <code>/anti log</code>                                          | Your last clicks and the game's answers, to copy   |
 
 ## ✦ Known limitations
 
@@ -115,7 +116,8 @@ Post in the comments with:
 2.  **Your class**, and where: solo, dungeon or raid, in or out of combat.
 3.  **The output of `/anti status`**, typed right after the problem (a screenshot of the chat is fine). Its first line gives your Antidote version.
 4.  **A screenshot of the problem** if you can (the grid, the button, the tooltip).
-5.  If a debuff was not shown, or a click did not remove it: turn on `/anti debug on`, play until it happens again, and copy what Antidote writes in the chat.
+5.  If a click did not remove a debuff: type `/anti log` and paste its text. Antidote always keeps your last clicks and the game's answers, without any player name.
+6.  If a debuff was not shown: turn on `/anti debug on`, play until it happens again, and copy what Antidote writes in the chat.
 
 Every report is read, and fixes go out in the next beta. Suggestions are welcome too.
 
@@ -192,6 +194,7 @@ Version **bêta** pour WoW Forever 1.60.x. Les images sont des illustrations de 
 2.  **Votre classe**, et où : solo, donjon ou raid, en combat ou non.
 3.  **Le résultat de `/anti status`**, tapé juste après le problème (une capture du chat suffit). Sa première ligne donne votre version d'Antidote.
 4.  **Une capture du problème** si possible (la grille, le bouton, l'infobulle).
-5.  Si un debuff n'a pas été montré, ou si un clic ne l'a pas retiré : activez `/anti debug on`, jouez jusqu'à ce que ça se reproduise, et copiez ce qu'Antidote écrit dans le chat.
+5.  Si un clic n'a pas retiré un debuff : tapez `/anti log` et collez son texte. Antidote garde toujours vos derniers clics et les réponses du jeu, sans aucun nom de joueur.
+6.  Si un debuff n'a pas été montré : activez `/anti debug on`, jouez jusqu'à ce que ça se reproduise, et copiez ce qu'Antidote écrit dans le chat.
 
 Chaque retour est lu, et les corrections arrivent dans la beta suivante. Les suggestions sont bienvenues aussi.

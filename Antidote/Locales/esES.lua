@@ -159,6 +159,7 @@ ns.LOCALES.esES = function(L)
         "|cff33ff99/anti lang auto||enUS||frFR||deDE||...|r - idioma de Antidote (auto: el del juego)",
         "|cff33ff99Alt + arrastrar|r - mover la cuadrícula y su botón (fuera de combate)",
         "|cff33ff99/anti status|r - diagnóstico, |cff33ff99/anti debug on||off|r - avisar de perjuicios no vistos, |cff33ff99/anti reset|r - ajustes de fábrica (este personaje)",
+        "|cff33ff99/anti log|r - los últimos clics y las respuestas del juego, para un informe de error",
     }
     L.CFG_PROFILE = "Perfil de prioridad"
     L.CFG_ORDER = "Orden (arriba = primero)"
@@ -288,6 +289,10 @@ ns.LOCALES.esES = function(L)
     L.EXPORT_HINT = "Ctrl+A y luego Ctrl+C para copiar, y envíalo al autor de Antidote: estos perjuicios se integrarán en la próxima versión estable."
     L.EXPORT_EMPTY = "Nada que exportar: todos los perjuicios conocidos ya están integrados."
     L.EXPORT_SHOWN = "%d perjuicios listos para copiar en la ventana de exportación."
+    L.LOG_TITLE = "Registro de clics"
+    L.LOG_HINT = "Tus últimos clics y las respuestas del juego, sin ningún nombre de jugador. Ctrl+A y luego Ctrl+C para copiar, y pégalo en tu informe de error."
+    L.LOG_EMPTY = "El registro está vacío: aún no hay clics en Antidote."
+    L.LOG_CLEARED = "Registro borrado."
     L.CFG_LEARN_SHARE = "Compartir los perjuicios aprendidos con el grupo"
     L.CFG_LEARN_EXPORT = "Exportar"
     L.STATUS_SOUNDS = "Sonidos reproducidos por el juego (perjuicios que oculta en combate): %d perjuicios para %d jugadores."

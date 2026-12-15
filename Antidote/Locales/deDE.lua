@@ -159,6 +159,7 @@ ns.LOCALES.deDE = function(L)
         "|cff33ff99/anti lang auto||enUS||frFR||deDE||...|r - Sprache von Antidote (auto: die des Spiels)",
         "|cff33ff99Alt + Ziehen|r - Raster samt Knopf verschieben (außerhalb des Kampfes)",
         "|cff33ff99/anti status|r - Diagnose, |cff33ff99/anti debug on||off|r - übersehene Debuffs melden, |cff33ff99/anti reset|r - Werkseinstellungen (dieser Charakter)",
+        "|cff33ff99/anti log|r - die letzten Klicks und die Antworten des Spiels, für einen Fehlerbericht",
     }
     L.CFG_PROFILE = "Prioritätsprofil"
     L.CFG_ORDER = "Reihenfolge (oben = zuerst)"
@@ -288,6 +289,10 @@ ns.LOCALES.deDE = function(L)
     L.EXPORT_HINT = "Strg+A, dann Strg+C zum Kopieren, und schick es an den Autor von Antidote: Diese Debuffs werden in die nächste stabile Version eingebaut."
     L.EXPORT_EMPTY = "Nichts zu exportieren: Alle bekannten Debuffs sind schon eingebaut."
     L.EXPORT_SHOWN = "%d Debuffs im Exportfenster bereit zum Kopieren."
+    L.LOG_TITLE = "Klickprotokoll"
+    L.LOG_HINT = "Deine letzten Klicks und die Antworten des Spiels, ohne Spielernamen. Strg+A, dann Strg+C zum Kopieren, dann in deinen Fehlerbericht einfügen."
+    L.LOG_EMPTY = "Das Protokoll ist leer: noch kein Klick auf Antidote."
+    L.LOG_CLEARED = "Protokoll gelöscht."
     L.CFG_LEARN_SHARE = "Gelernte Debuffs mit der Gruppe teilen"
     L.CFG_LEARN_EXPORT = "Exportieren"
     L.STATUS_SOUNDS = "Vom Spiel gespielte Töne (Debuffs, die es im Kampf verbirgt): %d Debuffs für %d Spieler."

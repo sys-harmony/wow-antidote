@@ -159,6 +159,7 @@ ns.LOCALES.koKR = function(L)
         "|cff33ff99/anti lang auto||enUS||frFR||deDE||...|r - Antidote 언어 (auto: 게임 언어)",
         "|cff33ff99Alt + 끌기|r - 격자와 버튼 옮기기 (비전투 중)",
         "|cff33ff99/anti status|r - 진단, |cff33ff99/anti debug on||off|r - 놓친 약화 효과 알림, |cff33ff99/anti reset|r - 초기 설정 (이 캐릭터)",
+        "|cff33ff99/anti log|r - 최근 클릭과 게임의 응답, 오류 보고용",
     }
     L.CFG_PROFILE = "우선순위 프로필"
     L.CFG_ORDER = "순서 (위 = 먼저)"
@@ -288,6 +289,10 @@ ns.LOCALES.koKR = function(L)
     L.EXPORT_HINT = "Ctrl+A 다음 Ctrl+C로 복사해 Antidote 제작자에게 보내 주세요: 이 약화 효과들이 다음 안정 버전에 내장됩니다."
     L.EXPORT_EMPTY = "내보낼 것이 없습니다: 알려진 약화 효과가 모두 이미 내장되어 있습니다."
     L.EXPORT_SHOWN = "약화 효과 %d개를 내보내기 창에서 복사할 수 있습니다."
+    L.LOG_TITLE = "클릭 기록"
+    L.LOG_HINT = "최근 클릭과 게임의 응답이며, 플레이어 이름은 없습니다. Ctrl+A 다음 Ctrl+C로 복사해 오류 보고에 붙여 넣으세요."
+    L.LOG_EMPTY = "기록이 비어 있습니다: 아직 Antidote를 클릭하지 않았습니다."
+    L.LOG_CLEARED = "기록을 지웠습니다."
     L.CFG_LEARN_SHARE = "학습한 약화 효과를 파티와 공유"
     L.CFG_LEARN_EXPORT = "내보내기"
     L.STATUS_SOUNDS = "게임이 재생하는 소리 (전투 중 숨기는 약화 효과): 약화 효과 %d개, 플레이어 %d명."

@@ -240,6 +240,7 @@ local function CreateSquare(index)
     sq:SetScript("OnEnter", scripts.OnEnter)
     sq:SetScript("OnLeave", scripts.OnLeave)
     sq:HookScript("OnMouseDown", scripts.OnMouseDown)
+    sq:HookScript("PreClick", ns.LogPreClick)
     sq:HookScript("PostClick", scripts.PostClick)
 
     squares[index] = sq

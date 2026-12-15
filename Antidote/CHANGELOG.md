@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- New: `/anti log`. Antidote now always keeps your last clicks (square, key or Quick dispel button) and what the game answered: the spell, what the player had, what you were casting, the red message, whether a dispel came from Antidote or from elsewhere, and what was left. Nothing to turn on; paste it in a bug report. No player names, about five dungeons per character.
+- A click the game refuses at once ("Another action is in progress") is now recognised: its red message could come before Antidote knew about the click, so debug mode stayed silent.
 - Names on the squares (option): the first four letters are now cut properly for accented, Cyrillic, Korean and Chinese names, instead of leaving a broken character.
 
 ## 1.0.0-beta43 (2026-12-14)

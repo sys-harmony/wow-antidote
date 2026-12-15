@@ -318,8 +318,12 @@ local function SquareOnMouseDown(self)
 end
 
 -- A click casts on the square's player: remembered for the line-of-sight skip.
-local function SquarePostClick(self)
-    ns:NoteCast(self:GetAttribute("unit"))
+local SQUARE_SPELLS = { LeftButton = "spell1", RightButton = "spell2" }
+local function SquarePostClick(self, button, down)
+    local unit = self:GetAttribute("unit")
+    ns:NoteCast(unit)
+    local spell = SQUARE_SPELLS[button]
+    ns.LogPress(self, "square", unit, spell and self:GetAttribute(spell), button, down)
 end
 
 -- After every scan: a shown tooltip is refilled and placed again.

@@ -159,6 +159,7 @@ ns.LOCALES.itIT = function(L)
         "|cff33ff99/anti lang auto||enUS||frFR||deDE||...|r - lingua di Antidote (auto: quella del gioco)",
         "|cff33ff99Alt + trascinare|r - spostare la griglia e il suo pulsante (fuori combattimento)",
         "|cff33ff99/anti status|r - diagnostica, |cff33ff99/anti debug on||off|r - segnalare le penalità sfuggite, |cff33ff99/anti reset|r - impostazioni di fabbrica (questo personaggio)",
+        "|cff33ff99/anti log|r - gli ultimi clic e le risposte del gioco, per una segnalazione",
     }
     L.CFG_PROFILE = "Profilo di priorità"
     L.CFG_ORDER = "Ordine (in alto = prima)"
@@ -288,6 +289,10 @@ ns.LOCALES.itIT = function(L)
     L.EXPORT_HINT = "Ctrl+A poi Ctrl+C per copiare, e invialo all'autore di Antidote: queste penalità saranno integrate nella prossima versione stabile."
     L.EXPORT_EMPTY = "Niente da esportare: tutte le penalità note sono già integrate."
     L.EXPORT_SHOWN = "%d penalità pronte da copiare nella finestra di esportazione."
+    L.LOG_TITLE = "Registro dei clic"
+    L.LOG_HINT = "I tuoi ultimi clic e le risposte del gioco, senza alcun nome di giocatore. Ctrl+A poi Ctrl+C per copiare, poi incollalo nella tua segnalazione."
+    L.LOG_EMPTY = "Il registro è vuoto: ancora nessun clic su Antidote."
+    L.LOG_CLEARED = "Registro cancellato."
     L.CFG_LEARN_SHARE = "Condividi le penalità imparate con il gruppo"
     L.CFG_LEARN_EXPORT = "Esporta"
     L.STATUS_SOUNDS = "Suoni riprodotti dal gioco (penalità che nasconde in combattimento): %d penalità per %d giocatori."

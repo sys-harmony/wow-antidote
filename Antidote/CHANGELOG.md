@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0-beta46 (2026-12-25)
+
+- A maintenance version: only comments in the code changed. Nothing is different in game, and your settings are untouched.
+
 ## 1.0.0-beta45 (2026-12-15)
 
 - The minimap button is redrawn: the flask sits in the middle of its ring and no longer touches the top of it, on a lighter background without the black edge.

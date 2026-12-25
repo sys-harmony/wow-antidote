@@ -23,7 +23,7 @@ Get it on [CurseForge](https://www.curseforge.com/wow/addons/antidote), [Wago](h
 - **Secure targeting.** The Antidote keys are secure action buttons whose restricted snippet picks the unit before each cast ([`Secure.lua`](Antidote/Secure.lua)). Every change to a secure frame is queued until the fight ends ([`Core.lua`](Antidote/Core.lua)).
 - **Work split without a coordinator.** Several dispellers of the same class each take a different player from the same deterministic priority order, then back each other up after a delay. The strategy and its timings were chosen with simulations kept in [`tests/lab/`](tests/lab).
 - **Group protocols.** Raid rules are shared by the raid leader or an assistant only, in a versioned message format ([`Sync.lua`](Antidote/Sync.lua)). Debuffs learned out of combat are exchanged between clients and trusted once two players report them ([`Known.lua`](Antidote/Known.lua)).
-- **Tested outside the game.** About 950 checks run on Lua 5.1 against a model of the Forever API with its secret values ([`tests/wowmock.lua`](tests/wowmock.lua)), including several clients over a channel that delays, duplicates and drops messages, and saved data from every past format.
+- **Tested outside the game.** About 1,100 checks run on Lua 5.1 against a model of the Forever API with its secret values ([`tests/wowmock.lua`](tests/wowmock.lua)), including several clients over a channel that delays, duplicates and drops messages, and saved data from every past format.
 
 ## Repository layout
 

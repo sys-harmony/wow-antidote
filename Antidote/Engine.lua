@@ -1,8 +1,7 @@
 -- Antidote - Engine: squares coloured by the game when it hides debuffs from addons
--- Squares coloured by the game when it hides debuffs from addons (combat, as in
--- Midnight 12.1). Each square holds a Blizzard AuraContainer that lights a texture
--- with Antidote's colours and writes "1"/"2" from the debuff type; Antidote never
--- learns what it shows. Used only while Antidote is blind for that player.
+-- Each square holds a Blizzard AuraContainer that lights a texture with Antidote's colours
+-- and writes "1"/"2" from the debuff type. Antidote never learns what it shows, and uses it
+-- only while blind for that player.
 -- Client rules:
 --   * never create, enable or retarget a container in combat or during an
 --     encounter (a client error no pcall catches);
@@ -333,14 +332,11 @@ function Engine:Status()
 end
 
 ------------------------------------------------------------------------
--- Sounds played by the game (C_UnitAuras.AddAuraSound: one unit, one spell, one
--- file). Antidote cannot ring while blind, so it registers every known debuff
--- (Known.lua) of a type you cure, for each player: the urgent tone for tanks and
--- healers. The never-secret ones Antidote watches ring through its own alert
--- instead, and ignored ones (for that player's class) not at all. Registered out
--- of combat only, SOUND_BUDGET game calls per frame; 3 s throttle; your own sound
--- file if you chose one. With covered groups (Cover.lua), not for the types
--- another class covers then.
+-- Sounds played by the game (C_UnitAuras.AddAuraSound: one unit, one spell, one file),
+-- since Antidote cannot ring while blind. Every known debuff (Known.lua) of a type you
+-- cure is registered for each player, with an urgent tone for tanks and healers. Left out:
+-- the never-secret ones (Antidote's own alert rings), ignored ones, and types another
+-- class covers (Cover.lua). Out of combat only, SOUND_BUDGET game calls per frame.
 ------------------------------------------------------------------------
 local SOUND_BUDGET = 300
 local SOUND_ALERT = "Interface\\AddOns\\Antidote\\Sounds\\alert.ogg"

@@ -1,9 +1,8 @@
 -- Antidote - Sound: the alert sound when someone needs you
--- Alert sound: rings once when there is someone for YOU to cure (the next player
--- picked for you, in range; with sharing, only your share). One ring per wave,
--- at most every 3 seconds. Default: the game's alarm clock;
--- other game sounds or your own file. Master channel, so it is heard with sound
--- effects off. The tones in Sounds/ are only for the game-played sounds (Engine.lua).
+-- Rings when there is someone for YOU to cure (in range; with sharing, your share only):
+-- once per wave, at most every 3 seconds. A game sound or your own file, on the Master
+-- channel, so it is heard with sound effects off. The tones in Sounds/ are only for the
+-- sounds the game plays (Engine.lua).
 
 local ADDON, ns = ...
 local L = ns.L

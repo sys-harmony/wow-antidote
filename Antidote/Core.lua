@@ -168,8 +168,7 @@ end
 -- Saved variables
 ------------------------------------------------------------------------
 -- AntidoteDB = {
---   dbVersion = ns.DB_VERSION (older data is converted, see MIGRATIONS; a newer
---               version's data is kept and used as far as this version understands it),
+--   dbVersion = ns.DB_VERSION (older data is converted, see MIGRATIONS; newer data is kept),
 --   chars = { ["First Surname - Realm"] = { settings below } },
 --   learned = debuffs seen out of combat or received, for every character (Known.lua),
 -- }

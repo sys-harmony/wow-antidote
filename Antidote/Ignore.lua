@@ -1,8 +1,7 @@
 -- Antidote - Ignore: debuffs left alone: harmless ones, ones to keep, per class
--- Debuffs left alone (like Detox and Decursive): harmless ones, ones to keep
--- (Delusions of Jin'do), and ones irrelevant to some classes (Silence on a rogue).
--- Names and spell IDs are readable out of combat only: in combat Antidote can
--- only ignore debuffs recognised before the fight and "never secret" spells.
+-- For example Delusions of Jin'do (to keep), or Silence on a rogue (irrelevant).
+-- Names and spell IDs are readable out of combat only: in combat Antidote can only ignore
+-- debuffs recognised before the fight and "never secret" spells.
 -- Entry: { id = spell ID or nil, name = typed name or nil, all = true or
 -- classes = { WARRIOR = true, ... } }. Defaults are spell IDs (any language).
 

@@ -1,15 +1,12 @@
 -- Antidote - Known: known dispellable debuffs: learned here, received, built in
--- Known dispellable debuffs (ns.known: spell ID -> entry), from three sources:
+-- ns.known: spell ID -> entry, from three sources:
 --   * built in (KnownData.lua);
---   * seen here: any debuff of the four types the game shows on a group member,
---     whatever your class cures (a priest also learns curses, for the mages),
---     saved for every character (AntidoteDB.learned);
---   * received from the group's other Antidotes (r: not seen here yet), used
---     once two different players sent it with the same type. Until then it is
---     pending (w = witnesses): no sound, not followed, not passed on.
--- The game plays a sound for the known ones in combat (Engine.lua); Antidote
--- follows the never-secret ones in combat (Scanner.lua). Nothing is learned while
--- the game hides auras (in combat): their spell is secret then.
+--   * seen here: any debuff of the four types the game shows on a group member, whatever
+--     your class cures, saved for every character (AntidoteDB.learned);
+--   * received from the group's other Antidotes, used once two players sent it with the
+--     same type. Until then it is pending: no sound, not followed, not passed on.
+-- Known ones ring in combat (Engine.lua); the never-secret ones are followed there
+-- (Scanner.lua). Nothing is learned while the game hides auras.
 -- Entry: t = type, n = name, z = instance ID, at = last seen (time()), s / c =
 -- aura / cast secrecy (asked locally), cc = crowd control, r = received,
 -- w = witnesses while pending (player key -> type letter), q = last asked about
@@ -26,13 +23,12 @@
 --   Q1:<witness>:<ids>                     who else knows these? (pending, heard
 --                                          from <witness> only; base-36 deltas)
 -- entry = <spellID><M|C|D|P>[<instanceID>], lower case letter: crowd control.
--- Someone joins: they say hello with their digest, those who differ answer with
--- theirs; the one who knows most sends the buckets that differ (not what went
--- over the channel since), the others then send only what it left out. New
--- debuffs seen here are sent at once. What arrives from one player only is then
--- asked about (Q1); one other player who knows it answers (E1). Only known
--- entries are sent; a digest also counts the pending ones whose witness is in
--- the group, so they are not sent again and again.
+-- Someone joins: they say hello with their digest, those who differ answer with theirs;
+-- the one who knows most sends the buckets that differ, the others only what it left out.
+-- New debuffs seen here are sent at once. What came from one player only is asked about
+-- (Q1), and one other player who knows it answers (E1). Only known entries are sent; a
+-- digest also counts the pending ones whose witness is in the group, so they are not sent
+-- again and again.
 
 local ADDON, ns = ...
 local L = ns.L

@@ -169,12 +169,10 @@ end
 ns.FillUnitTip = FillTip
 
 ------------------------------------------------------------------------
--- Help tooltip, like Decursive's: what each click and Antidote key does on the
--- hovered square or Quick dispel button, at the game's default tooltip place
--- (bottom right). Private, never takes the mouse. A key is named only if bound
--- (Antidote has no default keys); a one-spell class gets one line. On a red
--- (mind-controlled) square: the Ctrl-left click answer, if wanted. Squares also
--- say how to target.
+-- Help tooltip: what each click and Antidote key does on the hovered square or Quick dispel
+-- button, at the game's default tooltip place. Private, never takes the mouse. A key is
+-- named only if bound; a one-spell class gets one line. On a red (mind-controlled) square:
+-- the Ctrl-left click answer, if wanted.
 ------------------------------------------------------------------------
 local help
 local function HelpTip()

@@ -1,16 +1,12 @@
 -- Antidote - Grid: the block: the Quick dispel button and one secure square per player
--- The block: the Quick dispel button at the top centre (Spot.lua), then one secure
--- square per group member in priority order (top-left first). Debuff colour,
--- golden halo on the next unit, dimmed out of range.
+-- One secure square per group member, in priority order. Debuff colour, golden halo on the
+-- next unit, dimmed out of range.
 --   Left / right click = spell 1 / 2, middle or Shift-click = target, Ctrl-left
 --   click on a red square = the class answer, hover + Antidote key = a click,
 --   Alt + drag = move (out of combat).
--- The block hangs from its top centre, the middle of the button, which never
--- moves: it grows left and right with the group (up to Columns squares a row,
--- centred) and down; further rows keep the same columns. Solo, your own square
--- stays under the button: it always casts on you and the game colours it while
--- it hides your debuffs. Pets get 80 % squares. Pixel-perfect (Core.lua).
--- Layout changes out of combat only; colours and halo update live.
+-- The block hangs from the middle of the Quick dispel button (Spot.lua), which never
+-- moves, and grows left, right and down. Solo, your own square stays under the button.
+-- Pets get 80 % squares. Layout changes out of combat only; colours and halo update live.
 
 local ADDON, ns = ...
 local L = ns.L
@@ -381,11 +377,9 @@ local function DoLayout()
     -- Where the block hangs: its top centre.
     local cxN, topAbsN = AnchorPixels(px)
 
-    -- The width follows the group: the button or the widest row (Columns at most),
-    -- around the centre. A single row is centred (with three squares the middle one
-    -- sits under the button's centre); with several rows the squares keep the
-    -- columns of the full rows, the last row starting on the left: a player who
-    -- leaves only moves the squares after theirs, not the whole row by half a square.
+    -- As wide as the button or the widest row, around the centre. A single row is
+    -- centred; several rows keep the columns of the full ones, so that a player who
+    -- leaves only moves the squares after theirs.
     local perRow = math.min(cols, count)
     local contentN = math.max(button and btnN or 0, (perRow > 0) and RowWidth(perRow) or 0)
     local widthN = 2 * padN + contentN

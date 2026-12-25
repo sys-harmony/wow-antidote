@@ -425,11 +425,9 @@ function GetRealmName() return M.realm or "Forever" end
 function GetBuildInfo() return "1.60.1", M.build or "71139", "Nov 13 2026", 16001 end
 M.shift = false
 
--- In combat, the tables that come with an event (UNIT_AURA's updateInfo...) are
--- secret field by field, all together. M.fire fails when addon code read
--- fields of such a table without asking issecretvalue about any of them:
--- testing one directly errors in the game (an "if" on a secret is the one
--- misuse only the game itself can see).
+-- In combat, the tables that come with an event (UNIT_AURA's updateInfo...) are secret,
+-- all fields together: M.fire fails when addon code read some without testing any with
+-- issecretvalue (a plain "if" on a secret errors only in the game).
 local function secretFields(t, reads)
     return setmetatable({}, {
         __index = function(_, k)

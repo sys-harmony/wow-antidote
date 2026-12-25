@@ -1,18 +1,13 @@
 -- Antidote - Spot: the Quick dispel button
--- The Quick dispel button: the square at the top of the block (Grid.lua) that
--- cures the next player. One secure button. Out of combat Antidote points it at
--- the next player and the spell for their debuff (attributes, allowed out of
--- combat, as the first Decursive did), so any click cures them; mind-controlled
--- (attackable) players are never its target. In combat the game freezes secure
--- buttons and, on WoW Forever, hides debuffs from addons: the button is grey and
--- casts nothing, the squares take over (they are in priority order and the game
--- colours them). With the cursor on it, the Antidote keys do what a click would
--- (Secure.lua).
--- Two looks: lit (the spell for the next player's debuff, framed in its colour,
--- in a pulsing golden halo, a red tint out of range; any click casts that spell)
--- or grey (not usable now; the tooltip says why). While it is lit, the golden
--- halo is here and the next player's square keeps a thin golden frame (Grid.lua):
--- one place to click. A small "!" when an enemy casts a debuff Antidote knows.
+-- One secure button at the top of the block (Grid.lua) that cures the next player. Out of
+-- combat Antidote points it at them with the spell for their debuff, never at a
+-- mind-controlled (attackable) player. In combat the game freezes secure buttons and hides
+-- debuffs: the button is grey and casts nothing, the squares take over. With the cursor on
+-- it, the Antidote keys do what a click would (Secure.lua).
+-- Lit: the spell for the next player's debuff, framed in its colour, in a pulsing golden
+-- halo, with a red tint out of range; the next player's square keeps a thin golden frame.
+-- Grey: not usable now, the tooltip says why. A small "!" when an enemy casts a debuff
+-- Antidote knows.
 
 local ADDON, ns = ...
 local L = ns.L

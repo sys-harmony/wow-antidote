@@ -1,5 +1,4 @@
 -- Antidote - Secure: the Antidote keys: hidden secure buttons for key bindings and macros
--- The Antidote keys: hidden SecureActionButtons for key bindings and macros.
 -- A restricted snippet picks the unit before each cast:
 --   0. cursor on the Quick dispel button: the key is a click on it: out of
 --      combat the next player with the spell for their debuff; in combat, or with
@@ -168,11 +167,10 @@ function ns:CreateAntidoteMacro(slot)
     end)
 end
 
--- Grid squares: on an attackable (mind-controlled) member the game remaps the
--- click (SecureTemplates harmbutton), in combat too. Left and right clicks, with
--- any modifier, go to "noharm" (nothing); Shift-click still targets; Ctrl-left
--- click goes to "charm", the class answer (charm: nil when the player turned it
--- off). Middle click is not remapped: it targets.
+-- Grid squares: on an attackable (mind-controlled) member the game remaps the click
+-- (SecureTemplates harmbutton), in combat too. Left and right clicks go to "noharm"
+-- (nothing), Ctrl-left to "charm", the class answer (nil when turned off). Shift-click and
+-- middle click still target.
 function ns:SetCharmAttributes(b, charm)
     b:SetAttribute("*harmbutton1", "noharm")
     b:SetAttribute("*harmbutton2", "noharm")

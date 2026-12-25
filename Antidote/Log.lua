@@ -1,8 +1,7 @@
 -- Antidote - Log: a small black box, always on: the last clicks and what the game answered
 --
--- Bugs show up when nobody is watching, so the last MAX_LINES events are kept per
--- character (AntidoteCharDB.log, written by the game at logout or /reload) and
--- shown by /anti log, ready to paste in a bug report:
+-- The last MAX_LINES events, kept per character (AntidoteCharDB.log) and shown by
+-- /anti log, ready to paste in a bug report:
 --   * each press of a square, a key or the Quick dispel button: who, which spell,
 --     what they had, what you were casting;
 --   * the game's red message right after it;

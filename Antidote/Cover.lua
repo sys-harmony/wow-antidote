@@ -1,21 +1,16 @@
 -- Antidote - Cover: covered groups: players another dispeller covers are dimmed
--- Covered groups (raid rule, off by default; /anti cover, shared by /anti master).
--- A raid group is covered for a debuff type when it holds another dispeller who
--- cures that type (your class or another): its players are not yours for that
--- type. Covered for every type you cure, a player's square is dimmed.
--- Rules:
---  - dispellers: the classes of Spells.lua, not their pet spells (warlocks: the
---    felhunter may not be out); alive, connected, not mind-controlled, and
---    REVIVE seconds after a resurrection;
---  - your own group is never covered for you;
---  - sharing (Scanner.lua) still splits the whole list, covered or not, so every
---    screen of your class agrees; coverage only changes what you see and pick;
---  - whatever the game hides (group, death, connection) counts as not covered;
---  - uncovering applies at once, covering after SETTLE seconds without change
---    (a leader moving players around), so squares do not flicker;
---  - out of combat a covered debuff still there after DELAY seconds (CC_DELAY
---    for crowd control) is yours again (Scanner.lua): it catches dispellers who
---    do not dispel. In combat the game hides debuffs: no such safety net.
+-- Raid rule, off by default (/anti cover, shared by /anti master). A raid group is covered
+-- for a debuff type when it holds another dispeller who cures that type: its players are
+-- not yours for it, and are dimmed once covered for every type you cure.
+--  - dispellers: alive, connected, not mind-controlled, REVIVE seconds after a
+--    resurrection; pet spells do not count (the felhunter may not be out);
+--  - your own group is never covered for you, nor is what the game hides;
+--  - sharing (Scanner.lua) still splits the whole list, so every screen of your class
+--    agrees: coverage only changes what you see and pick;
+--  - uncovering applies at once, covering after SETTLE seconds: no flicker while a
+--    leader moves players;
+--  - out of combat, a covered debuff still there after DELAY seconds (CC_DELAY for crowd
+--    control) is yours again. In combat the game hides debuffs: no such safety net.
 
 local ADDON, ns = ...
 

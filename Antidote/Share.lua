@@ -96,12 +96,10 @@ local function Reachable(t)
     return true
 end
 
--- Abolish: once your Abolish Disease / Abolish Poison lands on a player (cast
--- by an Antidote square, button or key), they are passed over for ABOLISH_WAIT
--- seconds: the spell removes one more debuff every 3 seconds, so two of its
--- ticks are covered, plus a second of margin. Out of combat the buff is
--- readable: if it is gone (dispelled by an enemy), they are offered again at once;
--- so are they if their readable debuff is of a type Abolish does not remove.
+-- Abolish: a player your Abolish Disease / Poison landed on (cast through Antidote) is
+-- passed over for ABOLISH_WAIT seconds, two of its 3 s ticks plus a margin. They are
+-- offered again at once if, out of combat, the buff is gone or their debuff is of a type
+-- Abolish does not remove.
 local ABOLISH_WAIT = 7
 local ABOLISH_KEYS = { ABOLISH_DISEASE = true, ABOLISH_POISON = true }
 local abolishUntil = {} -- unit -> { t = end time, id = spell ID, types = set }

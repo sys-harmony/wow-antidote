@@ -1,7 +1,6 @@
 -- Antidote - Sync: raid rules shared by the raid leader (/anti master)
--- Raid rules: with /anti master, the raid leader (or an assistant) shares their
--- rules over the addon channel, out of combat, so every Antidote sorts and splits
--- the work identically (sharing depends on it).
+-- The raid leader (or an assistant) shares their rules over the addon channel, so every
+-- Antidote sorts and splits the work identically (sharing depends on it).
 -- Shared: profile, custom order, myself first, sharing, pets, filter, covered
 -- groups, tank, priority and skip lists, ignored debuffs. Never the grid, the
 -- button, keys or spells.

@@ -1,15 +1,12 @@
 -- Antidote - Outside: one more square, for your target when it is a friend outside the group
--- Someone you meet with a curse is one click away: target them. The square sits
--- beside the Quick dispel button and works like the others (left / right click,
--- an Antidote key with the mouse on it).
+-- The square sits beside the Quick dispel button and works like the others.
 --   * Its unit is always "target", so nothing protected changes in combat.
---   * Out of combat Antidote shows it only when your target has something you cure
---     (or while the mouse is still on it), so it never flickers in town.
---   * In combat the game hides debuffs and freezes secure frames: the game's own
---     state driver shows it for any friendly target outside the group, and the
---     game colours it (Engine.lua).
--- Never the Quick dispel button's choice, never shared, no sound: helping
--- strangers stays your decision (they may be flagged for PvP).
+--   * Out of combat it shows only when your target has something you cure (or while the
+--     mouse is on it), so it never flickers in town.
+--   * In combat the game's state driver shows it for any friendly target outside the
+--     group, and the game colours it (Engine.lua).
+-- Never the Quick dispel button's choice, never shared, no sound: helping strangers stays
+-- your decision (they may be flagged for PvP).
 
 local ADDON, ns = ...
 local issecret = ns.issecret

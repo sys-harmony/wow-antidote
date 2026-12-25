@@ -1,6 +1,5 @@
 -- Antidote - Scanner: who has a debuff you can cure, and the next player to cure
--- Who has a debuff we can cure, its colour, crowd control, range, and the next
--- unit to cure in priority order (with sharing between same-class players).
+-- With sharing between same-class players (Share.lua).
 -- Secret-safe rules:
 --   * aura lists may be secret (in combat): then the unit is "hidden" (Engine.lua
 --     colours its square) and only never-secret learned debuffs are followed;
@@ -110,12 +109,9 @@ ns.AuraIDs = AuraIDs
 ns.CopyAuraIDs = CopyIDs -- Debug.lua
 ns.MAX_AURAS = MAX_AURAS
 
--- The game declares auras secret right now (WoW Forever: in combat). Its lists
--- then still look normal but leave the secret debuffs out (seen in game in
--- beta34: a Magic stun missing from the list in combat, there once the fight was
--- over), so no list can be trusted: every unit is read as hidden (game-coloured
--- squares), as Decursive does (AurasRestricted).
--- Asked once per frame.
+-- The game declares auras secret right now (WoW Forever: in combat). Its lists still look
+-- normal but leave the secret debuffs out (seen in game: a Magic stun missing in combat),
+-- so every unit is read as hidden, as Decursive does (AurasRestricted). Asked once per frame.
 local secretStamp, secretValue = nil, false
 local function AurasSecretNow()
     local now = GetTime()

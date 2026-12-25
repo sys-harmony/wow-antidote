@@ -1,8 +1,6 @@
 -- Antidote - Move: Alt + left-drag moves the block, out of combat
--- Alt + left-drag moves the block (grid and Quick dispel button), out of combat,
--- locked or not. While Alt is held, an insecure layer covers the block: clicks
--- cast nothing, a drag moves. In combat nothing moves (frames holding secure
--- buttons are frozen).
+-- Locked or not. While Alt is held, an insecure layer covers the block: clicks cast
+-- nothing, a drag moves. In combat, frames holding secure buttons are frozen.
 
 local ADDON, ns = ...
 

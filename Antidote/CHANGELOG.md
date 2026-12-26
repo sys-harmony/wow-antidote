@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.0-beta47 (2026-12-26)
 
 - In a battleground or a dungeon finder group joined with friends, Antidote now shares with everyone in the group. Before, it reached only your friends, or nobody in a battleground.
 

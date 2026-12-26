@@ -619,7 +619,10 @@ function UnitPlayerOrPetInRaid(u) return M.raid and InGroup(u, "^raid") or false
 function UnitIsPVP(u) local x = M.resolve(u) return x and x.pvp or false end
 function UnitIsPlayer(u) return M.resolve(u) ~= nil end
 function IsInRaid() return M.raid end
-function IsInGroup() return M.raid or M.party end
+function IsInGroup(category)   -- M.instance: the group was made by the game (dungeon finder, battleground)
+    if category == LE_PARTY_CATEGORY_INSTANCE then return M.instance == true end
+    return M.raid or M.party
+end
 function GetNumGroupMembers() local n = 0 for k in pairs(M.units) do if k:match("^raid%d+$") then n = n + 1 end end return M.raid and n or (M.party and (#M.partyList + 1) or 0) end
 function GetNumSubgroupMembers() return M.party and #M.partyList or 0 end
 function UnitIsGroupLeader(u) local x = M.resolve(u) return (x and x.leader) or false end

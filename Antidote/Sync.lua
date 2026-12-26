@@ -62,12 +62,10 @@ local function Eligible()
     return IsInGroup() and RankOf("player") > 0
 end
 
--- The group's addon channel (raid, party, instance), or nil.
+-- The group's addon channel (raid, party, instance), or nil. In a group made by the game,
+-- even joined with friends, only INSTANCE_CHAT reaches everyone.
 local function Channel()
-    if LE_PARTY_CATEGORY_INSTANCE and LE_PARTY_CATEGORY_HOME
-        and IsInGroup(LE_PARTY_CATEGORY_INSTANCE) and not IsInGroup(LE_PARTY_CATEGORY_HOME) then
-        return "INSTANCE_CHAT"
-    end
+    if LE_PARTY_CATEGORY_INSTANCE and IsInGroup(LE_PARTY_CATEGORY_INSTANCE) then return "INSTANCE_CHAT" end
     if IsInRaid() then return "RAID" end
     if IsInGroup() then return "PARTY" end
 end

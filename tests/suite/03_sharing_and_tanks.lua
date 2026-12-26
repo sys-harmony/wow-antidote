@@ -239,4 +239,9 @@ M.printed = {}
 SlashCmdList.ANTIDOTE("status")
 check(Count("Roc (" .. ns.L.TANKSRC_1 .. ")") == 1, "status shows the marked tank")
 ns.db.share = true
+M.raid, M.party = true, false
+check(ns.GroupChannel() == "RAID", "a raid of players syncs on the raid channel")
+M.instance = true
+check(ns.GroupChannel() == "INSTANCE_CHAT", "in a battleground with friends, the sync reaches everyone")
+M.instance = nil
 check(#M.errors == 0, "no Lua errors in the tank section: " .. table.concat(M.errors, " | "))
